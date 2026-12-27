@@ -1,3 +1,4 @@
+import {isGoldHoliday} from '../../../shared/market-time.js';
 // ICT-inspired operational model. Thresholds are explicit engineering choices,
 // not claims of an official ICT formula or historically proven profitability.
 export const MODEL = Object.freeze({ id: 'ICT-SWEEP-MSS-FVG-1', pivot: 2, atr: 14,
@@ -17,23 +18,29 @@ export function normalize(input, tf, now) {
   for (const raw of input || []) {
     const c = { time: timestamp(raw.time ?? raw.datetime ?? raw.open_time),
       open: Number(raw.open), high: Number(raw.high), low: Number(raw.low), close: Number(raw.close) };
-    if (raw.isClosed === false || raw.closed === false || raw.synthetic || raw.amyfxSyntheticCurrent ||
+    if (raw.is_closed === false || raw.isClosed === false || raw.closed === false || raw.synthetic || raw.amyfxSyntheticCurrent ||
         !Object.values(c).every(Number.isFinite) || c.time <= 0 || c.low <= 0 ||
         c.high < Math.max(c.open, c.close, c.low) || c.low > Math.min(c.open, c.close) ||
-        c.time + duration > now - 10) { rejected++; continue; }
-    if (seen.has(c.time) && JSON.stringify(seen.get(c.time)) !== JSON.stringify(c)) {
+        isGoldHoliday(c.time,duration) || c.time + duration > now - 10) { rejected++; continue; }
+    if (seen.has(c.time) && ['open','high','low','close'].some(k=>seen.get(c.time)[k]!==c[k])) {
       throw new Error('Candle duplikat memiliki OHLC berbeda');
     }
+    const volume=raw.volume??raw.volume_tick;
+    if(volume!=null&&volume!==''&&Number.isFinite(+volume)&&+volume>=0)c.volume=+volume;
     seen.set(c.time, c);
   }
   return { candles: [...seen.values()].sort((a,b) => a.time-b.time), rejected };
 }
 export function session(time) {
+  if(isGoldHoliday(time))return 'CLOSED';
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23',
     hour: '2-digit', minute: '2-digit', weekday: 'short' }).formatToParts(new Date(time * 1000));
   const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
   const minute = Number(p.hour)*60 + Number(p.minute);
-  if (p.weekday === 'Sat' || p.weekday === 'Sun') return 'CLOSED';
+  if (p.weekday === 'Sat') return 'CLOSED';
+  if (p.weekday === 'Fri' && minute >= 17 * 60) return 'CLOSED';
+  if (p.weekday === 'Sun' && minute < 17 * 60) return 'CLOSED';
+  if (minute >= 17 * 60 && minute < 18 * 60) return 'CLOSED';
   return minute >= 120 && minute < 300 ? 'LONDON' : minute >= 420 && minute < 600 ? 'NEW_YORK' : 'OUTSIDE';
 }
 function atrAt(cs, i) {
@@ -75,7 +82,7 @@ export function advance(plan, candle, index, duration) {
   const target=buy ? candle.high>=p.tp : candle.low<=p.tp;
   if (p.status==='PENDING') {
     if (candle.time<=p.createdAt) return p;
-    if (index-p.createdIndex>MODEL.expiryBars || ['OUTSIDE','CLOSED'].includes(session(candle.time))) {
+    if (index-p.createdIndex>MODEL.expiryBars || session(candle.time) === 'CLOSED') {
       return {...p,status:'EXPIRED',endedAt:candle.time};
     }
     // A gap through the stop/target cannot be interpreted as a normal limit fill.
@@ -101,8 +108,17 @@ export function advance(plan, candle, index, duration) {
   return p;
 }
 export function analyze({ candles, context, tf='M15', now=Date.now()/1000, degraded=false }) {
-  if (!['M5','M15'].includes(tf)) throw new Error('Entry hanya M5 atau M15');
-  const duration=DURATIONS[tf]; const ltf=normalize(candles,tf,now), htf=normalize(context,'H1',now);
+  if (!['M5','M15','H1'].includes(tf)) throw new Error('Timeframe tidak didukung');
+  const duration=DURATIONS[tf];
+  if (tf==='H1') {
+    const htf=normalize(candles,'H1',now);
+    const cs=htf.candles, latest=cs.at(-1);
+    const fresh=!degraded && Boolean(latest) && now-(latest.time+duration)<=duration+120;
+    return { model:MODEL.id, tf:'H1', candles:cs, context:structure(cs), rejected:htf.rejected,
+      sourceTime:latest?.time??null, session:session(now), history:[], plan:null, signal:'WAIT',
+      stage:'HTF_CONTEXT', reason:'Timeframe H1 menampilkan struktur HTF & level likuiditas mayor.', fresh, levels:[] };
+  }
+  const ltf=normalize(candles,tf,now), htf=normalize(context,'H1',now);
   const cs=ltf.candles, hs=htf.candles, latest=cs.at(-1);
   const base={ model:MODEL.id, tf, candles:cs, context:structure(hs), rejected:ltf.rejected+htf.rejected,
     sourceTime:latest?.time??null, session:session(now), history:[], plan:null, signal:'WAIT', stage:'DATA',
@@ -151,13 +167,19 @@ export function analyze({ candles, context, tf='M15', now=Date.now()/1000, degra
             const risk=buy?entry-sl:sl-entry;
             const targets=levels.filter(l=>!l.used && l.kind===(buy?'high':'low') && (buy?l.level>entry:l.level<entry))
               .sort((x,y)=>Math.abs(x.level-entry)-Math.abs(y.level-entry));
-            const tp=targets[0]?.level, rr=(buy?tp-entry:entry-tp)/risk;
+            const nearestTarget=targets[0]?.level;
+            const validTarget=targets.find(t=>{
+              const r=(buy?t.level-entry:entry-t.level)/risk;
+              return Number.isFinite(r) && r>=MODEL.minRR;
+            }) || targets[0];
+            const tp=validTarget?.level, rr=(buy?tp-entry:entry-tp)/risk;
+            const tp1=nearestTarget, tp2=validTarget?.level;
             const location=bias.midpoint!=null && entry>=bias.low && entry<=bias.high && (buy?entry<=bias.midpoint:entry>=bias.midpoint);
             const contextFresh=closedContext.length>=30 && c.time+duration-(closedContext.at(-1)?.time+3600)<=3600+120;
             if (risk>0 && Number.isFinite(rr) && rr>=MODEL.minRR && location && contextFresh &&
                 !['OUTSIDE','CLOSED'].includes(session(c.time+duration))) {
               plan={ id:`${MODEL.id}:${tf}:${sweep.time}:${c.time}`, direction:sweep.direction,status:'PENDING',
-                createdAt:c.time,createdIndex:i,entry,sl,tp,risk,rr,fvg:{low:lo,high:hi},
+                createdAt:c.time,createdIndex:i,entry,sl,tp,tp1,tp2,risk,rr,fvg:{low:lo,high:hi},
                 sweep:{time:sweep.time,level:sweep.level,extreme:sweep.extreme},
                 mss:{time:sweep.mssTime,level:sweep.breakLevel}, contextBreak:bias.lastBreak };
               reason='FVG valid. Menunggu retest candle berikutnya; belum ada fill.';

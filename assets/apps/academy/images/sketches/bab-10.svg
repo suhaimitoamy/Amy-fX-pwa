@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="38" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Dealing Range: Lapangan Main IRL ↔ ERL</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Harga selalu bergerak di antara dua kutub: Batas Luar vs Celah Dalam</text>
+  
+    <rect x="108" y="162" width="684" height="62" fill="#dfc2cc"/><line x1="108" y1="224" x2="792" y2="224" stroke="#dc2626" stroke-width="2.8"/><text x="450" y="197.96" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">ERL ATAS (External Liquidity · Buy-Side SL di atas Swing High)</text>
+
+    <rect x="108" y="608" width="684" height="62" fill="#dfc2cc"/><line x1="108" y1="608" x2="792" y2="608" stroke="#dc2626" stroke-width="2.6"/><line x1="108" y1="670" x2="792" y2="670" stroke="#dc2626" stroke-width="2.8"/><text x="450" y="643.96" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">ERL BAWAH (External Liquidity · Sell-Side SL di bawah Swing Low)</text>
+
+    <rect x="272" y="386" width="372" height="84" fill="#cfe196"/><line x1="272" y1="470" x2="644" y2="470" stroke="#16a34a" stroke-width="2.8"/><text x="458" y="422" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">IRL (Internal Liquidity)</text><text x="458" y="446" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Celah FVG / Order Block di dalam range</text>
+
+    <line x1="108" y1="428" x2="792" y2="428" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"/><text x="828" y="434" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">EQ 50%</text>
+
+    <polyline points="152,608 284,218 382,428 508,390 648,192" fill="none" stroke="#5b21b6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="633.8,196.8 648,192 648.2,207.0" fill="none" stroke="#5b21b6" stroke-width="3.9000000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="94" y="260" width="192" height="74" rx="11" fill="#f3e5e9" stroke="#dc2626" stroke-width="2.3"/><text x="190" y="292" text-anchor="middle" font-size="18.5" font-weight="800" fill="#dc2626">1. Ambil ERL</text><text x="190" y="316" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Kuras bensin luar</text>
+    <rect x="592" y="498" width="224" height="78" rx="11" fill="#e6f2e2" stroke="#16a34a" stroke-width="2.3"/><text x="704" y="532" text-anchor="middle" font-size="18.5" font-weight="800" fill="#15803d">2. Masuk ke IRL</text><text x="704" y="556" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Isi ulang di FVG (50%)</text>
+
+    <text x="450" y="712" text-anchor="middle" font-size="17.5" font-weight="800" fill="#5b21b6">Rumus Abadi Market: Dari Batas Luar (ERL) → Masuk FVG (IRL) → Keluar ke ERL</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#dc2626"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">ERL (Luar Kotak):</tspan><tspan font-weight="500" fill="#1f2937"> tumpukan Stop Loss di pucuk atas dan dasar</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">bawah Dealing Range.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#16a34a"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">IRL (Dalam Kotak):</tspan><tspan font-weight="500" fill="#1f2937"> celah FVG dan Order Block tempat harga</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">mengisi ulang sebelum lari.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#5b21b6"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">Anti Nyasar:</tspan><tspan font-weight="500" fill="#1f2937"> jika harga baru menyapu ERL atas, jangan Buy —</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">tunggu turun ke IRL!</text>
+</svg>

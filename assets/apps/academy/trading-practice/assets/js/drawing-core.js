@@ -5,10 +5,10 @@
   if (root.AmyPracticeDrawing) return;
 
   var TYPE_ALIASES = Object.freeze({ zone: 'rectangle' });
-  var SINGLE_POINT = Object.freeze(['horizontal', 'horizontalRay', 'entry', 'stop', 'target', 'text', 'note', 'priceNote']);
-  var TWO_POINT = Object.freeze(['trend', 'fibonacci', 'priceRange', 'rectangle', 'arrow', 'circle']);
-  var THREE_POINT = Object.freeze(['parallelChannel', 'longPosition', 'shortPosition']);
-  var SUPPORTED = Object.freeze(SINGLE_POINT.concat(TWO_POINT, THREE_POINT, ['path']));
+  var SINGLE_POINT = Object.freeze(['horizontal', 'horizontalRay', 'vertical', 'cross', 'entry', 'stop', 'target', 'text', 'note', 'priceNote']);
+  var TWO_POINT = Object.freeze(['trend', 'fibonacci', 'priceRange', 'datePriceRange', 'rectangle', 'arrow', 'circle', 'ray', 'extended', 'regression', 'flat', 'fibTime', 'ellipse', 'forecast', 'dateRange', 'callout', 'ob', 'fvg', 'liquidity', 'ote', 'premium', 'discount']);
+  var THREE_POINT = Object.freeze(['fibExtension', 'parallelChannel', 'rotated', 'triangle', 'fibChannel', 'longPosition', 'shortPosition']);
+  var SUPPORTED = Object.freeze(SINGLE_POINT.concat(TWO_POINT, THREE_POINT, ['path', 'highlighter', 'polyline']));
 
   function finite(value) {
     var number = Number(value);
@@ -34,7 +34,7 @@
     if (SINGLE_POINT.indexOf(normalized) >= 0) return 1;
     if (TWO_POINT.indexOf(normalized) >= 0) return 2;
     if (THREE_POINT.indexOf(normalized) >= 0) return 3;
-    if (normalized === 'path') return 2;
+    if (['path','highlighter','polyline'].includes(normalized)) return 2;
     return 0;
   }
 
@@ -45,10 +45,15 @@
 
   function normalizeStyle(style) {
     style = style || {};
+    var colorStr = String(style.color || '').trim();
+    var isValidColor = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(colorStr) || /^(rgb|hsl)a?\(/.test(colorStr);
+    var ls = String(style.lineStyle || 'solid').toLowerCase();
+    var lineStyle = (ls === 'dashed' || ls === 'dotted') ? ls : 'solid';
     return {
-      color: /^#[0-9a-f]{6}$/i.test(style.color || '') ? style.color : null,
+      color: isValidColor ? colorStr : null,
       width: Number.isFinite(Number(style.width)) ? Math.max(1, Math.min(8, Number(style.width))) : 2,
-      opacity: style.opacity != null && Number.isFinite(Number(style.opacity)) ? Math.max(.1, Math.min(1, Number(style.opacity))) : 1
+      opacity: style.opacity != null && Number.isFinite(Number(style.opacity)) ? Math.max(.1, Math.min(1, Number(style.opacity))) : 1,
+      lineStyle: lineStyle
     };
   }
 
@@ -66,6 +71,14 @@
       style: normalizeStyle(input.style),
       replayCreatedAt: input.replayCreatedAt == null ? null : finite(input.replayCreatedAt),
       text: String(input.text || '').trim().slice(0, 240),
+      name: String(input.name || '').trim().slice(0,48),
+      frames: Array.isArray(input.frames) ? input.frames.filter(function (v) { return /^(M1|M5|M15|M30|H1|H4|D1)$/.test(v); }) : [],
+      fill: input.fill == null || !Number.isFinite(+input.fill) ? null : Math.min(1,Math.max(0,+input.fill)),
+      fontSize: Math.min(30,Math.max(8,Number(input.fontSize)||12)),
+      anchor: input.anchor === 'end' ? 'end' : 'start',
+      group: String(input.group || '').slice(0,32),
+      locked: Boolean(input.locked),
+      visible: input.visible !== false,
       createdAt: Number(input.createdAt || Date.now())
     };
   }
@@ -73,12 +86,14 @@
   function create(type, points, options) {
     options = options || {};
     return normalizeDrawing({
-      id: options.id,
+      id: options.id, name: options.name, group: options.group, frames: options.frames, fill: options.fill, fontSize: options.fontSize, anchor: options.anchor,
       type: type,
       points: points,
       style: options.style,
       replayCreatedAt: options.replayCreatedAt,
       text: options.text,
+      locked: options.locked,
+      visible: options.visible,
       createdAt: options.createdAt
     });
   }
@@ -93,6 +108,9 @@
       style: normalizeStyle(normalized.style),
       replayCreatedAt: normalized.replayCreatedAt,
       text: normalized.text,
+      group: normalized.group, name: normalized.name, frames: normalized.frames, fill: normalized.fill, fontSize: normalized.fontSize, anchor: normalized.anchor,
+      locked: normalized.locked,
+      visible: normalized.visible,
       createdAt: normalized.createdAt
     };
   }

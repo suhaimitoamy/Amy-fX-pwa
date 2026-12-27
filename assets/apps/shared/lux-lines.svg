@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 138" fill="none">
+<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c69b5d" stop-opacity="0"/><stop offset=".7" stop-color="#efc895" stop-opacity=".65"/><stop offset="1" stop-color="#deb074" stop-opacity=".28"/></linearGradient>
+<g stroke="url(#shine)" stroke-width=".75">
+<path d="M 0 -4 Q 90 44 160 62 T 232 138"/>
+<path d="M 6 -4 Q 95 46 160 62 T 232 132"/>
+<path d="M 12 -4 Q 100 48 160 62 T 232 126"/>
+<path d="M 18 -4 Q 105 50 160 62 T 232 120"/>
+<path d="M 24 -4 Q 110 52 160 62 T 232 114"/>
+<path d="M 30 -4 Q 115 54 160 62 T 232 108"/>
+<path d="M 36 -4 Q 120 56 160 62 T 232 102"/>
+<path d="M 42 -4 Q 125 58 160 62 T 232 96"/>
+<path d="M 48 -4 Q 130 60 160 62 T 232 90"/>
+<path d="M 54 -4 Q 135 62 160 62 T 232 84"/>
+<path d="M 60 -4 Q 140 64 160 62 T 232 78"/>
+<path d="M 66 -4 Q 145 66 160 62 T 232 72"/>
+<path d="M 72 -4 Q 150 68 160 62 T 232 66"/>
+<path d="M 78 -4 Q 155 70 160 62 T 232 60"/>
+<path d="M 84 -4 Q 160 72 160 62 T 232 54"/>
+<path d="M 90 -4 Q 165 74 160 62 T 232 48"/>
+</g></svg>

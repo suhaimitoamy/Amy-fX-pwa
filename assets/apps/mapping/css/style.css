@@ -19,7 +19,7 @@
 .amyfx-tf-menu.hidden{display:none}
 .amyfx-tf-menu-title{font-size:11px;font-weight:900;color:var(--muted);margin-bottom:8px}
 .amyfx-tf-menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.amyfx-tf-menu-grid button{min-height:30px!important;padding:5px!important;border-radius:9px!important;font-size:12px!important}
+.amyfx-tf-menu-grid button{min-height:42px!important;padding:5px!important;border-radius:9px!important;font-size:12px!important}
 .amyfx-cache-badge{display:inline-block;margin-left:8px;border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:3px 7px;font-size:10px;color:var(--gold);vertical-align:middle}
 .amyfx-status-connected{color:#4ade80!important}
 .amyfx-status-cache{color:var(--gold)!important}
@@ -28,7 +28,7 @@
 @media(max-width:520px){
   .killzone-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .tf-grid,.amyfx-tf-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  .tf-grid button,.amyfx-tf-grid button{min-height:40px!important;font-size:17px!important}
+  .tf-grid button,.amyfx-tf-grid button{min-height:42px!important;font-size:17px!important}
 }
 /* AMYFX_SYNC_FIX_CSS_END */
 
@@ -78,7 +78,7 @@
 .mapping-hero h1{margin:2px 0;font-size:18px}
 .tf-card,.setup-focus,.session-card{padding:14px}
 .compact-tf{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
-.compact-tf button{min-height:38px!important;padding:8px 4px!important;font-size:13px!important}
+.compact-tf button{min-height:42px!important;padding:8px 4px!important;font-size:13px!important}
 .setup-focus{border-color:rgba(212,175,55,.32);background:linear-gradient(180deg,#191919,#101010)}
 .setup-focus h2{color:#fff;font-size:16px}
 .setup-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}

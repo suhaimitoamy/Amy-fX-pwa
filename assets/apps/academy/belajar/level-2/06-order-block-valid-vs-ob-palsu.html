@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="id">
+<head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../../../icons/amy-fx-180.png">
+<script src="../../../../../platform-adapter.js"></script>
+<script src="../../../../../member-auth.js"></script>
+<script src="../../../../../pwa-live-price-bridge.js"></script>
+<script src="../../../../../pwa-update-bridge.js"></script>
+<script src="../../../../../pwa-bootstrap.js"></script>
+<script src="../../../../../pwa-market-reminders.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <title>Pelajaran 06: Order Block Valid vs OB Palsu — Amy FX Academy</title>
+  <link rel="stylesheet" href="../assets/micro-learning.css">
+  <style>
+    .ob-valid-svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+    .table-compare {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .table-compare th, .table-compare td {
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+    .table-compare th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ml-gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="micro-learning-body">
+
+<div class="ml-container">
+  <!-- Header / Breadcrumb -->
+  <header class="ml-header">
+    <a href="index.html" class="ml-back-link">
+      <span>←</span> Roadmap Level 2
+    </a>
+    <span class="ml-pill-tag">Pelajaran 06</span>
+  </header>
+
+  <!-- Title Box -->
+  <section class="ml-lesson-title-box">
+    <h1>Order Block Valid vs OB Palsu</h1>
+    <div class="ml-lesson-meta">
+      <span>⏱️ 4-5 Menit Baca</span>
+      <span>•</span>
+      <span>Level 2: Senjata Utama ICT</span>
+      <span>•</span>
+      <span>Kuis Interaktif</span>
+    </div>
+  </section>
+
+  <!-- Kotak 1: Inti Konsep -->
+  <article class="ml-card">
+    <h2><span>🛡️</span> 1. Inti Konsep: Jangan Tertipu Lilin Berlawanan Biasa!</h2>
+    <p>
+      Banyak trader mengira setiap kali melihat lilin merah sebelum lonjakan harga naik, lilin itu otomatis menjadi Bullish Order Block. Padahal kalau kamu asal pasang Limit Order di sana, siap-siap gigit jari karena harga menembusnya begitu saja tanpa permisi.
+    </p>
+    <div class="ml-analogi">
+      <div class="ml-analogi-title">Analogi Satpam Asli vs Satpam Gadungan</div>
+      Order Block asli itu ibarat <strong>satpam resmi berbadan kekar yang punya izin dinas</strong>. Dia punya bukti kekuatan nyata: berhasil menyapu Stop Loss lawan (Liquidity Sweep) lalu melompat meninggalkan celah robekan (FVG). Sebaliknya, kalau cuma lilin merah biasa di tengah jalan tanpa sapuan likuiditas, itu cuma <strong>satpam gadungan berseragam sewaan</strong>—begitu ditendang sedikit oleh arus pasar, pos penjagaannya langsung roboh jebol!
+    </div>
+    <p>
+      Order Block valid adalah jejak nyata di mana Smart Money benar-benar menghabisi likuiditas pihak lawan sebelum menerbangkan atau membanting harga.
+    </p>
+  </article>
+
+  <!-- Kotak 2: Syarat Baku / Checklist Memilih -->
+  <article class="ml-card">
+    <h2><span>📋</span> 2. Tiga Syarat Mutlak Order Block Valid (Grade A+)</h2>
+    <ul style="padding-left: 20px; margin: 10px 0; display: grid; gap: 10px;">
+      <li>
+        <strong>1. Wajib Sapu Likuiditas Lawan (Liquidity Sweep):</strong> Ekor lilin OB wajib terlebih dahulu menusuk pucuk atau lembah sebelumnya (Swing High/Low, Equal Highs/Lows, atau IDM). Tanpa sapuan likuiditas, tidak ada bensin bahan bakar!
+      </li>
+      <li>
+        <strong>2. Ledakan Nyata (Displacement) &amp; Meninggalkan FVG:</strong> Lilin setelah OB harus berupa lonjakan bodi penuh yang memecahkan struktur pasar (BOS/MSS) dan menyisakan celah Fair Value Gap (FVG) yang bersih.
+      </li>
+      <li>
+        <strong>3. Masih Segar &amp; Belum Pernah Dijemput (Fresh Unmitigated):</strong> Bodi lilin OB dan batas 50% Mean Threshold (MT) belum pernah tersentuh oleh ayunan lilin sesudahnya sejak terbentuk.
+      </li>
+    </ul>
+  </article>
+
+  <!-- Kotak 3: Contoh Visual / Tabel Komparasi -->
+  <article class="ml-card">
+    <h2><span>📊</span> 3. Visual &amp; Komparasi: OB Institusi vs Jebakan Retail</h2>
+
+    <!-- Visual Diagram SVG -->
+    <div class="ml-diagram">
+      <div class="ml-diagram-title">Struktur Bullish OB Valid: Sweep + Displacement + FVG</div>
+      <svg class="ob-valid-svg" viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Garis Likuiditas Disapu -->
+        <line x1="40" y1="130" x2="160" y2="130" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="45" y="122" fill="#f87171" font-size="10" font-weight="bold">Sell-Side Liquidity (SSL)</text>
+
+        <!-- Lilin OB Menusuk SSL (Sweep) -->
+        <line x1="130" y1="80" x2="130" y2="170" stroke="#ef4444" stroke-width="2"/>
+        <rect x="118" y="95" width="24" height="45" fill="#ef4444" rx="2"/>
+        <text x="130" y="195" fill="#fca5a5" font-size="10" text-anchor="middle" font-weight="bold">Lilin OB (Sweep SSL)</text>
+
+        <!-- Displacement Candle Hijau -->
+        <line x1="180" y1="20" x2="180" y2="135" stroke="#10b981" stroke-width="2"/>
+        <rect x="168" y="30" width="24" height="95" fill="#10b981" rx="2"/>
+
+        <!-- Lilin Lanjutan -->
+        <line x1="225" y1="10" x2="225" y2="80" stroke="#10b981" stroke-width="2"/>
+        <rect x="213" y="15" width="24" height="50" fill="#10b981" rx="2"/>
+
+        <!-- FVG Terbentuk -->
+        <rect x="142" y="80" width="71" height="25" fill="rgba(212,168,50,0.25)" stroke="#d4a832" stroke-width="1" stroke-dasharray="3 3" rx="2"/>
+        <text x="220" y="97" fill="#fbbf24" font-size="10" font-weight="bold">FVG Tertinggal</text>
+
+        <!-- Garis BOS -->
+        <line x1="210" y1="40" x2="420" y2="40" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="360" y="32" fill="#38bdf8" font-size="10" font-weight="bold">BOS Valid</text>
+
+        <!-- Retest Mitigasi -->
+        <path d="M 280 25 Q 320 100 350 115" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2 2" fill="none"/>
+        <circle cx="350" cy="115" r="4" fill="#34d399"/>
+        <text x="360" y="120" fill="#34d399" font-size="10" font-weight="bold">Entry Mitigasi</text>
+      </svg>
+    </div>
+
+    <table class="table-compare">
+      <thead>
+        <tr>
+          <th>Pembeda Utama</th>
+          <th>OB Asli Institusi (A+ Valid)</th>
+          <th>OB Gadungan (Jebakan Retail)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Aksi Awal</strong></td>
+          <td>Menyapu Stop Loss lawan (ekor menusuk High/Low lama).</td>
+          <td>Nol sweep; terbentuk melayang di udara kosong.</td>
+        </tr>
+        <tr>
+          <td><strong>Daya Dorong</strong></td>
+          <td>Melompat kencang, pecah struktur (BOS), tinggal FVG lebar.</td>
+          <td>Lilin sesudahnya kurus-kurus dan tidak meninggalkan FVG.</td>
+        </tr>
+        <tr>
+          <td><strong>Status Kotak</strong></td>
+          <td>Masih segar; belum pernah dicolek lilin berikutnya.</td>
+          <td>Sudah berulang kali ditusuk atau diuji bolak-balik.</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+
+  <!-- Kotak 4: Aturan Main Eksekusi -->
+  <article class="ml-card">
+    <h2><span>🎯</span> 4. Aturan Main Eksekusi (Rule of Thumb)</h2>
+    <div class="ml-aturan">
+      <div class="ml-aturan-title">📏 Panduan Entry &amp; Stop Loss Anti-Gagal</div>
+      <p style="margin: 0 0 6px 0;">
+        • <strong>Titik Pasang Order:</strong> Pasang Limit Order di harga pembukaan (Open) bodi lilin OB untuk entry aman, atau tepat di garis 50% Mean Threshold (MT) bodi OB untuk rasio Risk-to-Reward (RR) yang super hemat.
+      </p>
+      <p style="margin: 0 0 6px 0;">
+        • <strong>Batas Stop Loss Mutlak:</strong> Letakkan Stop Loss 1 hingga 2 pip di luar ujung ekor terluar lilin Order Block. Ekor itulah benteng perlindungan terakhir bank besar.
+      </p>
+      <p style="margin: 0;">
+        • <strong>Tanda Batal (Invalidasi):</strong> Kalau ada lilin retest yang ditutup bodi penuh (body close) menembus batas tengah 50% Mean Threshold, anggap benteng tersebut sudah rusak. Langsung batalkan rencana entry!
+      </p>
+    </div>
+  </article>
+
+  <!-- Kuis Interaktif 1 Soal -->
+  <section class="ml-quiz-card" data-lesson-id="level-2-06">
+    <span class="ml-quiz-badge">Uji Pemahaman Cepat</span>
+    <h3 class="ml-quiz-question">
+      Manakah kombinasi syarat yang membuktikan bahwa sebuah Bearish Order Block (-OB) adalah area institusi asli berkategori Grade A+?
+    </h3>
+    <div class="ml-quiz-options">
+      <button type="button" class="ml-quiz-btn" data-correct="false" data-explanation="Ukuran candle besar di tengah konsolidasi tanpa adanya aksi sweep likuiditas sering kali hanyalah jebakan volatilitas pasar.">
+        A. Candlenya berwarna hijau paling tebal di tengah chart sideways tanpa memecahkan swing high/low.
+      </button>
+
+      <button type="button" class="ml-quiz-btn" data-correct="true" data-explanation="Tepat sekali! Tiga pilar satpam asli institusi: menusuk menyapu likuiditas lawan (BSL/High), meluncurkan dorongan bodi tebal yang meninggalkan FVG bersih, dan memecahkan struktur pasar ke bawah (BOS/MSS).">
+        B. Lilin OB menyapu Buy-Side Liquidity (BSL) swing sebelumnya, diikuti longsoran impulsif yang meninggalkan FVG serta memecahkan struktur pasar ke bawah.
+      </button>
+
+      <button type="button" class="ml-quiz-btn" data-correct="false" data-explanation="Metode institusi ICT murni membaca likuiditas lilin, bukan mengandalkan indikator oscillator retail seperti RSI.">
+        C. Lilin OB bertepatan dengan garis overbought indikator RSI di timeframe 1 menit.
+      </button>
+    </div>
+    <div class="ml-quiz-feedback"></div>
+  </section>
+
+  <!-- Step Footer Navigation -->
+  <footer class="ml-nav-footer">
+    <a href="05-fvg-kuat-vs-fvg-lemah.html" class="ml-btn-nav ml-btn-prev">
+      <span>←</span> Pelajaran 05
+    </a>
+    <a href="07-memilih-fvg-vs-ob.html" class="ml-btn-nav ml-btn-next">
+      <span>Lanjut: Memilih FVG vs OB</span>
+      <span>→</span>
+    </a>
+  </footer>
+</div>
+
+<script src="../assets/micro-learning.js"></script>
+</body>
+</html>

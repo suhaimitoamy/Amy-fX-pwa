@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="37" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Arsitektur Stop Loss &amp; Target TP1 / TP2</text>
+  <text x="450" y="102" text-anchor="middle" font-size="20" font-weight="500" fill="#334155">Taruh SL di titik logika batal — bukan sempit-sempit biar Lot kelihatan besar</text>
+  
+    <line x1="96" y1="198" x2="804" y2="198" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/><text x="450" y="182" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">TP2 / DOL 2: External Liquidity (PDH / PWH Fresh) → R:R 1:3+</text>
+    <line x1="96" y1="306" x2="804" y2="306" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 5"/><text x="450" y="290" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">TP1 / DOL 1: Target Realistis Terdekat (Asia High / Swing) → R:R 1:1.5</text>
+
+    <polyline points="120,440 220,566 335,345 442,488 585,298 728,198" fill="none" stroke="#5b21b6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="713.0,197.7 728,198 723.1,212.2" fill="none" stroke="#5b21b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="364" y="464" width="210" height="48" fill="#cfe196"/><line x1="364" y1="512" x2="574" y2="512" stroke="#16a34a" stroke-width="2.8"/><text x="469" y="491.84" text-anchor="middle" font-size="19.5" font-weight="800" fill="#15803d">ENTRY BUY (FVG)</text>
+    <line x1="96" y1="570" x2="804" y2="570" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/><text x="640" y="556" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Titik Ujung Wick Sweep (Struktur Batal)</text>
+    <rect x="96" y="570" width="708" height="42" fill="#dfc2cc"/><line x1="96" y1="612" x2="804" y2="612" stroke="#dc2626" stroke-width="2.8"/><text x="450" y="594.36" text-anchor="middle" font-size="19.5" font-weight="800" fill="#dc2626">ZONA NAPAS SPREAD GOLD (+5 s.d. +10 Pips / $0.5–$1.0 Ekstra)</text>
+    <line x1="96" y1="612" x2="804" y2="612" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><text x="450" y="638" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">STOP LOSS AKHIR DI MT5</text>
+
+    <text x="450" y="694" text-anchor="middle" font-size="17.5" font-weight="800" fill="#5b21b6">SL Struktural = Titik Invalidasi Asli + Buffer Spread Gold (Bukan Angka Dolar Acak!)</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#dc2626"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">SL Struktural + Buffer:</tspan><tspan font-weight="500" fill="#1f2937"> letakkan di luar ujung ekor Sweep / OB</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">ditambah napas 5–10 pips Gold.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#16a34a"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">Target Logis (DOL):</tspan><tspan font-weight="500" fill="#1f2937"> pasang TP1 di kolam terdekat yang Fresh,</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">baru sisakan ke DOL 2.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#5b21b6"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">Anti R:R Palsu:</tspan><tspan font-weight="500" fill="#1f2937"> jika jarak ke TP1 tidak sampai 1:1,5 vs SL</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">struktural, jangan memaksa masuk!</text>
+</svg>

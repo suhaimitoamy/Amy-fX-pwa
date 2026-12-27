@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="39" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Corong Top-Down: H4/H1 → M15 → M5</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Kompas di Timeframe Besar, sabar koreksi, baru tembak di Timeframe Kecil</text>
+  
+    <rect x="78" y="152" width="744" height="134" fill="#eae6f8" stroke="#5b21b6" stroke-width="2"/><line x1="78" y1="286" x2="822" y2="286" stroke="#5b21b6" stroke-width="2.8"/><text x="450" y="213" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">1. H4 / H1 = KOMPAS ARAH BESAR (Jangan Dilawan!)</text><text x="450" y="237" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Contoh: H1 sedang BULLISH kuat mengejar target PDH di atas</text>
+
+    <line x1="450" y1="292" x2="450" y2="332" stroke="#5b21b6" stroke-width="3.6"/>
+    <polyline points="457.1,324.3 450,334 442.9,324.3" fill="none" stroke="#5b21b6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="138" y="340" width="624" height="134" fill="#f6eedb" stroke="#b45309" stroke-width="2"/><line x1="138" y1="474" x2="762" y2="474" stroke="#b45309" stroke-width="2.8"/><text x="450" y="401" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">2. M15 = ZONA TUNGGU &amp; PETA PERANG</text><text x="450" y="425" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">M15 kelihatan turun — padahal cuma koreksi (Diskon) ke FVG/OB H1!</text>
+
+    <line x1="450" y1="480" x2="450" y2="520" stroke="#16a34a" stroke-width="3.6"/>
+    <polyline points="457.1,512.3 450,522 442.9,512.3" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="200" y="528" width="500" height="134" fill="#e6f2e2" stroke="#16a34a" stroke-width="2"/><line x1="200" y1="662" x2="700" y2="662" stroke="#16a34a" stroke-width="2.8"/><text x="450" y="589" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">3. M5 = PELATUK ENTRY SNIPER</text><text x="450" y="613" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Tunggu M5 berbalik naik (MSS) di zona diskon M15 → BUY!</text>
+
+    <text x="450" y="704" text-anchor="middle" font-size="17.5" font-weight="800" fill="#dc2626">Konflik antar-timeframe? Ikuti H4/H1, pakai M15/M5 untuk cari diskon!</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#5b21b6"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">H4/H1 (Peta):</tspan><tspan font-weight="500" fill="#1f2937"> tentukan dulu harga mau menuju Utara (Buy) atau</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">Selatan (Sell).</text>
+  <circle cx="88" cy="829" r="7.5" fill="#b45309"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#b45309">M15 (Zona Tunggu):</tspan><tspan font-weight="500" fill="#1f2937"> tandai area murah/mahal agar tidak beli di</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">pucuk.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#16a34a"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">M5 (Pelatuk):</tspan><tspan font-weight="500" fill="#1f2937"> eksekusi hanya saat M5 berbelok searah lagi dengan</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">H4/H1.</text>
+</svg>

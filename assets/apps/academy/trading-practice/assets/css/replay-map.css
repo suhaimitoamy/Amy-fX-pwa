@@ -1,0 +1,63 @@
+@layer studio {
+  .rs-active #replayWorkspace .rs-mapping .lab-panel[hidden] { display:none!important }
+  .rs-active .rs-mapping #mapHeadline {
+    color:var(--ink);font-size:18px;letter-spacing:-.025em;line-height:1.35!important;
+    font-weight:700;padding:0 0 12px;white-space:normal
+  }
+  .rs-mapping #labStep {color:var(--weak);font-size:12px;font-weight:500}
+  .rs-active .rs-mapping #mapDetail {
+    display:grid;gap:12px;font:13px/1.45 Inter,system-ui,sans-serif;
+    font-variant-numeric:tabular-nums;white-space:normal!important;overflow:visible
+  }
+  .rs-mapping .rm-tabs {
+    display:grid;grid-template-columns:repeat(4,1fr);background:var(--chip);gap:4px;
+    padding:4px;border-radius:15px;border:1px solid var(--edge)
+  }
+  .rs-active #mapDetail button {
+    color:var(--weak)!important;font:600 13px Inter,system-ui!important;display:flex;
+    align-items:center;justify-content:center;gap:6px;cursor:pointer;
+    border:0!important;background:transparent!important;border-radius:11px!important;padding:8px!important
+  }
+  .rs-active #mapDetail .rm-tabs button[aria-pressed=true] {
+    color:var(--accent)!important;background:color-mix(in srgb,var(--solid) 13%,transparent)!important;
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 26%,transparent)
+  }
+  #mapDetail .rm-block,#mapDetail .rm-mentor,#mapDetail .rm-inspect {
+    background:linear-gradient(130deg,var(--chip),transparent);border:1px solid var(--edge);
+    padding:14px;border-radius:18px;min-width:0
+  }
+  #mapDetail .rm-mentor,#mapDetail .rm-inspect {
+    border-color:color-mix(in srgb,var(--accent) 24%,var(--edge));
+    background:linear-gradient(130deg,color-mix(in srgb,var(--solid) 9%,transparent),var(--chip))
+  }
+  #mapDetail .rm-inspect>button {float:right;margin:-10px -8px 0 0;width:42px}
+  #mapDetail .rm-title {display:flex;gap:8px;align-items:center;font-size:14px;font-weight:650;margin-bottom:8px}
+  #mapDetail .rm-direction {display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:650}
+  #mapDetail svg {width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+  #mapDetail .rm-row {display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;line-height:1.5}
+  #mapDetail .rm-row span,#mapDetail small,.rs-mapping .rm-content>small,#mapDetail .rm-muted {color:var(--weak)}
+  #mapDetail .rm-row strong {max-width:56%;font-weight:580;text-align:right}
+  #mapDetail small {font-size:11px;letter-spacing:.01em;font-weight:500}
+  #mapDetail p {margin:7px 0;color:var(--ink);line-height:1.6}
+  #mapDetail p.rm-warning {color:var(--accent);margin:0;padding:0 0 2px}
+  #mapDetail .rm-meter {height:5px;position:relative;border-radius:4px;margin:6px 5px 10px;
+    background:linear-gradient(90deg,var(--up) 49.6%,var(--ink) 49.6% 50.4%,var(--down) 50.4%)}
+  #mapDetail .rm-meter i {position:absolute;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--panel)}
+  #mapDetail .rm-up {color:var(--up)}
+  #mapDetail .rm-down {color:var(--down)}
+  #mapDetail .rm-gold,#mapDetail .rm-inspect strong {color:var(--accent)}
+  .rs-active #mapDetail button.rm-zone {
+    display:grid;grid-template-columns:1fr auto;justify-items:start;width:100%;text-align:left;
+    background:var(--chip)!important;margin:6px 0;gap:2px;padding:10px 12px!important
+  }
+  #mapDetail .rm-zone strong {grid-column:1/-1;color:var(--ink);font-weight:530}
+  .rs-active #mapDetail button:is(.rm-next,.rm-follow) {color:var(--accent)!important;background:var(--chip)!important}
+  #mapDetail details {margin-top:6px}
+  .rs-active .rm-content summary {display:list-item;color:var(--weak);font-size:13px;line-height:30px;cursor:pointer;border-color:var(--edge)}
+  .rs-active .rm-layers {margin:10px 0 0}
+  .rs-active .rm-layers summary {color:var(--ink);font-weight:600}
+  .rs-active .rs-pane #mapCopy {width:100%;border-radius:12px!important;border:1px solid var(--edge)!important;background:var(--chip)!important;color:var(--accent)!important}
+  .rs-active .rs-pane #mapCopy:disabled {display:none!important}
+  .rs-active .rs-pane #mapCopy:enabled {background:var(--solid)!important;color:#171a21!important}
+  .rs-active .rs-mapping .rm-content>small {display:block;font-size:12px;margin:8px 0 18px}
+}

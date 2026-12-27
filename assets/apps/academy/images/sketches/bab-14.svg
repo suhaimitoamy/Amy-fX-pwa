@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="38" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Daily Bias: Anatomi Lilin OLHC vs OHLC</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Lilin harian Bullish selalu turun nyolek bensin dulu sebelum terbang naik</text>
+  
+    <line x1="450" y1="146" x2="450" y2="716" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7 6"/>
+
+    <!-- KIRI: BULLISH OLHC -->
+    <text x="235" y="166" text-anchor="middle" font-size="21.5" font-weight="800" fill="#15803d">DAILY BULLISH (O-L-H-C)</text>
+    <line x1="130" y1="200" x2="130" y2="588" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><rect x="104" y="260" width="52" height="220" rx="2.5" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+    <text x="130" y="618" text-anchor="middle" font-size="14.5" font-weight="700" fill="#15803d">1 Candle Daily</text>
+
+    <line x1="184" y1="480" x2="418" y2="480" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/><text x="356" y="468" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Open NYMO</text>
+    <polyline points="200,480 260,585 335,360 398,206" fill="none" stroke="#16a34a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="385.2,213.9 398,206 401.6,220.6" fill="none" stroke="#16a34a" stroke-width="3.9000000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="260" cy="585" r="7" fill="#dc2626"/>
+    <text x="278" y="616" text-anchor="middle" font-size="15.5" font-weight="800" fill="#dc2626">LOW (Sapu SSL / Judas)</text>
+    <text x="355" y="196" text-anchor="middle" font-size="15.5" font-weight="800" fill="#15803d">HIGH (Target PDH)</text>
+
+    <!-- KANAN: BEARISH OHLC -->
+    <text x="665" y="166" text-anchor="middle" font-size="21.5" font-weight="800" fill="#dc2626">DAILY BEARISH (O-H-L-C)</text>
+    <line x1="770" y1="198" x2="770" y2="590" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><rect x="744" y="280" width="52" height="230" rx="2.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+    <text x="770" y="618" text-anchor="middle" font-size="14.5" font-weight="700" fill="#dc2626">1 Candle Daily</text>
+
+    <line x1="482" y1="280" x2="718" y2="280" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/><text x="540" y="268" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Open NYMO</text>
+    <polyline points="500,280 568,200 645,410 705,582" fill="none" stroke="#dc2626" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="709.3,567.6 705,582 692.7,573.4" fill="none" stroke="#dc2626" stroke-width="3.9000000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="568" cy="200" r="7" fill="#dc2626"/>
+    <text x="588" y="192" text-anchor="middle" font-size="15.5" font-weight="800" fill="#dc2626">HIGH (Sapu BSL / Judas)</text>
+    <text x="645" y="608" text-anchor="middle" font-size="15.5" font-weight="800" fill="#dc2626">LOW (Target PDL)</text>
+
+    <rect x="74" y="636" width="752" height="86" fill="rgba(255,255,255,0.48)" stroke="#5b21b6" stroke-width="2"/><line x1="74" y1="722" x2="826" y2="722" stroke="#5b21b6" stroke-width="2.8"/><text x="450" y="673" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">Rumus Cek Next-Day Expansion (Candle Kemarin)</text><text x="450" y="697" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Kalau kemarin sapu PDL lalu tutup tebal di atas PDL → hari ini cari BUY menuju PDH!</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#16a34a"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">Bullish (O-L-H-C):</tspan><tspan font-weight="500" fill="#1f2937"> Open → turun cetak Low palsu (diskon di bawah</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">NYMO) → lari ke High.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#dc2626"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">Bearish (O-H-L-C):</tspan><tspan font-weight="500" fill="#1f2937"> Open → naik cetak High palsu (mahal di atas</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">NYMO) → jatuh ke Low.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#5b21b6"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">Bukan Ramalan:</tspan><tspan font-weight="500" fill="#1f2937"> bias harian cukup membaca ke PDL/PDH/FVG mana</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">harga paling logis menuju.</text>
+</svg>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../../../icons/amy-fx-180.png">
+<script src="../../../../../platform-adapter.js"></script>
+<script src="../../../../../member-auth.js"></script>
+<script src="../../../../../pwa-live-price-bridge.js"></script>
+<script src="../../../../../pwa-update-bridge.js"></script>
+<script src="../../../../../pwa-bootstrap.js"></script>
+<script src="../../../../../pwa-market-reminders.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <title>Pelajaran 07: Memilih FVG vs Order Block — Amy FX Academy</title>
+  <link rel="stylesheet" href="../assets/micro-learning.css">
+  <style>
+    .fvg-ob-svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+    }
+    .table-compare {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .table-compare th, .table-compare td {
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+    .table-compare th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ml-gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="micro-learning-body">
+
+<div class="ml-container">
+  <!-- Header / Breadcrumb -->
+  <header class="ml-header">
+    <a href="index.html" class="ml-back-link">
+      <span>←</span> Roadmap Level 2
+    </a>
+    <span class="ml-pill-tag">Pelajaran 07</span>
+  </header>
+
+  <!-- Title Box -->
+  <section class="ml-lesson-title-box">
+    <h1>Memilih FVG vs Order Block</h1>
+    <div class="ml-lesson-meta">
+      <span>⏱️ 4 Menit Baca</span>
+      <span>•</span>
+      <span>Level 2: Senjata Utama ICT</span>
+      <span>•</span>
+      <span>Kuis Interaktif</span>
+    </div>
+  </section>
+
+  <!-- Kotak 1: Inti Konsep -->
+  <article class="ml-card">
+    <h2><span>⚖️</span> 1. Inti Konsep: Dilema Klasik Memilih FVG atau OB</h2>
+    <p>
+      Pernahkah kamu mengalami dilema ini: ada FVG bersih di atas, tapi di bawahnya ada Order Block yang juga sangat menggoda? Kalau pasang pending order di FVG, takut harga bablas turun ke OB dan kena Stop Loss. Tapi kalau menunggu di OB, harga malah cuma mencolek FVG sedikit lalu terbang meninggalkanmu.
+    </p>
+    <div class="ml-analogi">
+      <div class="ml-analogi-title">Analogi Mobil Balap F1 vs Bus Jemputan</div>
+      Kuncinya ada pada <strong>kecepatan momentum pasar</strong>. Saat pasar sedang tancap gas gila-gilaan ibarat <strong>mobil balap F1</strong>, harga tidak punya waktu untuk putar balik jauh—dia cuma mampir sekejap menyenggol bibir FVG lalu langsung melesat kencang. Namun saat pasar sedang santai ibarat <strong>bus jemputan</strong> yang ingin mengisi seluruh kursi penumpang sampai penuh muatan, harga akan berputar balik turun lebih dalam ke garasi asal untuk menjemput Order Block sebelum jalan jauh!
+    </div>
+    <p>
+      Jadi, kamu tidak perlu menebak secara buta. Karakter ayunan harga memberi petunjuk jelas zona mana yang akan dijemput.
+    </p>
+  </article>
+
+  <!-- Kotak 2: Syarat Baku / Checklist Memilih -->
+  <article class="ml-card">
+    <h2><span>📋</span> 2. Tiga Skenario Menentukan Pilihan Entry</h2>
+    <ul style="padding-left: 20px; margin: 10px 0; display: grid; gap: 10px;">
+      <li>
+        <strong>1. Momentum Sangat Kencang (Trending Agresif):</strong> Pilih <strong>FVG</strong>. Pada saat ledakan tren besar, algoritma tidak membiarkan harga turun terlalu dalam ke OB karena bank besar buru-buru mengejar target likuiditas berikutnya.
+      </li>
+      <li>
+        <strong>2. Koreksi Santai &amp; Merayap (Kompresi):</strong> Pilih <strong>Order Block</strong>. Kalau harga kembali turun pelan-pelan sambil membentuk anak tangga atau Equal Lows di depan FVG, celah FVG itu biasanya cuma dijadikan batu loncatan yang ditembus untuk menjemput OB di titik paling bawah.
+      </li>
+      <li>
+        <strong>3. Skenario Bersarang (FVG Nempel di Bodi OB):</strong> Setup Grade A+ paling mantap! Titik pertemuan antara batas bodi OB dan 50% CE FVG adalah zona pantulan paling mematikan dengan akurasi tertinggi.
+      </li>
+    </ul>
+  </article>
+
+  <!-- Kotak 3: Contoh Visual / Tabel Komparasi -->
+  <article class="ml-card">
+    <h2><span>📊</span> 3. Visual &amp; Matriks Penentuan Prioritas Entry</h2>
+
+    <!-- Visual Diagram SVG -->
+    <div class="ml-diagram">
+      <div class="ml-diagram-title">Hierarki Zona: FVG Lebih Awal Dijemput vs OB Titik Ekstrem</div>
+      <svg class="fvg-ob-svg" viewBox="0 0 460 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Area Order Block Bawah -->
+        <rect x="50" y="145" width="360" height="40" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 3" rx="4"/>
+        <text x="60" y="170" fill="#38bdf8" font-size="11" font-weight="bold">ORDER BLOCK EKSTREM (Benteng Terakhir / SL Tipis)</text>
+
+        <!-- Area FVG Atas -->
+        <rect x="50" y="70" width="360" height="40" fill="rgba(212, 168, 50, 0.15)" stroke="#d4a832" stroke-width="1.2" stroke-dasharray="3 3" rx="4"/>
+        <text x="60" y="95" fill="#fbbf24" font-size="11" font-weight="bold">FAIR VALUE GAP (Magnet Rebalance Cepat / Momentum Kuat)</text>
+
+        <!-- Garis Pantulan Cepat FVG -->
+        <path d="M 380 30 L 320 85 L 260 20" stroke="#34d399" stroke-width="2.5" fill="none"/>
+        <circle cx="320" cy="85" r="4" fill="#34d399"/>
+        <text x="330" y="75" fill="#34d399" font-size="10" font-weight="bold">Reaksi Cepat di FVG</text>
+
+        <!-- Garis Penetrasi Dalam ke OB -->
+        <path d="M 220 30 L 160 160 L 110 30" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2 2" fill="none"/>
+        <circle cx="160" cy="160" r="4" fill="#38bdf8"/>
+        <text x="170" y="155" fill="#38bdf8" font-size="10" font-weight="bold">Reaksi Dalam di OB</text>
+      </svg>
+    </div>
+
+    <table class="table-compare">
+      <thead>
+        <tr>
+          <th>Kondisi Pasar</th>
+          <th>Prioritas Utama Kamu</th>
+          <th>Posisi Stop Loss Aman</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tren Kencang / Ledakan Impuls (Mobil Balap)</strong></td>
+          <td><strong>FVG</strong> (Bibir atau 50% CE)</td>
+          <td>Tetap di luar ekor OB (bukan di bibir FVG).</td>
+        </tr>
+        <tr>
+          <td><strong>Koreksi Santai / Merayap (Bus Jemputan)</strong></td>
+          <td><strong>Order Block</strong> (Titik 50% MT)</td>
+          <td>1-2 pip di balik ekor terluar OB.</td>
+        </tr>
+        <tr>
+          <td><strong>FVG Nempel di Bodi OB (Bersarang)</strong></td>
+          <td><strong>Konfluensi Dobel</strong></td>
+          <td>Persis di balik titik ekstrim lilin OB.</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+
+  <!-- Kotak 4: Aturan Main Eksekusi -->
+  <article class="ml-card">
+    <h2><span>🎯</span> 4. Aturan Main Eksekusi (Rule of Thumb)</h2>
+    <div class="ml-aturan">
+      <div class="ml-aturan-title">📏 Trik Split Order: Solusi Damai Anti-FOMO</div>
+      <p style="margin: 0 0 6px 0;">
+        • <strong>Teknik Bagi Dua Peluru (Split Risk):</strong> Kalau kamu bingung memilih, bagi lot kamu menjadi dua. Pasang 50% lot di bibir FVG, dan pasang 50% sisanya sebagai Limit Order di 50% Mean Threshold Order Block.
+      </p>
+      <p style="margin: 0 0 6px 0;">
+        • <strong>Stop Loss Wajib Satu Tempat:</strong> Kunci rahasianya, Stop Loss kedua order tersebut <strong>wajib ditaruh di tempat yang sama</strong>, yaitu di luar ekor Order Block paling bawah. Jangan taruh SL di bawah FVG kalau masih ada OB segar di bawahnya, karena ekor harga suka menusuk OB sebelum terbang!
+      </p>
+      <p style="margin: 0;">
+        • <strong>Kalau FVG Ditembus Bodi Lilin:</strong> Jangan panik cut loss sembarangan. Selama ekor OB di bawah belum dijebol, order keduamu di OB akan terjemput dengan harga yang jauh lebih murah.
+      </p>
+    </div>
+  </article>
+
+  <!-- Kuis Interaktif 1 Soal -->
+  <section class="ml-quiz-card" data-lesson-id="level-2-07">
+    <span class="ml-quiz-badge">Uji Pemahaman Cepat</span>
+    <h3 class="ml-quiz-question">
+      Pasar emas sedang melaju dalam tren Bullish super agresif setelah rilis berita. Terbentuk Bullish FVG lebar di M15 dan ada Bullish Order Block di bawahnya. Keputusan entry mana yang paling tepat dan bijak?
+    </h3>
+    <div class="ml-quiz-options">
+      <button type="button" class="ml-quiz-btn" data-correct="false" data-explanation="Pada saat tren sangat agresif, menunggu harga turun menyentuh Order Block sering kali membuat trader tertinggal pergerakan besar karena harga hanya menyerap FVG lalu melesat.">
+        A. Menghapus semua rencana Buy di FVG dan hanya bersedia entry jika harga turun jauh menyentuh OB.
+      </button>
+
+      <button type="button" class="ml-quiz-btn" data-correct="true" data-explanation="Tepat sekali! Saat momentum tren sangat bertenaga, algoritma umumnya hanya melakukan rebalance pada FVG sebelum melanjutkan tren, sehingga entry di FVG (atau membagi risiko antara FVG dan OB dengan SL di bawah OB) adalah langkah terbaik.">
+        B. Memprioritaskan entry pada FVG atau membagi posisi (split order) dengan Stop Loss tetap diproteksi di balik ekor Order Block.
+      </button>
+
+      <button type="button" class="ml-quiz-btn" data-correct="false" data-explanation="Memasang Stop Loss tepat di bibir bawah FVG saat ada OB aktif di bawahnya sangat berisiko terkena ekor likuiditas institusi.">
+        C. Membuka posisi Buy di FVG dengan Stop Loss sangat rapat tepat di bawah garis FVG tanpa menghiraukan OB.
+      </button>
+    </div>
+    <div class="ml-quiz-feedback"></div>
+  </section>
+
+  <!-- Step Footer Navigation -->
+  <footer class="ml-nav-footer">
+    <a href="06-order-block-valid-vs-ob-palsu.html" class="ml-btn-nav ml-btn-prev">
+      <span>←</span> Pelajaran 06
+    </a>
+    <a href="08-inducement-idm.html" class="ml-btn-nav ml-btn-next">
+      <span>Lanjut: Inducement (IDM)</span>
+      <span>→</span>
+    </a>
+  </footer>
+</div>
+
+<script src="../assets/micro-learning.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+:root[data-amyfx-theme=light]{color-scheme:light}
+body{margin:0;min-height:100dvh;font:15px/1.65 var(--lg-font);overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:4;padding-top:env(safe-area-inset-top,0)}
+header div,main,footer{max-width:690px;margin:auto}
+header div,.row{display:flex;align-items:center;gap:8px}
+header strong{flex:1;letter-spacing:-.04em;line-height:1.2}
+header div>a:first-child{display:grid;place-items:center;font-size:28px}
+.old{font-size:13px}
+h1,h2{font-size:23px;line-height:1.25;letter-spacing:-.025em;margin:12px 0}
+h2{font-size:19px}
+small,.dim{color:var(--lg-muted);font-size:13px}
+.tag{color:var(--lg-accent);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:bold}
+a{color:var(--lg-accent);text-decoration:none}
+a,button,summary{cursor:pointer}
+.card{border-radius:20px;padding:16px;margin:14px 0}
+.row{flex-wrap:wrap;margin:12px 0}
+.row>*{flex:auto;min-width:0}
+.row>small{text-align:right}
+.lesson{border-top:1px solid var(--lg-line);padding:10px 4px}
+.lesson b{color:var(--lg-accent)}
+button,.btn,select{border-radius:13px;min-height:48px;padding:10px 12px;border:1px solid var(--lg-line);font:inherit;color:var(--lg-ink);touch-action:manipulation}
+.btn,button{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;line-height:1.35;background:var(--lg-faint)}
+button:disabled{opacity:.45}
+.primary{background:var(--lg-action);color:var(--lg-on)}
+select,option{background:var(--lg-solid);color:var(--lg-ink);max-width:100%}
+#controls select{flex:1}
+output{display:block;color:var(--lg-accent);font-variant-numeric:tabular-nums}
+#result{scroll-margin-top:80px}
+#plot{overflow:auto;direction:rtl}
+#plot svg{direction:ltr;display:block;background:#0a111d;width:100%;border:1px solid #ffffff24;border-radius:16px;touch-action:manipulation}
+details{margin:10px 0;color:var(--lg-muted)}
+summary{color:var(--lg-accent);padding:9px 0;min-height:48px}
+footer:not(:empty){position:fixed;bottom:0;left:0;right:0;padding:14px;background:var(--lg-solid);color:var(--lg-sell)}
+@media(max-width:360px){.glass-reader header strong{font-size:19px!important}}

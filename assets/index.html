@@ -1,10 +1,22 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/amy-fx-180.png">
+<script src="../platform-adapter.js"></script>
+<script src="../member-auth.js"></script>
+<script src="../pwa-live-price-bridge.js"></script>
+<script src="../pwa-update-bridge.js"></script>
+<script src="../pwa-bootstrap.js"></script>
+<script src="../pwa-market-reminders.js"></script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070B12">
-  <title>Amy FX Pro</title>
+  <title>Amy FX Pro · PWA</title>
   <script src="apps/shared/amyfx-theme-controller.js" data-amyfx-theme-controller="v1"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="apps/shared/amyfx-blueprint-v1.css" data-amyfx-blueprint-css="v1">
@@ -13,15 +25,19 @@
   <link rel="stylesheet" href="apps/shared/amyfx-components.css" data-amyfx-components="v1">
   <link rel="stylesheet" href="apps/shared/amyfx-ui-polish-pro348.css" data-amyfx-ui-polish="pro348">
   <link rel="stylesheet" href="apps/shared/amyfx-natural-ui-pro355.css" data-amyfx-natural-ui="pro355">
+  <link rel="stylesheet" href="apps/shared/journal-analytics-pro.css" data-amyfx-journal-pro-css="v1">
+  <link rel="stylesheet" href="apps/shared/home-account-cockpit.css" data-amyfx-home-account-css="v1">
+  <link rel="stylesheet" href="apps/shared/luxury-glass.css">
+  <link rel="stylesheet" href="apps/shared/luxury-home.css">
 </head>
 <body class="amyfx-module amyfx-module--home">
   <div class="app-container">
     <header class="app-header">
       <div class="app-logo" aria-hidden="true">AMY</div>
       <div class="app-header__copy">
-        <strong>Amy FX Pro</strong>
+        <strong id="lux-page-title">Amy FX Pro</strong>
       </div>
-      <button class="app-header__action" type="button" data-nav="profil" aria-label="Buka pengaturan">
+      <button class="app-header__action" id="openSettingsBtn" type="button" data-nav="pengaturan" aria-label="Pengaturan" aria-pressed="false">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 .6 1.51 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.12.38.34.72.64.98.3.26.68.4 1.08.4H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.62z"></path></svg>
       </button>
     </header>
@@ -39,7 +55,7 @@
       </button>
       <button class="nav-btn" data-target="proyek">
         <span class="icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1 2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V12M10 20V5M16 20V9M22 20V3"></path></svg>
         </span>
         <span>Backtest</span>
       </button>
@@ -58,17 +74,27 @@
     </nav>
   </div>
 
-  <script src="apps/shared/amyfx-loading.js" data-amyfx-loading="v1"></script>
-  <script src="apps/academy/trading-practice/vendor/lightweight-charts.standalone.production.js"></script>
+  <script defer src="apps/shared/amyfx-loading.js" data-amyfx-loading="v1"></script>
+  <script defer src="apps/academy/trading-practice/vendor/lightweight-charts.standalone.production.js"></script>
+  <script defer src="apps/shared/opencharts-plugins.js"></script>
   <script type="module" src="home-price-chart.js"></script>
-  <script src="app-version.js"></script>
-  <script src="app.js"></script>
-  <script src="update-checker.js"></script>
-  <script src="profile-system-settings-v1.js"></script>
-  <script src="apps/shared/amyfx-home-data-integration-v1.js"></script>
-  <script src="apps/shared/amyfx-blueprint-v1.js" data-amyfx-blueprint-js="v1"></script>
-  <script src="apps/shared/amyfx-blueprint-hotfix-v1.js" data-amyfx-blueprint-hotfix="v1"></script>
-  <script src="apps/shared/amy-local-assistant.js" data-amy-local-assistant="v1"></script>
-  <script src="apps/shared/amy-learning-reminder.js" data-amy-learning-reminder="v1"></script>
+  <script type="module" src="apps/mapping/js/ict-workspace/price-alert-manager.js"></script>
+  <script defer src="apps/shared/academy-store.js"></script>
+  <script defer src="apps/shared/github-cloud-sync.js" data-amyfx-github-sync="v1"></script>
+  <script defer src="apps/shared/cloud-video-sync.js" data-amyfx-cloud-video-sync="v1"></script>
+  <script defer src="app-version.js"></script>
+  <script defer src="app.js"></script>
+
+  <script defer src="profile-system-settings-v1.js"></script>
+  <script defer src="apps/shared/account-sim-engine.js" data-amyfx-account-sim-engine="v1"></script>
+  <script defer src="apps/shared/trader-insights-engine.js" data-amyfx-trader-insights="v1"></script>
+  <script defer src="apps/shared/journal-analytics-pro.js"></script>
+  <script defer src="apps/shared/home-account-cockpit.js" data-amyfx-home-account-cockpit="v1"></script>
+  <script defer src="apps/shared/amyfx-home-data-integration-v1.js"></script>
+  <script defer src="apps/shared/amyfx-blueprint-v1.js" data-amyfx-blueprint-js="v1"></script>
+  <script defer src="apps/shared/amyfx-blueprint-hotfix-v1.js" data-amyfx-blueprint-hotfix="v1"></script>
+  <script defer src="apps/shared/amy-local-assistant.js" data-amy-local-assistant="v1"></script>
+  <script defer src="apps/shared/market-preferences.js"></script>
+  <script defer src="apps/shared/amy-learning-reminder.js" data-amy-learning-reminder="v1"></script>
 </body>
 </html>

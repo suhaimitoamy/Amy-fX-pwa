@@ -8,10 +8,6 @@
   }
 
   const LIVE_DISPLAY_TTL_MS = 180_000;
-  const ASIA_SESSION_ZONE = 'America/New_York';
-  const ASIA_SESSION_START_HOUR = 18;
-  const ASIA_SESSION_END_HOUR = 2;
-
   function zonedClock(date, timeZone) {
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone,
@@ -25,15 +21,12 @@
   }
 
   function sessionInfo(date = new Date()) {
-    const newYork = zonedClock(date, ASIA_SESSION_ZONE);
-    if (newYork.hour >= ASIA_SESSION_START_HOUR || newYork.hour < ASIA_SESSION_END_HOUR) {
-      return { id: 'ASIA', label: 'ASIA ACTIVE' };
-    }
-
-    const makassar = zonedClock(date, 'Asia/Makassar');
-    const minutes = makassar.hour * 60 + makassar.minute;
-    if (minutes >= 14 * 60 && minutes < 18 * 60) return { id: 'LONDON', label: 'LONDON ACTIVE' };
-    if (minutes >= 19 * 60 + 30 || minutes < 4 * 60) return { id: 'NEW_YORK', label: 'NEW YORK ACTIVE' };
+    const ny=zonedClock(date,'America/New_York').hour;
+    const london=zonedClock(date,'Europe/London').hour;
+    const tokyo=zonedClock(date,'Asia/Tokyo').hour;
+    if (ny>=8 && ny<16) return { id:'NEW_YORK', label:'NEW YORK ACTIVE' };
+    if (london>=8 && london<16) return { id:'LONDON', label:'LONDON ACTIVE' };
+    if (tokyo>=9 && tokyo<17) return { id:'ASIA', label:'TOKYO ACTIVE' };
     return { id: 'OFF_SESSION', label: 'OFF-SESSION' };
   }
 

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="35" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Rumus Anti-MC: Lot = Risiko $ / (SL × 10)</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Jangan tebak ukuran lot — hitung mundur dari batas rugi 1% modal</text>
+  
+    <rect x="74" y="146" width="752" height="128" fill="#eae6f8" stroke="#5b21b6" stroke-width="2"/><line x1="74" y1="274" x2="826" y2="274" stroke="#5b21b6" stroke-width="2.8"/><text x="450" y="204" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">Lot Standard = Maksimal Rugi ($) ÷ (Jarak SL dalam Pips × $1)</text><text x="450" y="228" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Contoh: Modal $1.000 → Risiko 1% ($10) → Jarak SL $5 (50 Pips) → $10 ÷ 50 = 0.02 Lot</text>
+
+    <rect x="68" y="304" width="236" height="120" rx="11" fill="#eef1f8" stroke="#475569" stroke-width="2.3"/><text x="186" y="349" text-anchor="middle" font-size="18.5" font-weight="800" fill="#1e293b">BALANCE</text><text x="186" y="373" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Saldo diam sebelum posisi</text><text x="186" y="392" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">ditutup</text>
+    <rect x="332" y="304" width="236" height="120" rx="11" fill="#eae6f8" stroke="#5b21b6" stroke-width="2.3"/><text x="450" y="349" text-anchor="middle" font-size="18.5" font-weight="800" fill="#5b21b6">EQUITY</text><text x="450" y="373" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Nyawa riil (Balance +/-</text><text x="450" y="392" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Profit aktif)</text>
+    <rect x="596" y="304" width="236" height="120" rx="11" fill="#e6f2e2" stroke="#16a34a" stroke-width="2.3"/><text x="714" y="349" text-anchor="middle" font-size="18.5" font-weight="800" fill="#15803d">FREE MARGIN</text><text x="714" y="373" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Sisa napas untuk buka</text><text x="714" y="392" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">posisi baru</text>
+
+    <text x="450" y="472" text-anchor="middle" font-size="19.5" font-weight="800" fill="#0f172a">Simulasi 5 Kali SL Beruntun pada Modal $1.000</text>
+    
+    <rect x="68" y="498" width="366" height="206" fill="#e6f2e2" stroke="#16a34a" stroke-width="2"/><line x1="68" y1="704" x2="434" y2="704" stroke="#16a34a" stroke-width="2.8"/>
+    <text x="251" y="542" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d">DISIPLIN RISIKO 1% (0.02 Lot)</text>
+    <text x="251" y="584" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">1× SL = -$10 (sisa $990)</text>
+    <text x="251" y="618" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">5× SL beruntun = masih sisa $950</text>
+    <text x="251" y="662" text-anchor="middle" font-size="18" font-weight="800" fill="#15803d">Pikiran tenang · Siap bangkit lagi</text>
+
+    <rect x="466" y="498" width="366" height="206" fill="#f3e5e9" stroke="#dc2626" stroke-width="2"/><line x1="466" y1="704" x2="832" y2="704" stroke="#dc2626" stroke-width="2.8"/>
+    <text x="649" y="542" text-anchor="middle" font-size="20" font-weight="800" fill="#dc2626">ASAL LOT BESAR (0.20 Lot / 10%)</text>
+    <text x="649" y="584" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">1× SL = -$100 (sisa $900)</text>
+    <text x="649" y="618" text-anchor="middle" font-size="17" font-weight="600" fill="#1e293b">5× SL beruntun = lenyap 50% ($500)</text>
+    <text x="649" y="662" text-anchor="middle" font-size="18" font-weight="800" fill="#dc2626">Panik · Terdorong balas dendam</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#5b21b6"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">SL duluan, baru Lot:</tspan><tspan font-weight="500" fill="#1f2937"> bukan pilih lot besar lalu paksa Stop Loss</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">sempit.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#16a34a"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">Leverage bukan tenaga ekstra:</tspan><tspan font-weight="500" fill="#1f2937"> hanya memperkecil jaminan Margin;</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">nilai per pip ditentukan Lot.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#dc2626"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">Batas aman 0.5%-1%:</tspan><tspan font-weight="500" fill="#1f2937"> kalau 5 kali rugi bikin mental goyang, lot</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">kamu masih kegedean.</text>
+</svg>

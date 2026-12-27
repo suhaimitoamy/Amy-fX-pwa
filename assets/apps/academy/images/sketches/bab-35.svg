@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="29" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Proyeksi Standard Deviation &amp; Candle Range Theory</text>
+  <text x="450" y="102" text-anchor="middle" font-size="18" font-weight="500" fill="#334155">Mengukur target berhenti otomatis saat harga lari jauh dan membaca jebakan candle HTF</text>
+  
+    <!-- KIRI: STDEV PROJECTION -->
+    <text x="235" y="166" text-anchor="middle" font-size="20" font-weight="800" fill="#5b21b6">PROYEKSI STDEV (-2 / -2.5 / -4)</text>
+    <line x1="82" y1="200" x2="412" y2="200" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/><text x="248" y="188" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e293b">-4.0 (Batas Ekstrem / Max Exhaustion!)</text>
+    <line x1="82" y1="274" x2="412" y2="274" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/><text x="248" y="262" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e293b">-2.0 s.d. -2.5 (Target TP Institusi!)</text>
+    <line x1="82" y1="444" x2="412" y2="444" stroke="#5b21b6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 4"/><text x="248" y="432" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e293b">0 (Ujung Manipulation Swing)</text>
+    <line x1="82" y1="560" x2="412" y2="560" stroke="#475569" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 4"/><text x="248" y="584" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e293b">1 (Pangkal Manipulation Swing)</text>
+    <polyline points="108,444 202,560 336,274" fill="none" stroke="#5b21b6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="322.9,281.2 336,274 338.8,288.7" fill="none" stroke="#5b21b6" stroke-width="3.9000000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="72" y="616" width="336" height="86" rx="11" fill="#eae6f8" stroke="#5b21b6" stroke-width="2.3"/><text x="240" y="644" text-anchor="middle" font-size="20" font-weight="800" fill="#5b21b6">CARA TARIK FIBO STDEV</text><text x="240" y="668" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Tarik dari awal sampai ujung kaki</text><text x="240" y="687" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Manipulation Swing</text>
+
+    <line x1="450" y1="146" x2="450" y2="716" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7 6"/>
+
+    <!-- KANAN: CANDLE RANGE THEORY (CRT) -->
+    <text x="665" y="166" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d">CANDLE RANGE THEORY (CRT)</text>
+    <line x1="551" y1="276" x2="551" y2="520" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><rect x="524" y="330" width="54" height="170" rx="2.5" fill="#16a34a" stroke="#7f1d1d" stroke-width="1.8"/>
+    <text x="551" y="550" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e293b">C1 (Range H4/D1)</text>
+    <line x1="496" y1="276" x2="822" y2="276" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/><text x="726" y="262" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">CRT High (Sisi Jual)</text>
+    <line x1="496" y1="520" x2="822" y2="520" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/><text x="726" y="544" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">CRT Low (Sisi Beli)</text>
+    <polyline points="628,392 684,558 780,290" fill="none" stroke="#16a34a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="767.6,298.5 780,290 784.2,304.4" fill="none" stroke="#16a34a" stroke-width="3.9000000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="500" y="616" width="336" height="86" rx="11" fill="#e6f2e2" stroke="#16a34a" stroke-width="2.3"/><text x="668" y="644" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d">ATURAN CRT</text><text x="668" y="668" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">C2 sapu CRT Low → tutup balik di</text><text x="668" y="687" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">dalam kotak → bidik CRT High!</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#5b21b6"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">StDev -2.0 sampai -2.5:</tspan><tspan font-weight="500" fill="#1f2937"> target Take Profit paling sering dicapai</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">setelah Judas Swing / Manipulation selesai.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#dc2626"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">StDev -4.0 (Exhaustion):</tspan><tspan font-weight="500" fill="#1f2937"> zona kejenuhan ekstrem; jangan lagi</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">mengejar arah tren jika sudah di -4.0!</text>
+  <circle cx="88" cy="889" r="7.5" fill="#16a34a"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">CRT (Candle Range Theory):</tspan><tspan font-weight="500" fill="#1f2937"> tandai High-Low 1 candle H4/D1</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">sebagai kotak; sapuan satu sisi memicu target ke sisi seberang.</text>
+</svg>

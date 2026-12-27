@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="id">
+<head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../../../icons/amy-fx-180.png">
+<script src="../../../../../platform-adapter.js"></script>
+<script src="../../../../../member-auth.js"></script>
+<script src="../../../../../pwa-live-price-bridge.js"></script>
+<script src="../../../../../pwa-update-bridge.js"></script>
+<script src="../../../../../pwa-bootstrap.js"></script>
+<script src="../../../../../pwa-market-reminders.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#07090e">
+  <title>Level 0: Fondasi Nol Mutlak — Amy FX Academy</title>
+  <link rel="stylesheet" href="../assets/micro-learning.css">
+  <style>
+    .ml-roadmap-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .ml-roadmap-card {
+      display: block;
+      background: var(--ml-surface);
+      border: 1px solid var(--ml-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .ml-roadmap-card:hover {
+      border-color: var(--ml-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(212, 168, 50, 0.12);
+      background: var(--ml-surface-elevated);
+    }
+    .ml-roadmap-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .ml-roadmap-step {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ml-gold);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .ml-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ml-muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ml-status-pill.completed {
+      background: var(--ml-success-soft);
+      color: #6ee7b7;
+      border-color: var(--ml-success);
+    }
+    .ml-roadmap-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 6px 0;
+      line-height: 1.35;
+    }
+    .ml-roadmap-desc {
+      font-size: 13.5px;
+      color: var(--ml-muted);
+      margin: 0 0 12px 0;
+      line-height: 1.5;
+    }
+    .ml-roadmap-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .ml-level-banner {
+      background: linear-gradient(135deg, rgba(212, 168, 50, 0.15) 0%, rgba(18, 22, 34, 0.8) 100%);
+      border: 1px solid var(--ml-border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .ml-level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 168, 50, 0.2);
+      border: 1px solid rgba(212, 168, 50, 0.4);
+      color: var(--ml-gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .ml-progress-box {
+      margin-top: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .ml-progress-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      margin: 0 12px;
+      overflow: hidden;
+    }
+    .ml-progress-bar-fill {
+      height: 100%;
+      background: var(--ml-gold);
+      width: 0%;
+      transition: width 0.4s ease;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body class="micro-learning-body">
+
+<div class="ml-container">
+  <!-- Top Navigation Header -->
+  <header class="ml-header">
+    <a href="../../index.html" class="ml-back-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Kembali ke Beranda Academy
+    </a>
+    <span class="ml-pill-tag">Level 0</span>
+  </header>
+
+  <!-- Title Box -->
+  <section class="ml-lesson-title-box">
+    <h1>Level 0: Fondasi Nol Mutlak</h1>
+    <div class="ml-lesson-meta">
+      <span>⏱️ ~12 Menit Baca</span>
+      <span>•</span>
+      <span>4 Pelajaran</span>
+      <span>•</span>
+      <span>Kuis Latihan</span>
+    </div>
+  </section>
+
+  <!-- Lesson Navigation Cards -->
+  <div class="ml-roadmap-grid">
+
+    <!-- Card 1 -->
+    <a href="01-apa-itu-trading.html" class="ml-roadmap-card" data-lesson-target="level0-01">
+      <div class="ml-roadmap-header">
+        <span class="ml-roadmap-step">Pelajaran 01</span>
+        <span class="ml-status-pill" id="badge-level0-01">Belum Selesai</span>
+      </div>
+      <h2 class="ml-roadmap-title">Apa Itu Trading Sebenarnya?</h2>
+      <p class="ml-roadmap-desc">
+        Mengapa trading adalah kegiatan berdagang seperti di pasar tradisional dan bukan judi tebak koin. Memahami konsep probabilitas dengan kepala dingin.
+      </p>
+      <div class="ml-roadmap-meta">
+        <span>⏱️ 3 Menit</span>
+        <span>•</span>
+        <span>Analogi Pasar Tradisional</span>
+        <span>•</span>
+        <span>Kuis 1 Soal</span>
+      </div>
+    </a>
+
+    <!-- Card 2 -->
+    <a href="02-mekanisme-untung-rugi.html" class="ml-roadmap-card" data-lesson-target="level0-02">
+      <div class="ml-roadmap-header">
+        <span class="ml-roadmap-step">Pelajaran 02</span>
+        <span class="ml-status-pill" id="badge-level0-02">Belum Selesai</span>
+      </div>
+      <h2 class="ml-roadmap-title">Kenapa Tombol Sell Bisa Untung?</h2>
+      <p class="ml-roadmap-desc">
+        Mekanisme bagaimana penurunan harga bisa menghasilkan keuntungan melalui analogi meminjam dan menjual barang sebelum harga turun.
+      </p>
+      <div class="ml-roadmap-meta">
+        <span>⏱️ 3 Menit</span>
+        <span>•</span>
+        <span>Mekanisme Jual Barang</span>
+        <span>•</span>
+        <span>Kuis 1 Soal</span>
+      </div>
+    </a>
+
+    <!-- Card 3 -->
+    <a href="03-lot-pip-dan-leverage.html" class="ml-roadmap-card" data-lesson-target="level0-03">
+      <div class="ml-roadmap-header">
+        <span class="ml-roadmap-step">Pelajaran 03</span>
+        <span class="ml-status-pill" id="badge-level0-03">Belum Selesai</span>
+      </div>
+      <h2 class="ml-roadmap-title">Lot, Pip, dan Leverage Fisik</h2>
+      <p class="ml-roadmap-desc">
+        Membayangkan Lot sebagai ukuran volume dagangan, Pip sebagai satuan jarak harga, dan Leverage sebagai jaminan sewa modal.
+      </p>
+      <div class="ml-roadmap-meta">
+        <span>⏱️ 3 Menit</span>
+        <span>•</span>
+        <span>Analogi Karung & Jaminan Modal</span>
+        <span>•</span>
+        <span>Kuis 1 Soal</span>
+      </div>
+    </a>
+
+    <!-- Card 4 -->
+    <a href="04-realita-risiko.html" class="ml-roadmap-card" data-lesson-target="level0-04">
+      <div class="ml-roadmap-header">
+        <span class="ml-roadmap-step">Pelajaran 04</span>
+        <span class="ml-status-pill" id="badge-level0-04">Belum Selesai</span>
+      </div>
+      <h2 class="ml-roadmap-title">Realita Risiko & Margin Call</h2>
+      <p class="ml-roadmap-desc">
+        Mengapa modal pedagang bisa habis? Bahaya transaksi melebihi kapasitas dan pentingnya membatasi kerugian sejak awal.
+      </p>
+      <div class="ml-roadmap-meta">
+        <span>⏱️ 3 Menit</span>
+        <span>•</span>
+        <span>Proteksi Modal</span>
+        <span>•</span>
+        <span>Kuis 1 Soal</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- START FULL CURRICULUM ACCORDEON -->
+  <style>
+    .ml-deep-section {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .ml-deep-head {
+      margin-bottom: 16px;
+    }
+    .ml-deep-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #f5c451;
+      margin-bottom: 4px;
+    }
+    .ml-deep-heading {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 6px 0;
+    }
+    .ml-deep-subtext {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .ml-deep-accordion {
+      background: rgba(15, 21, 35, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .ml-deep-accordion[open] {
+      border-color: rgba(212, 168, 50, 0.35);
+    }
+    .ml-deep-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+    .ml-deep-summary::-webkit-details-marker {
+      display: none;
+    }
+    .ml-deep-sum-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .ml-deep-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #f5c451;
+      text-transform: uppercase;
+    }
+    .ml-deep-sum-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+    .ml-deep-count {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .ml-deep-content {
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .ml-deep-group-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin: 12px 0 14px 0;
+    }
+    .ml-deep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ml-deep-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .ml-deep-item:hover, .ml-deep-item:active {
+      background: rgba(212, 168, 50, 0.08);
+      border-color: rgba(212, 168, 50, 0.3);
+      transform: translateX(2px);
+    }
+    .ml-deep-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #f5c451;
+      padding-top: 2px;
+      min-width: 42px;
+      flex-shrink: 0;
+    }
+    .ml-deep-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .ml-deep-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+    .ml-deep-desc {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .ml-deep-arrow {
+      color: #f5c451;
+      font-weight: 800;
+      font-size: 14px;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+  </style>
+  <section class="ml-deep-section" id="kurikulum-lengkap-level-0">
+    <div class="ml-deep-head">
+      <div class="ml-deep-eyebrow">ENSIKLOPEDIA LENGKAP LEVEL 0</div>
+      <h2 class="ml-deep-heading">Bab Pendalaman & Masterclass (10 Bab Lengkap)</h2>
+      <p class="ml-deep-subtext">Seluruh materi lengkap pada tingkat ini yang dikelompokkan rapi per sub-topik tanpa ada yang dipotong.</p>
+    </div>
+
+      <details class="ml-deep-accordion" open>
+        <summary class="ml-deep-summary">
+          <div class="ml-deep-sum-left">
+            <span class="ml-deep-tag">SUB-BAGIAN 0.1</span>
+            <strong class="ml-deep-sum-title">Dasar Pasar & Istilah Wajib</strong>
+          </div>
+          <span class="ml-deep-count">8 Bab ▾</span>
+        </summary>
+        <div class="ml-deep-content">
+          <p class="ml-deep-group-desc">Pahami apa itu trading, realita pemula, jenis pasar (Forex, Gold/XAUUSD, Indeks, Crypto), mekanisme Buy/Sell, Lot, Pip, Spread, Leverage, Margin, Equity, serta fungsi Stop Loss & Take Profit.</p>
+          <div class="ml-deep-list">
+
+          <a href="../../bagian-01-pemula-nol/apa-itu-trading.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.1.01</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Realita Pasar Finansial Modern: Bukan Acak, Tapi Algoritmik</div>
+              <div class="ml-deep-desc">Hakikat pasar finansial modern yang digerakkan oleh algoritma IPDA institusional.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          <a href="../../bagian-01-pemula-nol/realita-trading-untuk-pemula.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.1.02</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Realita Trading untuk Pemula</div>
+              <div class="ml-deep-desc">Fakta objektif industri trading, risiko drawdown, dan pola pikir realistis pemula.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          <a href="../../bagian-01-pemula-nol/market-forex-gold-indeks-dan-crypto.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.1.03</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Karakteristik Pasar: Forex, Gold, Indeks, dan Crypto</div>
+              <div class="ml-deep-desc">Perbandingan volatilitas, likuiditas, dan jam aktif instrumen trading global.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          <a href="../../bagian-01-pemula-nol/buy-sell-profit-dan-loss.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.1.04</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Mekanisme Buy, Sell, Profit, dan Loss</div>
+              <div class="ml-deep-desc">Bagaimana transaksi menghasilkan keuntungan saat harga naik maupun turun.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          <a href="../../bagian-01-pemula-nol/lot-pip-point-dan-spread.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.1.05</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Komponen Transaksi Presisi: Lot, Pip, Point, dan Spread</div>
+              <div class="ml-deep-desc">Perhitungan matematis pergerakan harga dan biaya transaksi broker.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          <a href="../../bagian-01-pemula-nol/leverage-margin-equity-dan-balance.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.1.06</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Leverage, Margin, Equity, dan Balance</div>
+              <div class="ml-deep-desc">Hubungan daya ungkit (leverage) terhadap ketahanan modal dan margin call.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          <a href="../../bagian-01-pemula-nol/stop-loss-dan-take-profit.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.1.07</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Stop Loss dan Take Profit Berbasis Logika Institusional</div>
+              <div class="ml-deep-desc">Menentukan batasan proteksi risiko dan target keuntungan objektif.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          <a href="../../bagian-01-pemula-nol/cara-belajar-trading-yang-benar.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.1.08</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Cara Belajar Trading yang Benar</div>
+              <div class="ml-deep-desc">Kurikulum bertahap agar tidak terjebak siklus kebingungan pemula.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          </div>
+        </div>
+      </details>
+
+      <details class="ml-deep-accordion" >
+        <summary class="ml-deep-summary">
+          <div class="ml-deep-sum-left">
+            <span class="ml-deep-tag">SUB-BAGIAN 0.2</span>
+            <strong class="ml-deep-sum-title">Persiapan Ruang Kerja / Workspace</strong>
+          </div>
+          <span class="ml-deep-count">2 Bab ▾</span>
+        </summary>
+        <div class="ml-deep-content">
+          <p class="ml-deep-group-desc">Langsung atur tampilan TradingView yang bersih, pasang indikator pembantu waktu/sesi (Killzone), dan rapikan template layout agar siap dipakai praktik.</p>
+          <div class="ml-deep-list">
+
+          <a href="../../bagian-32-trading-tools-setup/cara-setting-tradingview-untuk-smc.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.2.01</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Konfigurasi TradingView Bersih & Bebas Distorsi</div>
+              <div class="ml-deep-desc">Setting warna chart, candlesticks, grid, dan shortcut gambar institusional.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          <a href="../../bagian-32-trading-tools-setup/rekomendasi-indikator-ict-killzones.html" class="ml-deep-item">
+            <div class="ml-deep-num">0.2.02</div>
+            <div class="ml-deep-body">
+              <div class="ml-deep-title">Indikator Pembantu Waktu/Sesi (Killzones) & Layout Chart</div>
+              <div class="ml-deep-desc">Menampilkan sesi Asia, London, New York secara otomatis tanpa indikator lagging.</div>
+            </div>
+            <div class="ml-deep-arrow">→</div>
+          </a>
+          </div>
+        </div>
+      </details>
+  </section>
+  <!-- END FULL CURRICULUM ACCORDEON -->
+
+  <!-- Start CTA Button -->
+  <a href="01-apa-itu-trading.html" class="ml-btn-start">
+    <span>Mulai Pelajaran 01: Apa Itu Trading</span>
+    <span>→</span>
+  </a>
+
+  <!-- Footer Info -->
+  <div style="margin-top:36px; text-align:center; padding:16px; border-top:1px solid rgba(255,255,255,0.06); font-size:13px; color:var(--ml-muted);">
+    Amy FX Academy • Materi Dasar Perdagangan
+  </div>
+</div>
+
+<script src="../assets/micro-learning.js"></script>
+<script>
+  (function() {
+    function updateDashboard() {
+      if (!window.AmyFXMicroLearning) return;
+      const progress = window.AmyFXMicroLearning.getProgress();
+      const lessons = ['level0-01', 'level0-02', 'level0-03', 'level0-04'];
+      let completedCount = 0;
+
+      lessons.forEach(id => {
+        const badge = document.getElementById('badge-' + id);
+        if (progress[id] && progress[id].completed) {
+          completedCount++;
+          if (badge) {
+            badge.textContent = 'Selesai ✓';
+            badge.classList.add('completed');
+          }
+        }
+      });
+
+      const percent = Math.round((completedCount / lessons.length) * 100);
+      const progText = document.getElementById('mlProgText');
+      const progFill = document.getElementById('mlProgFill');
+      const progPercent = document.getElementById('mlProgPercent');
+
+      if (progText) progText.textContent = completedCount + ' dari ' + lessons.length + ' Selesai';
+      if (progFill) progFill.style.width = percent + '%';
+      if (progPercent) progPercent.textContent = percent + '%';
+    }
+
+    document.addEventListener('DOMContentLoaded', updateDashboard);
+  })();
+</script>
+</body>
+</html>

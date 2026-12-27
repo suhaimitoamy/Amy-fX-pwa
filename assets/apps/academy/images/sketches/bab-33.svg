@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="30" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Market Maker Buy Model (MMXM): Peta Besar Harga</text>
+  <text x="450" y="102" text-anchor="middle" font-size="16.5" font-weight="500" fill="#334155">Dari konsolidasi awal → jalur turun (Sell Side) → Smart Money Reversal → balik menyapu High awal</text>
+  
+    <line x1="74" y1="214" x2="826" y2="214" stroke="#5b21b6" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 5"/><text x="450" y="198" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">1. ORIGINAL CONSOLIDATION (Kotak Awal &amp; Target Akhir MMBM!)</text>
+    <rect x="90" y="214" width="194" height="86" fill="#eae6f8"/><line x1="90" y1="300" x2="284" y2="300" stroke="#5b21b6" stroke-width="2.8"/><text x="187" y="263.88" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">Awal Kotak</text>
+
+    <!-- Kurva MMBM lengkap -->
+    <polyline points="110,256 190,232 260,286 335,386 295,330 450,560 568,412 625,456 768,178" fill="none" stroke="#5b21b6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="754.6,184.8 768,178 770.3,192.8" fill="none" stroke="#5b21b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Anotasi 4 Fase -->
+    <rect x="72" y="344" width="216" height="94" rx="11" fill="#f3e5e9" stroke="#dc2626" stroke-width="2.3"/><text x="180" y="376" text-anchor="middle" font-size="18.5" font-weight="800" fill="#dc2626">SELL-SIDE OF CURVE</text><text x="180" y="400" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Turun bertahap bikin</text><text x="180" y="419" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">LRLR / umpan</text>
+    <circle cx="450" cy="560" r="10" fill="#dc2626"/>
+    <rect x="302" y="578" width="296" height="118" rx="11" fill="#e6f2e2" stroke="#16a34a" stroke-width="2.3"/><text x="450" y="622" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d">SMART MONEY REVERSAL</text><text x="450" y="646" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Sentuh HTF FVG/OB + Sweep SSL →</text><text x="450" y="665" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">MSS + SMT</text>
+    <rect x="590" y="314" width="240" height="108" rx="11" fill="#eae6f8" stroke="#5b21b6" stroke-width="2.3"/><text x="710" y="343" text-anchor="middle" font-size="20" font-weight="800" fill="#5b21b6">BUY-SIDE OF CURVE</text><text x="710" y="367" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Entry re-akumulasi FVG</text><text x="710" y="386" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">menuju High awal</text><text x="710" y="405" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">(Terminus)</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#dc2626"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">Sell-Side of the Curve:</tspan><tspan font-weight="500" fill="#1f2937"> harga turun bertahap memancing penjual</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">dan membentuk kumpulan SL rapi.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#16a34a"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">Smart Money Reversal (SMR):</tspan><tspan font-weight="500" fill="#1f2937"> titik balik utama di HTF Discount</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">FVG/OB yang ditandai Sweep + MSS.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#5b21b6"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">Buy-Side &amp; Terminus:</tspan><tspan font-weight="500" fill="#1f2937"> harga melesat menyapu seluruh SL di sisi</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">turun sampai kembali ke Original Consolidation.</text>
+</svg>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="39" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Peta Posisi 5 Jenis Order di MT5</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Di mana harga sekarang vs ke mana harga mau bergerak</text>
+  
+    <circle cx="136" cy="436" r="10" fill="#5b21b6"/>
+    <line x1="136" y1="436" x2="825" y2="436" stroke="#5b21b6" stroke-width="3.2" stroke-linecap="round"/><text x="520" y="420" text-anchor="middle" font-size="19" font-weight="700" fill="#1e293b">HARGA SEKARANG = 2650.00</text>
+
+    <text x="115" y="182" font-size="18" font-weight="800" fill="#dc2626">ATAS (2660)</text>
+    <rect x="250" y="148" width="272" height="108" rx="11" fill="#f3e5e9" stroke="#dc2626" stroke-width="2.3"/><text x="386" y="187" text-anchor="middle" font-size="20" font-weight="800" fill="#dc2626">SELL LIMIT</text><text x="386" y="211" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Tunggu harga NAIK lalu mantul</text><text x="386" y="230" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">TURUN</text>
+    <polyline points="158,424 308,260 468,355" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="462.1,341.2 468,355 453.1,356.4" fill="none" stroke="#dc2626" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="548" y="148" width="282" height="108" rx="11" fill="#e6f2e2" stroke="#16a34a" stroke-width="2.3"/><text x="689" y="187" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d">BUY STOP</text><text x="689" y="211" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Ikut NAIK kalau menembus</text><text x="689" y="230" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">resistensi</text>
+    <polyline points="568,424 672,260 775,162" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><polyline points="760.1,164.0 775,162 772.3,176.8" fill="none" stroke="#16a34a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="68" y="304" width="224" height="102" rx="11" fill="#eae6f8" stroke="#5b21b6" stroke-width="2.3"/><text x="180" y="340" text-anchor="middle" font-size="18.5" font-weight="800" fill="#5b21b6">MARKET ORDER</text><text x="180" y="364" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Eksekusi detik ini (rawan</text><text x="180" y="383" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">FOMO)</text>
+
+    <text x="115" y="636" font-size="18" font-weight="800" fill="#15803d">BAWAH (2640)</text>
+    <rect x="250" y="566" width="272" height="108" rx="11" fill="#e6f2e2" stroke="#16a34a" stroke-width="2.3"/><text x="386" y="605" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d">BUY LIMIT</text><text x="386" y="629" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Tunggu harga TURUN ke FVG</text><text x="386" y="648" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">lalu NAIK</text>
+    <polyline points="158,450 308,560 468,476" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="453.2,473.8 468,476 461.4,489.4" fill="none" stroke="#16a34a" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="548" y="566" width="282" height="108" rx="11" fill="#f3e5e9" stroke="#dc2626" stroke-width="2.3"/><text x="689" y="615" text-anchor="middle" font-size="20" font-weight="800" fill="#dc2626">SELL STOP</text><text x="689" y="639" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Ikut TURUN kalau jebol support</text>
+    <polyline points="568,450 672,560 775,678" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/><polyline points="773.7,663.1 775,678 760.4,674.7" fill="none" stroke="#dc2626" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="450" y="714" text-anchor="middle" font-size="17.5" font-weight="800" fill="#5b21b6">ICT Sniper paling sering pakai BUY LIMIT &amp; SELL LIMIT di area murah/mahal!</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#16a34a"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">LIMIT (Buy/Sell):</tspan><tspan font-weight="500" fill="#1f2937"> pasang jebakan di harga lebih murah/mahal,</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">tunggu harga menjemput.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#5b21b6"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">STOP (Buy/Sell):</tspan><tspan font-weight="500" fill="#1f2937"> ikut jalan searah jika harga menembus batas</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">tertentu.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#dc2626"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">Wajib isi SL &amp; TP:</tspan><tspan font-weight="500" fill="#1f2937"> jangan klik order sebelum mengisi dua kotak</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">proteksi di MT5.</text>
+</svg>

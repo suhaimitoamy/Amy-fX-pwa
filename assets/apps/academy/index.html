@@ -1,17 +1,35 @@
 <!doctype html>
 <html lang="id">
 <head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../icons/amy-fx-180.png">
+<script src="../../../platform-adapter.js"></script>
+<script src="../../../member-auth.js"></script>
+<script src="../../../pwa-live-price-bridge.js"></script>
+<script src="../../../pwa-update-bridge.js"></script>
+<script src="../../../pwa-bootstrap.js"></script>
+<script src="../../../pwa-market-reminders.js"></script>
+
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#070B12">
-  <title>Beranda — Tutorial Trading</title>
+  <script>
+    (() => {
+      const query = new URLSearchParams(location.search);
+      if (!query.has('legacy') && !query.has('lesson') && !['glossary', 'cheatsheet'].includes(query.get('view'))) {
+        location.replace('belajar/index.html' + location.hash);
+      }
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090e18">
+  <meta name="description" content="Amy FX Academy — Playbook Interaktif Trading Gold, ICT & Fundamental Makro XAU/USD (70 Bab Berurutan dengan Uji Paham 80%, Diagram Interaktif, dan Latihan Nyata).">
+  <title>Amy FX Academy — Playbook Trading Gold, ICT & Fundamental XAU/USD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="../shared/amyfx-theme-controller.js" data-amyfx-theme-controller="v1"></script>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/glass.css">
-  <script>const ROOT_PATH='';</script>
-  <script src="assets/js/auth.js"></script>
-  <script src="assets/js/main.js" defer></script>
   <link rel="stylesheet" href="../shared/amyfx-blueprint-v1.css" data-amyfx-blueprint-css="v1">
   <link rel="stylesheet" href="../shared/amyfx-ui-tokens.css" data-amyfx-ui-tokens="v1">
   <link rel="stylesheet" href="../shared/amyfx-theme.css" data-amyfx-theme="v1">
@@ -19,262 +37,78 @@
   <link rel="stylesheet" href="../shared/amyfx-ui-polish-pro348.css" data-amyfx-ui-polish="pro348">
   <link rel="stylesheet" href="../shared/amyfx-natural-ui-pro355.css" data-amyfx-natural-ui="pro355">
   <link rel="stylesheet" href="../shared/amyfx-obsidian-glass.css" data-amyfx-obsidian-glass="v1">
-<!-- Amy FX PWA runtime overlay -->
-<script src="../../../platform-adapter.js"></script>
-<script src="../../../pwa-live-price-bridge.js"></script>
-<script src="../../../member-auth.js"></script>
-<script src="../../../pwa-bootstrap.js"></script>
-<script src="../../../pwa-update-bridge.js"></script>
-<!-- /Amy FX PWA runtime overlay -->
+  <link rel="stylesheet" href="css/academy.css?v=20261205a">
+  <link rel="stylesheet" href="../shared/luxury-glass.css">
+  <link rel="stylesheet" href="../shared/luxury-study.css">
 </head>
 <body class="amyfx-module amyfx-module--academy">
-<script>requireLogin();</script>
-<header class="topbar hide-until-auth">
-  <nav class="nav">
-    <button type="button" class="nav-arrow-btn nav-arrow-left" id="amyfxNavBack" data-amyfx-nav="back" aria-label="Kembali ke Menu Utama">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-    </button>
-    <a class="brand" href="index.html" style="white-space:nowrap; display:inline-flex; align-items:center; gap:10px;"><span class="brand-mark" style="white-space:nowrap; width:auto; min-width:44px; height:38px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; font-weight:900; letter-spacing:0.04em;">AMY</span><span style="font-weight:800; letter-spacing:0.02em; white-space:nowrap;">Trading Academy</span></a>
-    <div style="display:flex; align-items:center; gap:8px;">
-      <button type="button" class="nav-arrow-btn nav-arrow-right" id="amyfxNavForward" data-amyfx-nav="forward" aria-label="Maju">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
+  <header class="acd-topbar">
+    <div class="acd-topbar-left">
+      <a class="acd-back-link" id="acdBackLink" href="../../index.html" aria-label="Kembali ke Beranda Amy FX Pro">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
         </svg>
+        <span id="acdBackLabel">Beranda</span>
+      </a>
+      <span class="acd-brand-sep" aria-hidden="true">/</span>
+      <button type="button" class="acd-brand-btn" id="acdBrandBtn" aria-label="Ke daftar isi buku Academy">
+        <span class="acd-brand-mark">ICT</span>
+        <span>Amy FX Academy</span>
       </button>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
-    <div class="navlinks" id="navlinks">
-      <a href="index.html">Beranda</a>
-      <a href="daftar-materi.html">Daftar Materi</a>
-      <a href="tentang.html">Tentang</a>
-      <a href="glosarium/index.html">Glosarium</a>
-      <a href="admin/index.html">Admin</a>
-      
-    </div>
-  </nav>
-</header>
-<main class="container hide-until-auth">
-  <section class="hero glass-hero">
-    <div class="hero-card">
-      <h1>Kurikulum Kuliah Trading</h1>
-      <p style="color:var(--muted,#94a3b8);margin:8px 0 16px;font-size:14px;max-width:580px;">3 Semester • 36 Pertemuan Terstruktur (~1 Jam per Pertemuan / SKS) dari Pemula Nol sampai Trader Institusional Mandiri.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="daftar-materi.html">Daftar Lengkap Perkuliahan</a>
-        <a class="btn" href="#semester-2">Semester 2 (Medium)</a>
-        <a class="btn" href="#semester-3">Semester 3 (Advanced)</a>
+
+    <div class="acd-topbar-right">
+      <div class="acd-progress-compact" aria-label="Progres penguasaan">
+        <span id="acdHeaderProgressText" class="acd-nums">0 / 70 (0%)</span>
+        <span class="acd-progress-bar-sm" aria-hidden="true"><span id="acdHeaderProgressFill" style="width:0%"></span></span>
       </div>
+      <button type="button" class="acd-icon-btn acd-cheatsheet-top-btn" id="acdCheatSheetTopBtn" aria-label="Buka Kartu Contekan 1 Layar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+          <line x1="8" y1="8" x2="16" y2="8"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+          <line x1="8" y1="16" x2="12" y2="16"></line>
+        </svg>
+        <span>Contekan</span>
+      </button>
+      <button type="button" class="acd-icon-btn acd-glossary-top-btn" id="acdGlossaryTopBtn" aria-label="Buka Kamus Istilah ICT">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Kamus</span>
+      </button>
+      <button type="button" class="acd-icon-btn acd-menu-toggle" id="acdMenuToggleBtn" aria-label="Buka daftar isi bab" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>Daftar Bab</span>
+      </button>
     </div>
-  </section>
+  </header>
 
-  <label for="academySearch" class="sr-only">Cari materi tutorial</label>
-  <input class="academy-search" id="academySearch" type="search" autocomplete="off" placeholder="Cari topik atau bagian materi…">
+  <div id="acdApp" class="acd-shell"></div>
 
-  <div id="lanjutBelajarContainer" class="hide-until-auth" style="margin-top: -16px; margin-bottom: 32px; display: none;">
-    <div class="course-card" style="padding: 24px; background: var(--accent-soft); border-color: var(--accent);">
-      <div class="num" style="color: var(--accent);">Lanjut Belajar</div>
-      <h3 id="lanjutBelajarTitle" style="margin: 8px 0; font-size: 18px;">Mulai dari Bagian 01 — Pemula Nol</h3>
-      <a id="lanjutBelajarBtn" class="btn primary" href="bagian-01-pemula-nol/index.html" style="margin-top: 12px; width: fit-content;">Lanjutkan →</a>
-    </div>
-  </div>
-
-    <section class="section-heading">
-    <div class="eyebrow">Semester 1 • Pemula</div>
-    <h2>Pertemuan 01–12 — Fondasi Pasar sampai Trader Mandiri</h2>
-    <p style="color:var(--muted,#888);margin-top:4px;">Estimasi 10.5 Jam Belajar (12 SKS) • Target: Memahami mekanisme market, candlestick, dan manajemen risiko dasar.</p>
-  </section>
-  <section class="cards">
-    <article class="course-card"><div class="num">Pertemuan 01 • 1 SKS</div><h3>Mulai dari Nol</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~45 Menit • 📄 9 Materi<br>Fondasi awal untuk benar-benar paham trading sebelum masuk strategi.</p></details><a class="btn" href="bagian-01-pemula-nol/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 02 • 1 SKS</div><h3>Membaca Chart</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~50 Menit • 📄 11 Materi<br>Belajar membaca chart, candle, timeframe, trend, dan struktur market.</p></details><a class="btn" href="bagian-02-membaca-chart/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 03 • 1 SKS</div><h3>Fondasi Market & PO3</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~45 Menit • 📄 10 Materi<br>Memahami cara harga bergerak dari consolidation sampai displacement (AMD & PO3).</p></details><a class="btn" href="bagian-03-fondasi-market/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 04 • 1 SKS</div><h3>Liquidity Dasar</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 17 Materi<br>Belajar liquidity (BSL/SSL) sebagai bahan bakar utama pergerakan harga.</p></details><a class="btn" href="bagian-04-liquidity/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 05 • 1 SKS</div><h3>Smart Money Concept</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 13 Materi<br>Konsep Smart Money: FVG, OB, PD Array, premium-discount, dan block penting.</p></details><a class="btn" href="bagian-05-smart-money-concept/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 06 • 1 SKS</div><h3>ICT Core Concepts</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~50 Menit • 📄 11 Materi<br>Inti ICT: context, delivery algorithm, CISD, MSS, dan kombinasi entry area.</p></details><a class="btn" href="bagian-06-ict-core/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 07 • 1 SKS</div><h3>Bias & Top Down</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~50 Menit • 📄 11 Materi<br>Cara membangun bias harian dan top-down analysis sebelum entry.</p></details><a class="btn" href="bagian-07-bias-dan-top-down/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 08 • 1 SKS</div><h3>Session & Waktu</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 20 Materi<br>Session, killzone, NYMO, weekly profile, dan ritme waktu market.</p></details><a class="btn" href="bagian-08-session-dan-waktu/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 09 • 1 SKS</div><h3>Entry Model Dasar</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 15 Materi<br>Model entry dari liquidity grab sampai SL/TP berbasis struktur.</p></details><a class="btn" href="bagian-09-entry-model/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 10 • 1 SKS</div><h3>XAUUSD Playbook Dasar</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~50 Menit • 📄 11 Materi<br>Playbook khusus Gold/XAUUSD untuk membaca peluang harian.</p></details><a class="btn" href="bagian-10-xauusd-playbook/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 11 • 1 SKS</div><h3>Risk Management</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~50 Menit • 📄 11 Materi<br>Money management, risk per trade, lot, daily limit, dan aturan bertahan.</p></details><a class="btn" href="bagian-12-risk-management/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 12 • 1 SKS</div><h3>Psikologi Trading Dasar</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~50 Menit • 📄 11 Materi<br>Psikologi trading: FOMO, revenge, disiplin, sabar, dan menerima loss.</p></details><a class="btn" href="bagian-13-psikologi-trading/index.html">Buka Pertemuan →</a></article>
-  </section>
-
-  <section class="section-heading" id="semester-2">
-    <div class="eyebrow">Semester 2 • Medium</div>
-    <h2>Pertemuan 13–25 — Advanced Execution & ICT Masterclass</h2>
-    <p style="color:var(--muted,#888);margin-top:4px;">Estimasi 12.5 Jam Belajar (13 SKS) • Target: Membaca struktur lanjutan, memilih POI akurat, dan eksekusi presisi.</p>
-  </section>
-  <section class="cards">
-    <article class="course-card"><div class="num">Pertemuan 13 • 1 SKS</div><h3>Advanced ICT Overview</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~55 Menit • 📄 14 Materi<br>Konsep advanced seperti MMXM, STDV, SMT, dan Unicorn Model.</p></details><a class="btn" href="bagian-11-advanced-ict/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 14 • 1 SKS</div><h3>Advanced Market Structure</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 22 Materi<br>Membaca structure lanjutan: minor/major swing, valid MSS, dan complex structure.</p></details><a class="btn" href="bagian-16-advanced-entry-logic/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 15 • 1 SKS</div><h3>Advanced Liquidity Mapping</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 19 Materi<br>Membaca internal/external liquidity, IRL/ERL, trendline trap, dan kualitas draw on liquidity.</p></details><a class="btn" href="bagian-17-fvg-masterclass/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 16 • 1 SKS</div><h3>Sweep & Delivery Model</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 21 Materi<br>Membedakan sweep, grab, run, false displacement, CISD, dan delivery sequence.</p></details><a class="btn" href="bagian-18-order-block-masterclass/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 17 • 1 SKS</div><h3>POI Selection Masterclass</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 26 Materi<br>Memilih POI yang benar: POI utama, POI sekunder, tumpang tindih, dan filter invalid.</p></details><a class="btn" href="bagian-19-liquidity-masterclass/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 18 • 1 SKS</div><h3>Decision Model (FVG, OB, CE, IFVG)</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~50 Menit • 📄 21 Materi<br>Menentukan kapan FVG lebih kuat, kapan OB lebih kuat, CE, dan IFVG entry.</p></details><a class="btn" href="bagian-20-idm-inducement-masterclass/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 19 • 1 SKS</div><h3>Session Timing Advanced</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 23 Materi<br>Membaca Asia build vs direction, London reversal vs continuation, dan New York confirm/cancel.</p></details><a class="btn" href="bagian-21-ifvg-inversion-model/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 20 • 1 SKS</div><h3>Daily Bias & Weekly Profile</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~55 Menit • 📄 20 Materi<br>Menghubungkan weekly profile, Monday range, Tuesday/Wed high-low, dan OHLC/OLHC.</p></details><a class="btn" href="bagian-22-block-advanced/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 21 • 1 SKS</div><h3>ICT Macro & Silver Bullet</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~55 Menit • 📄 20 Materi<br>Memakai macro time window, Silver Bullet London/NY, dan time-price alignment.</p></details><a class="btn" href="bagian-23-premium-discount-advanced/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 22 • 1 SKS</div><h3>Opening Gap Model</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~55 Menit • 📄 14 Materi<br>Membaca NDOG, NWOG, opening gap, gap fill vs respect, dan gap POI/draw.</p></details><a class="btn" href="bagian-24-market-structure-advanced/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 23 • 1 SKS</div><h3>Turtle Soup & SMR</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 23 Materi<br>Model reversal setelah liquidity diambil: Turtle Soup Model A/B, SMR, dan failed run.</p></details><a class="btn" href="bagian-25-session-entry-model/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 24 • 1 SKS</div><h3>Backtesting & Jurnal</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~50 Menit • 📄 11 Materi<br>Backtesting manual, forward testing, jurnal, review, dan metrik expectancy.</p></details><a class="btn" href="bagian-14-backtesting-dan-jurnal/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 25 • 1 SKS</div><h3>Menjadi Trader Mandiri</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~45 Menit • 📄 9 Materi<br>Menyusun trading plan, playbook pribadi, rutinitas, dan roadmap live trading.</p></details><a class="btn" href="bagian-15-menjadi-trader-mandiri/index.html">Buka Pertemuan →</a></article>
-  </section>
-
-  <section class="section-heading" id="semester-3">
-    <div class="eyebrow">Semester 3 • Advanced</div>
-    <h2>Pertemuan 26–36 — Professional Playbook, Prop Firm & Mastery</h2>
-    <p style="color:var(--muted,#888);margin-top:4px;">Estimasi 8.0 Jam Belajar (11 SKS) • Target: Eksekusi live presisi, evaluasi prop firm, dan institutional mindset.</p>
-  </section>
-  <section class="cards">
-    <article class="course-card"><div class="num">Pertemuan 26 • 1 SKS</div><h3>XAUUSD Advanced Playbook</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 23 Materi<br>Memakai OTE, Fibonacci ICT, premium/discount, dan STDV projection targeting.</p></details><a class="btn" href="bagian-26-xauusd-advanced-playbook/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 27 • 1 SKS</div><h3>Intermarket & SMT Filter</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~55 Menit • 📄 17 Materi<br>SMT Divergence (DXY vs Gold), korelasi intermarket, dan no-trade conditions.</p></details><a class="btn" href="bagian-27-no-trade-advanced/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 28 • 1 SKS</div><h3>Advanced Entry Workflow</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 20 Materi<br>Alur lengkap dari validasi setup, trigger, limit vs market, dan do not chase.</p></details><a class="btn" href="bagian-28-trade-management-advanced/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 29 • 1 SKS</div><h3>Trade Management Advanced</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~60 Menit • 📄 20 Materi<br>Mengelola posisi live: partial TP, move SL to BE, BE trap, scale-out, dan pyramiding.</p></details><a class="btn" href="bagian-29-backtest-advanced/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 30 • 1 SKS</div><h3>A+ Setup Library & Checklist</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~55 Menit • 📄 20 Materi<br>Library setup final: A+ FVG, OB, IFVG, Turtle Soup, Silver Bullet, dan checklist lengkap.</p></details><a class="btn" href="bagian-30-a-plus-setup-library/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 31 • 1 SKS</div><h3>ICT Advanced Concepts</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~55 Menit • 📄 20 Materi<br>IPDA Data Ranges, BPR, AMDX, NWOG/NDOG, SMT Divergence, dan STDV Projections.</p></details><a class="btn" href="bagian-31-ict-advanced-concepts/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 32 • 0.5 SKS</div><h3>Trading Tools Setup</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~20 Menit • 📄 2 Materi<br>Konfigurasi TradingView, pine script indicators, layout chart, dan alat pendukung.</p></details><a class="btn" href="bagian-32-trading-tools-setup/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 33 • 0.5 SKS</div><h3>Live Case Studies</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~20 Menit • 📄 2 Materi<br>Studi kasus nyata membaca struktur market XAU/USD pada sesi live trading.</p></details><a class="btn" href="bagian-33-live-case-studies/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 34 • 1 SKS</div><h3>Prop Firm Mastery</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~40 Menit • 📄 4 Materi<br>Aturan lulus evaluasi prop firm, manajemen drawdown, dan strategi konsistensi.</p></details><a class="btn" href="bagian-34-prop-firm-mastery/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 35 • 0.5 SKS</div><h3>Trading Plan Template</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~20 Menit • 📄 2 Materi<br>Template dokumen trading plan profesional, aturan entry/exit, dan checklist harian.</p></details><a class="btn" href="bagian-35-trading-plan-template/index.html">Buka Pertemuan →</a></article>
-    <article class="course-card"><div class="num">Pertemuan 36 • 1 SKS</div><h3>Psikologi ICT Lanjutan</h3><details class="course-description"><summary>Ringkasan</summary><p>⏱️ ~30 Menit • 📄 6 Materi<br>Pengelolaan emosi saat drawdown, mengatasi burnout, dan membentuk mindset institusional.</p></details><a class="btn" href="bagian-36-psikologi-ict-lanjutan/index.html">Buka Pertemuan →</a></article>
-  </section>
-</main></main>
-<footer class="footer hide-until-auth"></footer>
-<script src="../shared/amyfx-loading.js" data-amyfx-loading="v1"></script>
-<script src="assets/js/academy-search-v1.js" defer></script>
-<script>
-/* AMYFX_NOTIFY_GUARD_START */
-(function(){
-  if(window.__amyfxNotifyGuardLoaded)return;
-  window.__amyfxNotifyGuardLoaded=true;
-
-  const STORE='amyfx.notify.last.sent';
-  const COOLDOWN=5*60*1000;
-  const RESUME_MUTE=9000;
-  const MAX_ITEMS=80;
-  let muteUntil=0;
-
-  function now(){return Date.now()}
-  function norm(x){
-    return String(x||'')
-      .replace(/\d+([.,]\d+)?/g,'#')
-      .replace(/\s+/g,' ')
-      .trim()
-      .slice(0,180);
-  }
-  function kind(t,b){
-    const x=(String(t||'')+' '+String(b||'')).toLowerCase();
-    if(x.includes('scanner terhubung'))return 'scanner_connected';
-    if(x.includes('amy fx aktif'))return 'scanner_alive';
-    if(x.includes('liquidity sweep'))return 'liquidity_sweep';
-    if(x.includes('ssl')||x.includes('bsl'))return 'bsl_ssl_touched';
-    return 'amyfx_alert';
-  }
-  function key(t,b){
-    return kind(t,b)+'|'+norm(t)+'|'+norm(b);
-  }
-  function read(){
-    try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return{}}
-  }
-  function write(o){
-    const arr=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,MAX_ITEMS);
-    localStorage.setItem(STORE,JSON.stringify(Object.fromEntries(arr)));
-  }
-  function route(t,b){
-    const k=kind(t,b);
-    if(k==='liquidity_sweep')return 'Analyze';
-    if(k==='bsl_ssl_touched')return 'Analyze';
-    if(k==='scanner_connected'||k==='scanner_alive')return 'Dashboard';
-    return 'Analyze';
-  }
-  function openRoute(t,b){
-    const r=route(t,b);
-    try{localStorage.setItem('amyfx.notification.route',r)}catch(e){}
-    try{if(typeof setTab==='function')setTab(r)}catch(e){}
-    try{window.focus()}catch(e){}
-  }
-  function allow(t,b){
-    const n=now();
-    const k=key(t,b);
-
-    if(n<muteUntil && kind(t,b)!=='scanner_alive')return false;
-
-    const last=read();
-    const prev=last[k]||0;
-    if(n-prev<COOLDOWN)return false;
-
-    last[k]=n;
-    write(last);
-    return true;
-  }
-
-  document.addEventListener('visibilitychange',function(){
-    if(!document.hidden){
-      muteUntil=now()+RESUME_MUTE;
-    }
-  });
-
-  window.addEventListener('pageshow',function(){
-    muteUntil=now()+RESUME_MUTE;
-  });
-
-  try{
-    if('Notification' in window && !window.Notification.__amyfxWrapped){
-      const OriginalNotification=window.Notification;
-      const WrappedNotification=function(title,opts){
-        opts=opts||{};
-        const body=opts.body||'';
-        if(!allow(title,body))return null;
-        const n=new OriginalNotification(title,opts);
-        n.onclick=function(){openRoute(title,body)};
-        return n;
-      };
-      Object.getOwnPropertyNames(OriginalNotification).forEach(function(k){
-        try{WrappedNotification[k]=OriginalNotification[k]}catch(e){}
-      });
-      WrappedNotification.prototype=OriginalNotification.prototype;
-      WrappedNotification.__amyfxWrapped=true;
-      window.Notification=WrappedNotification;
-    }
-  }catch(e){}
-
-  function wrapBridge(obj){
-    if(!obj||obj.__amyfxNotifyBridgeWrapped)return;
-    Object.keys(obj).forEach(function(k){
-      if(!/notify|notification|alert|push/i.test(k))return;
-      if(typeof obj[k]!=='function')return;
-      const old=obj[k];
-      obj[k]=function(){
-        const args=[].slice.call(arguments);
-        const title=args[0]||'Amy FX';
-        const body=args[1]||args[0]||'';
-        if(!allow(title,body))return null;
-        try{return old.apply(this,args)}catch(e){return null}
-      };
-    });
-    obj.__amyfxNotifyBridgeWrapped=true;
-  }
-
-  function wrapAll(){
-    ['Android','AndroidBridge','AmyFX','AmyFx','Native','NotificationBridge','AppBridge'].forEach(function(n){
-      try{wrapBridge(window[n])}catch(e){}
-    });
-  }
-
-  wrapAll();
-  setInterval(wrapAll,1500);
-
-  window.__amyfxNotifyAllow=allow;
-  window.__amyfxNotifyOpenRoute=openRoute;
-})();
-/* AMYFX_NOTIFY_GUARD_END */
-</script>
+  <script src="data/level-0.js"></script>
+  <script src="data/levels-1-2.js"></script>
+  <script src="data/levels-3-4.js"></script>
+  <script src="data/levels-5-6.js"></script>
+  <script src="data/mastery-advanced.js"></script>
+  <script src="data/fundamental-macro.js"></script>
+  <script src="data/mastery-deep-enrichment.js"></script>
+  <script src="data/curriculum.js"></script>
+  <script src="data/ict-glossary.js"></script>
+  <script src="data/academy-cheatsheets.js"></script>
+  <script src="data/chart-drills.js"></script>
+  <script src="js/diagram-engine.js"></script>
+  <script src="../shared/amy-learning-reminder.js" data-amy-learning-reminder="v1"></script>
+  <script src="js/academy-app.js"></script>
   <script src="../shared/amyfx-blueprint-v1.js" data-amyfx-blueprint-js="v1"></script>
   <script src="../shared/amyfx-blueprint-hotfix-v1.js" data-amyfx-blueprint-hotfix="v1"></script>
-  <script src="../shared/amyfx-universal-nav.js"></script>
-  <script src="../shared/amy-local-assistant.js" data-amy-local-assistant="v1"></script>
-  <script src="../shared/amy-learning-reminder.js" data-amy-learning-reminder="v1"></script>
+  <script src="../shared/amy-local-assistant.js" data-amy-local-assistant="v1" defer></script>
+  <script src="../shared/amyfx-loading.js" data-amyfx-loading="v1"></script>
 </body>
 </html>

@@ -1,6 +1,8 @@
 {
   "repository": "suhaimitoamy/Amy-fx-pro",
   "branch": "main",
-  "commit": "161860069028692564bf31f141cba5bda7c2cb52",
+  "commit": "3b1922c647e71006e180afd13640777642ed42a2",
+  "version": "2.0.0-pro.520",
+  "versionCode": 950520,
   "strategy": "pro-parity-with-pwa-runtime-overlay"
 }

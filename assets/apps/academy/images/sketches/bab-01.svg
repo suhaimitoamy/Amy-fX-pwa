@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="39" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Tiga Tahap Naik Kelas Akun Gold</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Trading XAU/USD = kontrak selisih harga emas, bukan setor emas fisik</text>
+  
+    <rect x="68" y="152" width="224" height="136" rx="11" fill="#eae6f8" stroke="#5b21b6" stroke-width="2.3"/><text x="180" y="215" text-anchor="middle" font-size="18.5" font-weight="800" fill="#5b21b6">1. Akun DEMO</text><text x="180" y="239" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Modal Virtual $0 Risiko</text>
+    <text x="180" y="316" text-anchor="middle" font-size="15.5" font-weight="600" fill="#334155">Latih tombol order &amp; chart</text>
+    <text x="180" y="338" text-anchor="middle" font-size="15.5" font-weight="600" fill="#334155">tanpa bakar uang beneran</text>
+
+    <line x1="302" y1="220" x2="332" y2="220" stroke="#5b21b6" stroke-width="3.6" stroke-linecap="round"/>
+    <polyline points="325.1,213.5 334,220 325.1,226.5" fill="none" stroke="#5b21b6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="338" y="152" width="224" height="136" rx="11" fill="#e6f2e2" stroke="#16a34a" stroke-width="2.3"/><text x="450" y="215" text-anchor="middle" font-size="18.5" font-weight="800" fill="#15803d">2. Akun CENT</text><text x="450" y="239" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Modal $20-$100 (USC)</text>
+    <text x="450" y="316" text-anchor="middle" font-size="15.5" font-weight="600" fill="#15803d">$50 tampil jadi 5.000 USC</text>
+    <text x="450" y="338" text-anchor="middle" font-size="15.5" font-weight="600" fill="#15803d">Risiko 1% bisa jalan mulus</text>
+
+    <line x1="572" y1="220" x2="602" y2="220" stroke="#5b21b6" stroke-width="3.6" stroke-linecap="round"/>
+    <polyline points="595.1,213.5 604,220 595.1,226.5" fill="none" stroke="#5b21b6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="608" y="152" width="224" height="136" rx="11" fill="#f3e5e9" stroke="#dc2626" stroke-width="2.3"/><text x="720" y="215" text-anchor="middle" font-size="18.5" font-weight="800" fill="#dc2626">3. STANDARD</text><text x="720" y="239" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Modal &gt;= $500-$1.000</text>
+    <text x="720" y="316" text-anchor="middle" font-size="15.5" font-weight="600" fill="#dc2626">Lot minimal 0.01 = $1/pip</text>
+    <text x="720" y="338" text-anchor="middle" font-size="15.5" font-weight="600" fill="#dc2626">Bahaya kalau modal masih $50</text>
+
+    <rect x="74" y="378" width="752" height="132" fill="rgba(255,255,255,0.48)" stroke="#475569" stroke-width="2"/><line x1="74" y1="510" x2="826" y2="510" stroke="#5b21b6" stroke-width="2.8"/><text x="450" y="428" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">Cara Kerja Broker &amp; Kontrak XAU/USD (CFD)</text><text x="450" y="452" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Profit atau rugi dihitung murni dari selisih harga beli dan harga jual — tanpa</text><text x="450" y="471" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">mengirim emas batangan fisik.</text>
+
+    <polyline points="120,676 220,580 285,626 390,558" fill="none" stroke="#16a34a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="375.0,557.2 390,558 384.6,572.0" fill="none" stroke="#16a34a" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="255" y="708" text-anchor="middle" font-size="17" font-weight="800" fill="#15803d">Klik BUY = untung saat Gold naik</text>
+
+    <polyline points="495,568 595,650 660,606 765,686" fill="none" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="760.7,671.6 765,686 750.0,685.7" fill="none" stroke="#dc2626" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="630" y="714" text-anchor="middle" font-size="17" font-weight="800" fill="#dc2626">Klik SELL = untung saat Gold turun</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#5b21b6"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">Demo:</tspan><tspan font-weight="500" fill="#1f2937"> wajib di awal untuk hafal tombol MT5 dan uji disiplin</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">tanpa biaya.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#16a34a"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">Cent ($20-$100):</tspan><tspan font-weight="500" fill="#1f2937"> jembatan aman latihan emosi uang riil dengan</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">risiko kecil.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#dc2626"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">Standard (&lt;$300):</tspan><tspan font-weight="500" fill="#1f2937"> jebakan lot 0.01 terlalu besar; tunggu modal</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">cukup kuat.</text>
+</svg>

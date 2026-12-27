@@ -1,4 +1,5 @@
 export function currentContext(payload,now=Date.now()) {
+  if(payload?.staleFallback || payload?.context?.degraded)return null;
   const run=payload?.engine,context=payload?.context;
   if(payload?.ok!==true||payload?.mode!=='market_context'||run?.status!=='COMPLETED'||
       run?.result?.engine!=='amyfx-gold-context-v1'||context?.version!=='amyfx-gold-context-v1'||context?.fresh!==true)return null;

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="39" font-weight="800" letter-spacing="-0.7" fill="#0f172a">BOS Valid vs Liquidity Sweep</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Sama-sama menembus garis Swing High, tapi niat akhirnya bertolak belakang</text>
+  
+    <line x1="450" y1="146" x2="450" y2="716" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7 6"/>
+
+    <text x="235" y="166" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">BOS VALID (Lanjut)</text>
+    <line x1="68" y1="316" x2="412" y2="316" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/><text x="146" y="300" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Swing High Lama</text>
+    <polyline points="88,535 160,316 225,424 308,224" fill="none" stroke="#5b21b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="306" y1="200" x2="306" y2="344" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><rect x="288" y="228" width="36" height="98" rx="2.5" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+    <polyline points="308,224 348,294 398,184" fill="none" stroke="#16a34a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="385.0,191.4 398,184 401.0,198.7" fill="none" stroke="#16a34a" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="72" y="568" width="328" height="126" rx="11" fill="#e6f2e2" stroke="#16a34a" stroke-width="2.3"/><text x="236" y="616" text-anchor="middle" font-size="20" font-weight="800" fill="#15803d">SYARAT BOS SAH</text><text x="236" y="640" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Body candle TUTUP penuh di atas</text><text x="236" y="659" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">garis dengan tenaga kuat</text>
+
+    <text x="665" y="166" text-anchor="middle" font-size="22" font-weight="800" fill="#dc2626">SWEEP (Jebakan!)</text>
+    <text x="665" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="#dc2626">Zona Sapu Stop Loss (BSL)</text>
+    <rect x="486" y="218" width="350" height="98" fill="#dfc2cc"/><line x1="486" y1="316" x2="836" y2="316" stroke="#dc2626" stroke-width="2.8"/>
+    <text x="752" y="340" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1e293b">Garis Swing High</text>
+    <polyline points="504,535 574,316 634,424 692,236 748,494 802,550" fill="none" stroke="#5b21b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="799.9,535.1 802,550 787.2,547.4" fill="none" stroke="#5b21b6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="691" y1="228" x2="691" y2="392" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/><rect x="674" y="336" width="34" height="32" rx="2.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8"/>
+    <rect x="500" y="568" width="332" height="126" rx="11" fill="#f3e5e9" stroke="#dc2626" stroke-width="2.3"/><text x="666" y="616" text-anchor="middle" font-size="20" font-weight="800" fill="#dc2626">JEBAKAN SWEEP</text><text x="666" y="640" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Cuma ekor menusuk ke atas lalu tutup</text><text x="666" y="659" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">kembali di bawah!</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#16a34a"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">BOS Valid:</tspan><tspan font-weight="500" fill="#1f2937"> body candle menutup kokoh melewati garis, lalu</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">koreksi lanjut arah.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#dc2626"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">Liquidity Sweep:</tspan><tspan font-weight="500" fill="#1f2937"> ekor menembus sebentar lalu berbalik keras</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">membantai FOMO buyer.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#5b21b6"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">Aturan Emas:</tspan><tspan font-weight="500" fill="#1f2937"> tunggu candle CLOSE selesai sebelum menilai</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">breakout sah atau palsu.</text>
+</svg>

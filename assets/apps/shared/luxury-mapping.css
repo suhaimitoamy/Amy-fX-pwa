@@ -1,0 +1,88 @@
+@layer luxury {
+  .amyfx-module--mapping{
+    --ck-text:var(--lg-ink)!important;--ck-text-secondary:var(--lg-muted)!important;
+    --ck-muted:var(--lg-muted)!important;--ck-buy:var(--lg-buy)!important;--ck-sell:var(--lg-sell)!important;
+    --ck-border:var(--lg-line)!important;--ck-gold:var(--lg-accent)!important;--ck-warn:var(--lg-accent)!important;
+    --ck-surface:var(--lg-solid)!important;--ck-mono:var(--lg-font)!important
+  }
+  .cockpit-header{min-height:66px!important;padding:6px 10px!important}
+  .cockpit-header h1{font-size:22px!important}
+  .cockpit-session-tag{font:500 12px/1.4 var(--lg-font)!important;color:var(--lg-muted)!important}
+  .ict-dashboard-scroll{gap:14px!important;background:none!important}
+  #app .gold-price-panel,#app .nav-decision{
+    background:var(--lg-glass)!important;border-radius:21px!important;
+    border:1px solid var(--lg-line)!important;box-shadow:var(--lg-rim)!important;
+    backdrop-filter:blur(min(14px,var(--glass-blur,14px)))!important;
+    padding:14px!important;overflow:visible!important;min-width:0!important
+  }
+  .gold-price-subtitle,.chart-util-chevron,.gold-ctrl-btn--alarm span,.lux-more summary::-webkit-details-marker{display:none!important}
+  #gold-chart-workspace:not(.is-fullscreen){position:relative!important;overflow:visible!important}
+  .gold-price-head{border:0!important;align-items:start!important;padding:0!important;margin-bottom:4px!important}
+  .gold-price-pair h2{font-size:20px!important;letter-spacing:-.035em!important}
+  #chart-price{font:700 clamp(20px,6vw,28px)/1.25 var(--lg-font)!important;letter-spacing:-.035em!important;font-variant-numeric:tabular-nums!important}
+  #source,#chart-candle-countdown{font:500 12px/1.4 var(--lg-font)!important;color:var(--lg-muted)!important}
+  .gold-chart-controls,.gold-chart-actions,.gold-tf-seg,.gold-chart-utility-strip,.gold-chart-utility-actions{
+    margin:0!important;gap:0!important;padding:0!important;overflow:visible!important;border:none!important
+  }
+  .gold-chart-utility-strip{position:relative!important;z-index:7;background:none!important;flex-wrap:wrap!important}
+  .gold-chart-utility-actions{flex:none!important}
+  .gold-tf-seg{background:var(--lg-faint)!important;border-radius:14px!important}
+  :is(.chart-util-btn,.gold-ctrl-btn,.gold-tf-btn,.lux-more summary){
+    display:inline-flex!important;justify-content:center!important;align-items:center!important;
+    height:48px!important;min-width:48px!important;padding:0 9px!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    border-radius:13px!important;font-size:13px!important;color:var(--lg-ink)!important
+  }
+  .chart-util-btn:not(.lux-more *) span,.chart-util-btn .chart-util-chevron{display:none!important}
+  .gold-ctrl-btn svg,.chart-util-btn svg:not(.chart-util-chevron){display:block!important;width:20px!important;height:20px!important}
+  .gold-tf-btn.is-active,.chart-util-btn.is-active,.chart-util-btn[aria-expanded=true]{
+    background:var(--lg-action)!important;color:var(--lg-on)!important
+  }
+  .lux-more{position:relative}
+  .lux-more summary{cursor:pointer;list-style:none;letter-spacing:2px}
+  .lux-more>div{position:absolute;top:100%;left:-60px;min-width:160px;padding:6px!important;border-radius:16px;
+    background:var(--lg-solid)!important;border:1px solid var(--lg-line);box-shadow:0 10px 30px #0004}
+  .lux-more button{display:flex!important;justify-content:flex-start!important;width:100%!important;gap:10px!important}
+  .chart-layer-popover{z-index:15!important;max-width:100%!important}
+  .chart-layer-item,.chart-preset-btn{min-height:48px!important}
+  #chart-error{color:var(--lg-sell)!important}
+  #gold-chart-workspace:not(.is-fullscreen) #chart{height:clamp(238px,38svh,540px)!important;min-height:238px!important}
+  #app .nav-decision{scroll-margin-top:78px;padding:18px!important;font:500 14px/1.55 var(--lg-font)!important}
+  #app .nav-outlook{padding:0!important;margin-top:5px}
+  #lm-status{font-size:20px!important;letter-spacing:-.025em;font-weight:700!important}
+  #lm-bias::before{display:none!important}
+  #lm-status[data-tone=""]::before{width:21px!important;height:21px!important;background:linear-gradient(var(--lg-accent) 0 0) 50% 30%/2px 6px no-repeat,linear-gradient(35deg,transparent 43%,var(--lg-accent) 43% 64%,transparent 64%) 72% 66%/6px 5px no-repeat!important;border:2px solid var(--lg-accent)}
+  #lm-bias,#nav-time,#nav-distance{font-size:13px!important}
+  #app #map-story{font:500 15px/1.55 var(--lg-font)!important;color:var(--lg-ink)!important;letter-spacing:0!important}
+  #nav-levels,#lm-prices{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  #nav-levels>div:first-child,#lm-prices>div:nth-child(3):last-child{grid-column:1/-1}
+  #lm-prices{display:grid!important}
+  #lm-prices>div,#nav-levels>div{background:var(--lg-faint);padding:11px!important;border-radius:13px;overflow-wrap:anywhere}
+  #lm-prices strong,#nav-levels strong{display:block;font:700 clamp(16px,4.6vw,21px)/1.5 var(--lg-font)!important;font-variant-numeric:tabular-nums!important}
+  #lm-prices>div:first-child strong{color:var(--lg-accent)}
+  #lm-prices>div:nth-child(2) strong,#nav-invalid{color:var(--lg-sell)!important}
+  #lm-prices>div:nth-child(n+3) strong,#nav-target{color:var(--lg-buy)!important}
+  #nav-details{padding:0!important}
+  #nav-details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between}
+  #nav-details>summary::-webkit-details-marker{display:none}
+  #nav-details>summary::after{content:"";width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:4px}
+  #nav-details[open]>summary::after{transform:rotate(225deg)}
+  #nav-details summary{min-height:48px!important;line-height:48px!important;font-size:15px!important;color:var(--lg-ink)!important;cursor:pointer}
+  .nav-decision :is(input,button){min-height:48px!important;font-size:14px!important}
+  .nav-decision input{font-variant-numeric:tabular-nums}
+  #lm-structure{line-height:1.85!important}
+  #lm-start label{min-width:125px!important}
+  #lm-links{margin-block:14px}
+  #lm-stop{color:var(--lg-sell)!important}
+  @media(max-width:370px){
+    #app .gold-price-panel{padding:10px!important}
+    #app .nav-decision{padding:14px!important}
+    .gold-chart-controls{flex-wrap:wrap!important}
+    .gold-chart-actions{margin-left:auto!important}
+    #chart-candle-countdown{font-size:11px!important}
+  }
+  @media(max-height:480px){
+    .is-fullscreen .gold-price-head{display:none!important}
+    .is-fullscreen :is(.gold-chart-controls,.gold-chart-utility-strip){display:inline-flex!important;width:auto!important;vertical-align:middle}
+  }
+}

@@ -10,6 +10,7 @@
   const LEGACY_KEYS = ["amyfx.theme", "amy_theme"];
   const media = window.matchMedia?.("(prefers-color-scheme: light)");
   const root = document.documentElement;
+  const currentScriptSrc = String(document.currentScript?.getAttribute?.("src") || "");
   let preference = readPreference();
 
   function readCustomBg() {
@@ -120,6 +121,10 @@
   function applyCustomColors() {
     const resolved = resolvedTheme(preference);
     const hasCustom = Object.keys(customColors).length > 0;
+    for (const [token, key] of Object.entries({bg:'background', ink:'text', pane:'surface', accent:'accent'})) {
+      root.style.setProperty('--lg-user-' + token, validColor(customColors[key]) || '');
+    }
+    root.style.setProperty('--lg-opacity', customColors.opacity == null ? '' : (55 + customColors.opacity * .43) + '%');
 
     if (resolved === 'light') {
       // In Light Mode: strictly guarantee high-contrast dark typography and light surfaces
@@ -246,7 +251,14 @@
 
   function resolvedTheme(value = preference) {
     if (value === "light" || value === "dark") return value;
-    return "dark";
+    try {
+      const mq = typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-color-scheme: light)")
+        : null;
+      return mq && mq.matches ? "light" : "dark";
+    } catch (_) {
+      return "dark";
+    }
   }
 
   function moduleName() {
@@ -300,10 +312,36 @@
     return theme;
   }
 
+  function ensureInfoTipScript() {
+    if (window.AmyInfoTip || document.querySelector('script[src*="amyfx-info-tip.js"]')) return;
+    const baseSrc = currentScriptSrc || document.querySelector('script[src*="amyfx-theme-controller.js"]')?.getAttribute("src") || "";
+    const tipSrc = baseSrc
+      ? baseSrc.replace(/amyfx-theme-controller\.js(?:\?.*)?$/i, "amyfx-info-tip.js")
+      : "apps/shared/amyfx-info-tip.js";
+    const s = document.createElement("script");
+    s.src = tipSrc;
+    s.defer = true;
+    (document.head || document.documentElement)?.appendChild?.(s);
+  }
+
+  function ensureScrollGuardScript() {
+    if (window.AmyScrollGuard || document.querySelector('script[src*="amyfx-scroll-guard.js"]')) return;
+    const baseSrc = currentScriptSrc || document.querySelector('script[src*="amyfx-theme-controller.js"]')?.getAttribute("src") || "";
+    const guardSrc = baseSrc
+      ? baseSrc.replace(/amyfx-theme-controller\.js(?:\?.*)?$/i, "amyfx-scroll-guard.js")
+      : "apps/shared/amyfx-scroll-guard.js";
+    const s = document.createElement("script");
+    s.src = guardSrc;
+    s.defer = true;
+    (document.head || document.documentElement)?.appendChild?.(s);
+  }
+
   function decorateDocument() {
     const name = moduleName();
     document.body?.classList.add("amyfx-module", `amyfx-module--${name}`);
     document.body?.setAttribute("data-amyfx-module", name);
+    ensureInfoTipScript();
+    ensureScrollGuardScript();
     syncControls();
   }
 
@@ -314,18 +352,49 @@
   applyCustomBg(readCustomBg());
   updateThemeColor(root.dataset.amyfxTheme);
 
+  function compressWallpaper(img, maxWidth = 1080, maxHeight = 720, quality = 0.75) {
+    if (typeof document === 'undefined') return null;
+    let w = img.width || img.naturalWidth || 1080;
+    let h = img.height || img.naturalHeight || 720;
+    if (w > maxWidth || h > maxHeight) {
+      const ratio = Math.min(maxWidth / w, maxHeight / h);
+      w = Math.round(w * ratio);
+      h = Math.round(h * ratio);
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (ctx && typeof ctx.drawImage === 'function') {
+      ctx.drawImage(img, 0, 0, w, h);
+    }
+    let dataUrl = '';
+    try {
+      dataUrl = canvas.toDataURL('image/webp', quality);
+    } catch (_) {}
+    if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
+      dataUrl = canvas.toDataURL('image/jpeg', Math.max(0.7, quality - 0.05));
+    }
+    return dataUrl;
+  }
+
   window.AmyFXTheme = Object.freeze({
     key: STORAGE_KEY,
     get preference() { return preference; },
     get resolved() { return resolvedTheme(preference); },
     get colors() { return Object.freeze({ ...customColors }); },
     get customBg() { return readCustomBg(); },
+    compressWallpaper,
     setCustomBg(bgData) {
       if (!bgData || !bgData.image) {
         try { localStorage.removeItem(BG_STORAGE_KEY); } catch (_) {}
         applyCustomBg(null);
       } else {
-        try { localStorage.setItem(BG_STORAGE_KEY, JSON.stringify(bgData)); } catch (_) {}
+        try {
+          localStorage.setItem(BG_STORAGE_KEY, JSON.stringify(bgData));
+        } catch (err) {
+          console.warn('[Theme] QuotaExceededError when saving custom wallpaper:', err);
+        }
         applyCustomBg(bgData);
       }
       return bgData;

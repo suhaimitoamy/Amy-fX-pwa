@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../../../icons/amy-fx-180.png">
+<script src="../../../../../platform-adapter.js"></script>
+<script src="../../../../../member-auth.js"></script>
+<script src="../../../../../pwa-live-price-bridge.js"></script>
+<script src="../../../../../pwa-update-bridge.js"></script>
+<script src="../../../../../pwa-bootstrap.js"></script>
+<script src="../../../../../pwa-market-reminders.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090e">
+  <title>Pelajaran 6: Checklist Peta Likuiditas Pra-Sesi — Amy FX Academy</title>
+  <link rel="stylesheet" href="../assets/micro-learning.css">
+  <style>
+    /* Styling khusus tabel pemetaan level */
+    .mapping-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+    .mapping-table th, .mapping-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mapping-table th {
+      color: var(--ml-gold);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .level-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge-asia { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-pdh { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+    .badge-ny { background: rgba(212, 168, 50, 0.15); color: #fbbf24; border: 1px solid rgba(212, 168, 50, 0.3); }
+    .badge-fvg { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    .checklist-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 8px;
+    }
+    .checklist-row {
+      display: flex;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 12px 14px;
+      align-items: flex-start;
+    }
+    .check-box-icon {
+      font-size: 16px;
+      color: var(--ml-gold);
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+    .check-row-body h4 {
+      margin: 0 0 3px;
+      font-size: 14px;
+      color: #fff;
+    }
+    .check-row-body p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ml-muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body class="micro-learning-body">
+
+<div class="ml-container">
+  <!-- Header Bar -->
+  <header class="ml-header">
+    <a href="index.html" class="ml-back-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      <span>Roadmap Level 3</span>
+    </a>
+    <span class="ml-pill-tag">Pelajaran 6 dari 6</span>
+  </header>
+
+  <!-- Title & Meta -->
+  <div class="ml-lesson-title-box">
+    <h1>Checklist Peta Likuiditas Pra-Sesi</h1>
+    <div class="ml-lesson-meta">
+      <span>⏱ 3 Menit Baca</span>
+      <span>•</span>
+      <span>SOP Persiapan Chart Sebelum London & New York</span>
+    </div>
+  </div>
+
+  <!-- KOTAK 1: INTI KONSEP -->
+  <section class="ml-card">
+    <h2>1. Inti Konsep: Kompas Penunjuk Arah Sebelum Masuk Pasar</h2>
+    <p>
+      Pernahkah kamu duduk di depan chart, melihat candle naik turun dengan cepat, lalu bingung harus Buy atau Sell di mana? Banyak trader pemula mengalami kerugian bukan karena strategi mereka salah, tetapi karena mereka masuk ke pasar dengan mata tertutup—tanpa peta jalan.
+    </p>
+    <p>
+      Sebelum lonceng sesi London atau New York berdentang, kamu wajib meluangkan waktu 10 menit untuk membuat <strong>Peta Likuiditas Pra-Sesi</strong>.
+    </p>
+    <p>
+      Ingat prinsip dasarnya: harga emas tidak melompat tanpa arah. Algoritma perbankan selalu mengalirkan harga dari satu 'kolam likuiditas' ke kolam likuiditas berikutnya bagaikan magnet. Dengan memetakan 4 level kunci sebelum sesi dimulai, kamu sudah tahu persis ke mana harga kemungkinan besar akan ditarik, dan di mana saja jebakan bank telah dipasang!
+    </p>
+  </section>
+
+  <!-- Analogi Dunia Nyata -->
+  <div class="ml-analogi">
+    <div class="ml-analogi-title">Analogi Dunia Nyata: Ritual 10 Menit Pilot Sebelum Lepas Landas</div>
+    <p style="margin:6px 0 0; line-height:1.6; font-size:13.5px; color:#cbd5e1;">
+      Sebelum pesawat lepas landas, pilot tidak langsung tancap gas dan terbang sembarangan. Mereka punya ritual wajib 10 menit: mengecek <em>pre-flight checklist</em> untuk memastikan arah angin, rute penerbangan, dan kompas navigasi berfungsi sempurna. Begitu juga dengan trading! Bukan tugas rumit berjam-jam, cukup luangkan 10 menit untuk mengecek 4 penunjuk arah: batas Asia High/Low, level PDH/PDL kemarin, dan posisi harga terhadap kompas jam 12 malam New York.
+    </p>
+  </div>
+
+  <!-- KOTAK 2: SYARAT BAKU / CHECKLIST -->
+  <section class="ml-card">
+    <h2>2. Checklist 4 Level Magnet Wajib di Chart Kamu</h2>
+    <p>
+      Buka time frame H1 dan M15, lalu pasang garis horizontal pada 4 level magnet berikut sebelum sesi trading dimulai:
+    </p>
+
+    <div class="checklist-grid">
+      <div class="checklist-row">
+        <div class="check-box-icon">📍</div>
+        <div class="check-row-body">
+          <h4>1. Asia High & Asia Low (07:00 – 14:00 WITA)</h4>
+          <p>Tandai batas puncak tertinggi dan dasar terendah sesi Asia di chart M15. Level ini adalah umpan likuiditas pertama yang hampir selalu diburu oleh gocekan Judas Swing saat bursa London dibuka.</p>
+        </div>
+      </div>
+
+      <div class="checklist-row">
+        <div class="check-box-icon">📍</div>
+        <div class="check-row-body">
+          <h4>2. Previous Day High & Low (PDH / PDL)</h4>
+          <p>Tandai puncak tertinggi dan lembah terendah hari kemarin di chart H1. Penembusan garis PDH/PDL sering memicu sapuan likuiditas besar atau menjadi target akhir perjalanan tren harian.</p>
+        </div>
+      </div>
+
+      <div class="checklist-row">
+        <div class="check-box-icon">📍</div>
+        <div class="check-row-body">
+          <h4>3. New York Midnight Open (00:00 EST / 12:00 WITA)</h4>
+          <p>Tarik garis harga pembukaan jam 12:00 siang WITA (00:00 New York). Ini kompas sejati harianmu: harga di atas garis adalah zona <strong>Mahal/Premium (fokus cari Sell)</strong>, sedangkan harga di bawah garis adalah zona <strong>Murah/Discount (fokus cari Buy)</strong>.</p>
+        </div>
+      </div>
+
+      <div class="checklist-row">
+        <div class="check-box-icon">📍</div>
+        <div class="check-row-body">
+          <h4>4. Unmitigated FVG (H1 & M15)</h4>
+          <p>Tandai kotak area Fair Value Gap bersih yang belum pernah disentuh oleh jarum lilin sesudahnya. Area celah kosong ini bekerja seperti magnet kuat yang akan dihampiri harga sebelum melanjutkan perjalanan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOTAK 3: CONTOH VISUAL / TABEL KOMPARASI -->
+  <section class="ml-card">
+    <h2>3. Tabel Panduan & Visualisasi Level Magnet</h2>
+    <p>
+      Rangkuman praktis peran dan kegunaan dari masing-masing level magnet pra-sesi:
+    </p>
+
+    <table class="mapping-table">
+      <thead>
+        <tr>
+          <th>Level Kunci</th>
+          <th>Time Frame</th>
+          <th>Fungsi Praktis</th>
+          <th>Catatan Praktis</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="level-badge badge-asia">Asia High / Low</span></td>
+          <td>M15</td>
+          <td>Umpan likuiditas manipulasi awal London</td>
+          <td>Wajib dipantau harian</td>
+        </tr>
+        <tr>
+          <td><span class="level-badge badge-pdh">PDH / PDL</span></td>
+          <td>H1 / D1</td>
+          <td>Target likuiditas utama harian (BSL/SSL)</td>
+          <td>Prioritas sangat tinggi</td>
+        </tr>
+        <tr>
+          <td><span class="level-badge badge-ny">NY Midnight Open</span></td>
+          <td>M15</td>
+          <td>Filter arah: Premium (Sell) vs Discount (Buy)</td>
+          <td>Wajib kompas arah</td>
+        </tr>
+        <tr>
+          <td><span class="level-badge badge-fvg">Unmitigated FVG</span></td>
+          <td>H1 / M15</td>
+          <td>Magnet pengisian inefisiensi & zona entry</td>
+          <td>Konfirmasi eksekusi</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Diagram SVG Penandaan Chart -->
+    <div class="ml-diagram">
+      <div class="ml-diagram-title">Tampilan Visual Garis Pra-Sesi di Atas Chart XAU/USD</div>
+      <svg viewBox="0 0 540 200" width="100%" height="auto" style="max-height: 200px; display:block; margin:0 auto;" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background Grid -->
+        <line x1="20" y1="40" x2="520" y2="40" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+        <line x1="20" y1="100" x2="520" y2="100" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+        <line x1="20" y1="160" x2="520" y2="160" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+
+        <!-- PDH Line -->
+        <line x1="30" y1="35" x2="510" y2="35" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="40" y="28" fill="#f87171" font-size="10" font-weight="bold">Previous Day High (PDH / BSL Major)</text>
+
+        <!-- Asia High Line -->
+        <line x1="60" y1="75" x2="350" y2="75" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="70" y="68" fill="#38bdf8" font-size="10" font-weight="bold">Asia High (Umpan Judas)</text>
+
+        <!-- NY Midnight Open Line (Divider Premium vs Discount) -->
+        <line x1="30" y1="110" x2="510" y2="110" stroke="#fbbf24" stroke-width="2"/>
+        <text x="40" y="104" fill="#fbbf24" font-size="10" font-weight="bold">NY Midnight Open (00:00 EST)</text>
+        <text x="440" y="95" fill="rgba(239,68,68,0.8)" font-size="9" font-weight="bold">PREMIUM (SELL)</text>
+        <text x="440" y="125" fill="rgba(16,185,129,0.8)" font-size="9" font-weight="bold">DISCOUNT (BUY)</text>
+
+        <!-- Asia Low Line -->
+        <line x1="60" y1="145" x2="350" y2="145" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <text x="70" y="140" fill="#38bdf8" font-size="10" font-weight="bold">Asia Low</text>
+
+        <!-- PDL Line -->
+        <line x1="30" y1="180" x2="510" y2="180" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="40" y="174" fill="#34d399" font-size="10" font-weight="bold">Previous Day Low (PDL / SSL Major)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- KOTAK 4: ATURAN MAIN EKSEKUSI -->
+  <div class="ml-aturan">
+    <div class="ml-aturan-title">🛡 Aturan Emas Peta Pra-Sesi</div>
+    "Kalau peta belum digambar, tangan dilarang klik order!" Jangan sekali-kali membuka posisi sembarangan di tengah chart tanpa tahu harga sedang ada di zona Premium atau Discount terhadap NY Midnight Open, dan tanpa tahu garis magnet mana yang sedang dibidik. Selalu sabar menunggu harga bereaksi di salah satu garis magnet sebelum mencari konfirmasi pembalikan arah.
+  </div>
+
+  <!-- INTERAKTIF MINI KUIS -->
+  <div class="ml-quiz-card" data-lesson-id="level-3-06">
+    <span class="ml-quiz-badge">Kuis Cepat · Uji Pemahaman</span>
+    <h3 class="ml-quiz-question">Mengapa menandai harga New York Midnight Open (00:00 EST) sangat krusial dalam metodologi ICT sebelum sesi dimulai?</h3>
+    <div class="ml-quiz-options">
+      <button type="button" class="ml-quiz-btn" data-correct="true" data-explanation="Luar biasa! NY Midnight Open adalah kompas sejati harian: harga di atas garis Midnight Open dinilai mahal (Premium) cocok mencari Sell, sedangkan di bawah garis dinilai murah (Discount) cocok mencari Buy.">
+        A. Sebagai filter penentu zona harga harian: di atas Midnight Open adalah zona Premium (fokus Sell) dan di bawahnya adalah zona Discount (fokus Buy).
+      </button>
+      <button type="button" class="ml-quiz-btn" data-correct="false" data-explanation="Garis Midnight Open murni level analisis teknikal, tidak berhubungan dengan biaya koneksi internet broker.">
+        B. Untuk menghitung biaya tagihan koneksi internet yang dikenakan broker ke terminal trading.
+      </button>
+      <button type="button" class="ml-quiz-btn" data-correct="false" data-explanation="Pasar forex/Gold buka 24 jam di hari kerja; Midnight Open bukan jam penutupan transaksi harian.">
+        C. Karena seluruh perdagangan emas dunia wajib ditutup tepat pada pukul tengah malam tersebut.
+      </button>
+    </div>
+    <div class="ml-quiz-feedback"></div>
+  </div>
+
+  <!-- FOOTER NAVIGATION -->
+  <div class="ml-nav-footer">
+    <a href="05-judas-swing-london.html" class="ml-btn-nav ml-btn-prev">
+      ← Pelajaran 5: Judas Swing London
+    </a>
+    <a href="index.html" class="ml-btn-nav ml-btn-next">
+      ✓ Selesai Level 3: Kembali ke Roadmap
+    </a>
+  </div>
+</div>
+
+<script src="../assets/micro-learning.js"></script>
+</body>
+</html>

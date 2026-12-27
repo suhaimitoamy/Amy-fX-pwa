@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="32" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Peta Target: External (ERL) vs Internal (IRL)</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Kapan harga memburu Stop Loss di luar vs mengisi celah FVG di dalam</text>
+  
+    <line x1="450" y1="146" x2="450" y2="716" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7 6"/>
+
+    <text x="235" y="166" text-anchor="middle" font-size="21" font-weight="800" fill="#dc2626">EXTERNAL LIQUIDITY (ERL)</text>
+    <rect x="72" y="194" width="344" height="70" fill="#dfc2cc"/><line x1="72" y1="264" x2="416" y2="264" stroke="#dc2626" stroke-width="2.8"/><text x="244" y="234.6" text-anchor="middle" font-size="19.5" font-weight="800" fill="#dc2626">PDH / PWH / EQH / Asia High</text>
+    <polyline points="95,535 168,355 225,445 322,210 380,325" fill="none" stroke="#5b21b6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="382.4,310.2 380,325 366.7,318.1" fill="none" stroke="#5b21b6" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="72" y="540" width="344" height="58" fill="#dfc2cc"/><line x1="72" y1="540" x2="416" y2="540" stroke="#dc2626" stroke-width="2.6"/><line x1="72" y1="598" x2="416" y2="598" stroke="#dc2626" stroke-width="2.8"/><text x="244" y="573.64" text-anchor="middle" font-size="19.5" font-weight="800" fill="#dc2626">PDL / PWL / EQL / Asia Low</text>
+    <text x="244" y="640" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1e293b">Harga ditarik ke BATAS LUAR</text>
+    <text x="244" y="666" text-anchor="middle" font-size="16.5" font-weight="700" fill="#dc2626">untuk menyapu Stop Loss (Stop Hunt)</text>
+
+    <text x="665" y="166" text-anchor="middle" font-size="21" font-weight="800" fill="#15803d">INTERNAL LIQUIDITY (IRL)</text>
+    <line x1="484" y1="224" x2="826" y2="224" stroke="#475569" stroke-width="2.6" stroke-linecap="round"/><text x="655" y="210" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Swing High Range Atas</text>
+    <rect x="532" y="404" width="270" height="82" fill="#cfe196"/><line x1="532" y1="486" x2="802" y2="486" stroke="#16a34a" stroke-width="2.8"/><text x="667" y="439" text-anchor="middle" font-size="19.5" font-weight="800" fill="#15803d">Celah FVG / Order Block</text><text x="667" y="463" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1e293b">Area Tidak Seimbang</text>
+    <polyline points="512,565 612,230 692,448 786,258" fill="none" stroke="#5b21b6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="772.7,265.0 786,258 788.5,272.8" fill="none" stroke="#5b21b6" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="484" y1="578" x2="826" y2="578" stroke="#475569" stroke-width="2.6" stroke-linecap="round"/><text x="655" y="604" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Swing Low Range Bawah</text>
+    <text x="655" y="646" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1e293b">Harga masuk ke DALAM RANGE</text>
+    <text x="655" y="672" text-anchor="middle" font-size="16.5" font-weight="700" fill="#15803d">untuk isi ulang (Rebalance FVG/OB)</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#dc2626"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">ERL (Stop Hunt):</tspan><tspan font-weight="500" fill="#1f2937"> tumpukan SL di luar garis PDH/PDL, Old</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">High/Low, atau EQH/EQL.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#16a34a"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">IRL (Rebalance):</tspan><tspan font-weight="500" fill="#1f2937"> kekosongan FVG atau pijakan OB di tengah</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">rentang harga aktif.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#5b21b6"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">Aturan Fresh:</tspan><tspan font-weight="500" fill="#1f2937"> begitu tersapu (Taken), segera pindah bidik ke</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">pool Fresh berikutnya.</text>
+</svg>

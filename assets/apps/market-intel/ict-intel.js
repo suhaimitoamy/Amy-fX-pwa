@@ -43,14 +43,26 @@ try {
         capturedAt:Date.now(),close:serverCtx.price,levels,reason:'Likuiditas aktif dari konteks pasar Amy FX.',plan:null};
     }
   }
+  if (!snapshot) {
+    const localCandles = JSON.parse(localStorage.getItem('amyfx.mapping.candles.M15') || 'null');
+    if (Array.isArray(localCandles) && localCandles.length > 5) {
+      snapshot = liquidityOnly(localCandles, Date.now() / 1000);
+    }
+  }
 } catch {}
+const LEGACY_ICT_IDS = ['market-command-strip', 'intel-briefing', 'heatmap-price', 'heatmap-status', 'liquidity-status', 'heatmap-canvas', 'liquidity-list'];
+function hasLegacyIctDom() {
+  return typeof document !== 'undefined' && LEGACY_ICT_IDS.some(id => $(id));
+}
 function paint() {
+  if (!hasLegacyIctDom()) return;
   const valid=validSnapshot(snapshot),fresh=isFresh(snapshot)&&!failed;
   const levels=nearestLevels(snapshot),bands=liquidityBands(snapshot),close=snapshot?.close;
   const status=valid?(fresh?'Candle terkini':'Referensi lama'):'Menunggu Mapping';
   const strip=$('market-command-strip');
   if(strip)strip.innerHTML=`<div class="amy-command-main"><span>XAU/USD · MAPPING ${escape(snapshot?.tf||'M15')}</span><strong>${price(close)}</strong></div><div class="amy-command-metric"><small>BSL TERDEKAT</small><b class="red">${price(levels.bsl)}</b></div><div class="amy-command-metric"><small>SSL TERDEKAT</small><b class="green">${price(levels.ssl)}</b></div><div class="ict-source"><span>${status} · ${time(snapshot?.sourceTime)}</span><button type="button" data-ict-refresh ${request?'disabled':''}>${request?'Memperbarui…':'Perbarui'}</button></div>`;
-  $('intel-briefing').innerHTML=`<div class="amy-briefing-title">Peta likuiditas Mapping</div><p>${valid?'Level swing terkonfirmasi yang belum tersentuh. BSL berada di atas referensi harga; SSL di bawahnya.':'Belum ada data Mapping yang dapat ditampilkan.'}</p>${failed?'<small>Pembaruan gagal. Data terakhir tetap ditandai sebagai referensi lama.</small> ':''}<a href="../mapping/index.html#Analyze">Lihat bukti Mapping →</a>`;
+  const brief=$('intel-briefing');
+  if(brief)brief.innerHTML=`<div class="amy-briefing-title">Peta likuiditas Mapping</div><p>${valid?'Level swing terkonfirmasi yang belum tersentuh. BSL berada di atas referensi harga; SSL di bawahnya.':'Belum ada data Mapping yang dapat ditampilkan.'}</p>${failed?'<small>Pembaruan gagal. Data terakhir tetap ditandai sebagai referensi lama.</small> ':''}<a href="../mapping/index.html#Analyze">Lihat bukti Mapping →</a>`;
   const hp=$('heatmap-price');if(hp)hp.textContent=`XAU/USD ${price(close)} · ${status}`;
   const count=bands.reduce((n,b)=>n+b.levels.length,0);
   for(const id of ['heatmap-status','liquidity-status']){const el=$(id);if(el)el.textContent=`${status} · ${count} level · ${bands.length} zona · ${time(snapshot?.sourceTime)}`;}
@@ -64,6 +76,7 @@ function paint() {
   const ll=$('liquidity-list');if(ll)ll.innerHTML=bands.length?bands.map(row).join(''):'<p class="ict-empty">Belum ada level belum tersentuh. Perbarui data atau buka Mapping.</p>';
 }
 async function refresh() {
+  if(!hasLegacyIctDom())return Promise.resolve();
   if(request)return request;
   controller=new AbortController();const activeController=controller;
   const timeout=setTimeout(()=>activeController.abort(),20000);
@@ -97,5 +110,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)controller?
 window.addEventListener('online',refresh);
 window.addEventListener('pagehide',()=>{controller?.abort();clearInterval(timer);});
 window.addEventListener('pageshow',event=>{if(event.persisted){startTimer();refresh();}});
-function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)refresh();},60000);}
+function startTimer(){clearInterval(timer);if(!hasLegacyIctDom())return;timer=setInterval(()=>{if(!document.hidden)refresh();},60000);}
 paint();startTimer();

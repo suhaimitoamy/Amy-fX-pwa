@@ -1,0 +1,90 @@
+@layer luxury{
+  .intel-container,.app-shell,.amyfx-module--journal .jl-view,.amyfx-module--journal main{
+    background:transparent!important;box-shadow:none!important
+  }
+  .intel-container{--intel-inset:clamp(12px,4vw,16px);padding-inline:var(--intel-inset)!important}
+  .intel-header{margin-inline:calc(-1 * var(--intel-inset))!important}
+  .amyfx-module--journal .main-content{padding-inline:var(--lg-inset)!important}
+  .amyfx-module--journal .brand-copy h1{font-size:clamp(16px,4.9vw,21px)!important}
+  .amyfx-module--journal .jl-view{padding-inline:0!important}
+  .jl-guard-slot .amy-guard-cfg-btn{min-height:48px!important}
+  .jl-guard-slot .amy-guard-bar{border-radius:15px!important}
+  .amyfx-module--journal #amy-local-root #amy-local-fab{position:relative!important;inset:auto!important;display:flex!important;margin:0 16px 108px auto!important}
+  .amyfx-module--journal #amy-local-root #amy-local-fab[hidden]{display:none!important}
+  .km-panel__head{flex-wrap:wrap!important;gap:8px!important}
+  .km-meta-val,.km-stat-v,.km-link-btn{white-space:normal!important;overflow-wrap:anywhere!important}
+  .intel-header__title,.brand-copy h1{font-size:clamp(17px,5.2vw,23px)!important}
+  .app-header .brand-mark{display:none!important}
+  .app-header .brand{min-width:0!important;white-space:normal!important}
+  .intel-header,.app-header{min-height:66px!important;gap:6px!important;padding:8px!important}
+  .intel-tabs,.jp-seg,.jl-account-seg,.bottom-nav,.intel-session-strip,.km-hero,.km-telemetry,.km-panel,.news-list:not(:empty),
+  .calendar-group,.jl-filter-bar,.jl-disc-hero,.jl-date-group,.jp-home-card,.jp-empty-card,.jp-audit-panel,
+  .jl-disclosure,.jl-note-editor,.assistant-card,.library-card,.jl-empty-state,.control-panel{
+    background:var(--lg-glass)!important;border:1px solid var(--lg-line)!important;
+    border-radius:20px!important;box-shadow:var(--lg-rim)!important;color:var(--lg-ink)!important
+  }
+  .km-hero,.jl-disc-hero,.jp-hero-equity,.jl-empty-state{background:var(--lg-hero)!important}
+  .km-hero,.km-panel,.assistant-card,.library-card{padding:17px!important}
+  .km-metric__label,.km-meta-label,.km-gauge__scale,.news-time,.status-bar,.cal-time,.jl-count-sub,.jl-trade-meta,.jl-empty-sub{color:var(--lg-muted)!important}
+  .km-panel__title,.news-item-head,.cal-title{font-size:16px!important;line-height:1.45!important;letter-spacing:-.012em!important}
+  .intel-session-strip{padding:14px!important;gap:8px!important}
+  .intel-session-strip.is-caution{border-color:color-mix(in srgb,var(--lg-accent) 48%,transparent)!important}
+  .intel-session-strip__title{font-size:13px!important;line-height:1.5!important}
+  .intel-tabs,.bottom-nav,.jp-seg{padding:4px!important;backdrop-filter:blur(16px)!important}
+  .intel-tabs,.bottom-nav{background-color:var(--lg-solid)!important}
+  .intel-tab,.nav-button,.jp-seg-btn,.news-filter,.cal-filter,.jl-ghost-btn,.intel-session-strip__btn,.intel-refresh-btn,.jl-sheet-close,
+  .add-button,.menu-button,.side-nav-button,.cal-past-summary,.jl-disclosure-summary,.jp-search-input,.km-link-btn,.km-news-row{
+    min-height:48px!important;border-radius:13px!important;font-family:var(--lg-font)!important
+  }
+  .intel-tab,.jp-seg-btn,.news-filter,.cal-filter,.nav-button{color:var(--lg-muted)!important;font-size:13px!important}
+  .intel-tab.active,.jp-seg-btn.is-active,.news-filter.active,.cal-filter.active{
+    background:var(--lg-action)!important;color:var(--lg-on)!important;border-color:transparent!important;box-shadow:none!important
+  }
+  .calendar-filters{display:flex;gap:6px!important;overflow-x:auto;padding:3px 0 8px}
+  .calendar-filters button{flex:1 0 auto!important;padding:0 10px!important}
+  .news-list:not(:empty),.calendar-group{padding:4px 16px!important;gap:0!important}
+  .news-list .news-item,.calendar-group .calendar-card{
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    padding:16px 0!important;margin:0!important;backdrop-filter:none!important
+  }
+  .news-item+.news-item,.calendar-group .calendar-card{border-top:1px solid var(--lg-line)!important}
+  .news-text{font-size:15px!important;line-height:1.65!important;color:var(--lg-ink)!important}
+  .calendar-date-header{font-weight:700;color:var(--lg-accent)!important;padding:14px 0!important}
+  .cal-numbers,.cal-time,.news-time,.jl-trade-figure,.jp-tabular{font-variant-numeric:tabular-nums!important}
+  .calendar-card .cal-time{font-weight:700!important}
+  .calendar-card .cal-time:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 7px 1px 0;background:var(--lg-accent)}
+  .calendar-card.impact-high .cal-time:before{background:var(--lg-sell)}
+  .jl-view,.jl-trade-sheet,.jl-mt5-sheet,#jHabitDialog{
+    --jl-surface:var(--lg-solid)!important;--jl-canvas:var(--lg-bg)!important;
+    --jl-text:var(--lg-ink)!important;--jl-muted:var(--lg-muted)!important;
+    --jl-line:var(--lg-line)!important;--jl-accent:var(--lg-accent)!important;--jl-mono:var(--lg-font)!important;
+    --jl-pos:var(--lg-buy)!important;--jl-neg:var(--lg-sell)!important;
+    font-family:var(--lg-font)!important
+  }
+  .jl-page-head{gap:8px!important;align-items:center!important;flex-wrap:wrap!important;border:none!important;padding:6px 0 14px!important}
+  .jl-page-title h2{font-size:20px!important;letter-spacing:-.03em!important}
+  .jl-page-actions{flex-wrap:wrap;min-width:0}
+  .jl-account-mode-bar .jp-seg{width:100%!important;display:flex!important}
+  .jp-seg button{flex:1;min-width:0!important;min-height:48px!important}
+  .jl-filter-bar{gap:8px!important;padding:8px!important;margin:14px 0!important}
+  .jl-filter-bar .jp-seg{border:0!important;padding:0!important;box-shadow:none!important;backdrop-filter:none!important;background:transparent!important}
+  .jl-filter-bar .jp-seg-btn{padding:0 6px!important;font-size:12px!important}
+  .jl-empty-state{min-height:195px!important;margin:12px 0!important;padding:26px 16px!important}
+  .jl-date-group{padding:4px 14px!important;margin-bottom:14px!important}
+  .jl-trade-row,.jl-trade-summary{background:transparent!important;border-radius:0!important}
+  .jl-trade-figure{font-size:16px!important}
+  .jl-trade-title{font-size:15px!important}
+  .jp-chart-stage{border-radius:14px!important;background:var(--lg-faint)!important}
+  .jp-home-card,.jp-audit-panel{padding:16px!important}
+  .jp-hero-equity{border-radius:18px!important;padding:16px!important}
+  .bottom-nav .nav-button.is-active{color:var(--lg-accent)!important;background:var(--lg-faint)!important}
+  .bottom-nav .nav-button{font-size:11px!important}
+  .side-drawer{background:var(--lg-solid)!important}
+  @media(max-width:360px){
+    .jl-page-actions{width:100%;justify-content:flex-start!important}
+    .jl-page-actions button{flex:auto!important;white-space:normal!important}
+    .jp-seg-btn{padding-inline:5px!important}
+    .intel-container{--intel-inset:10px}
+    .intel-header__title{font-size:16px!important}
+  }
+}

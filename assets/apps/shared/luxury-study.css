@@ -1,0 +1,101 @@
+@layer luxury {
+  .glass-reader{
+    --ink:var(--lg-ink);--dim:var(--lg-muted);--line:var(--lg-line);
+    --line-strong:var(--lg-edge);--gold:var(--lg-accent);--mint:var(--lg-buy);
+    --danger:var(--lg-sell);--panel:var(--lg-faint);--panel-strong:var(--lg-faint);
+    --bg:var(--lg-bg);--bg-elev:var(--lg-solid);--shadow:var(--lg-rim);
+  }
+  .glass-reader header>div{padding:6px 12px;gap:5px}
+  .glass-reader header strong{font-size:23px!important}
+  .glass-reader header .old{border:0!important;background:none!important;min-height:48px;display:flex;align-items:center}
+  .glass-reader nav a{
+    display:grid;place-items:center;min-height:48px;color:var(--lg-muted)!important;
+    background:none!important;border:0!important;border-radius:0!important;font-size:15px;
+  }
+  .glass-reader nav a.active{color:var(--lg-accent)!important;box-shadow:inset 0 -2px var(--lg-accent)!important}
+  .glass-reader main{padding:14px var(--lg-inset) 90px!important;max-width:740px!important}
+  .glass-reader .card,.academy-hero,.glass-reader fieldset,.glass-reader main>section:has(.level-card),
+  .acd-hero,.acd-checkpoint-card,.acd-book-media-card,.acd-drill-card,.acd-decision-card,
+  .bt-card,.bt-hub-card,.bt-account-bar,.bt-chart-stage:not(:fullscreen,.is-fullscreen){
+    border:1px solid var(--lg-line)!important;border-radius:20px!important;box-shadow:var(--lg-rim)!important;
+    background:var(--lg-glass)!important;color:var(--lg-ink)!important
+  }
+  .glass-reader .card-continue,.academy-hero,.acd-hero,.bt-account-bar,.bt-hub-card.is-featured{
+    background:var(--lg-hero)!important
+  }
+  .glass-reader .card-continue{padding:18px!important;margin:0 0 18px!important}
+  .card-continue .tag{display:flex;align-items:center;gap:10px;font-size:13px!important;color:var(--lg-accent)!important;letter-spacing:.08em}
+  .card-continue h2{font-size:clamp(21px,5.7vw,26px)!important;line-height:1.25!important;max-width:90%}
+  .card-continue progress{margin:12px 0 6px;width:100%;height:6px}
+  .glass-reader progress::-webkit-progress-bar{background:var(--lg-line)!important}
+  .glass-reader progress::-webkit-progress-value,.glass-reader .level-bar i{background:var(--lg-action)!important}
+  .card-continue .primary{display:flex;width:100%;justify-content:center;font-size:16px}
+  .lux-syllabus{margin-top:24px!important;font-size:21px!important}
+  .glass-reader main>section:has(.level-card){padding:0 15px;margin-top:14px}
+  .glass-reader .level-card{margin:0!important;padding:8px 0!important;background:none!important;box-shadow:none!important;border:none!important;border-radius:0!important;backdrop-filter:none!important}
+  .glass-reader .level-card+.level-card{border-top:1px solid var(--lg-line)!important}
+  .glass-reader .level-card summary{min-height:48px;cursor:pointer}
+  .level-card .level-badge{color:var(--lg-accent)!important;background:none!important;box-shadow:none!important;border:0!important;font-size:17px!important;width:31px!important}
+  .glass-reader .level-bar{height:3px;background:var(--lg-line)}
+  .glass-reader .lesson{display:flex;align-items:center;gap:12px;min-height:54px;color:var(--lg-ink);background:transparent;border-radius:0}
+  .glass-reader .lesson>b{flex:none}
+  .glass-reader .lesson small{display:block;line-height:1.45}
+  .glass-reader :is(.btn,button,select,.archive-link,fieldset label){min-height:48px}
+  .glass-reader article{font:400 16px/1.84 var(--lg-font);color:var(--lg-ink);word-break:normal}
+  .glass-reader article h2{font-size:21px;margin-top:1.75em}
+  .glass-reader article p{margin-block:1.05em}
+  .glass-reader article :is(img,svg){max-width:100%}
+  .glass-reader :is(.row,.lesson,.tag){overflow-wrap:anywhere}
+  .glass-reader :is(.badge,.dim,small){line-height:1.5}
+  .glass-reader :is(.tag,.badge-gold){color:var(--lg-accent)}
+  .glass-reader :is(button,.btn):not(.primary){color:var(--lg-ink);background:var(--lg-faint);border-color:var(--lg-line)}
+  .glass-reader :is(.stat-chip,.level-card details){background:var(--lg-faint)!important}
+  .glass-reader fieldset{padding:16px;margin:20px 0;min-inline-size:0}
+  .glass-reader .card:empty{display:none}
+  .glass-reader input[type=radio]{accent-color:var(--lg-accent)}
+  .glass-reader #plot svg{color-scheme:dark}
+  [data-amyfx-custom-bg] .glass-reader main{background:color-mix(in srgb,var(--lg-bg) 75%,transparent);border-radius:20px}
+  .amyfx-module--backtest{
+    --bt-bg:var(--lg-bg);--bt-bg-elev:var(--lg-solid);--bt-surface:var(--lg-solid);
+    --bt-surface-2:color-mix(in srgb,var(--lg-solid),var(--lg-ink) 6%);
+    --bt-text:var(--lg-ink);--bt-text-muted:var(--lg-muted);--bt-text-dim:var(--lg-muted);
+    --bt-border:var(--lg-line);--bt-border-strong:var(--lg-edge);--bt-gold:var(--lg-accent);
+    --bt-green:var(--lg-buy);--bt-red:var(--lg-sell);--bt-radius:19px;--bt-radius-sm:12px;
+    --bt-font-sans:var(--lg-font);--bt-shadow:var(--lg-rim)
+  }
+  .acd-toolbar,.acd-overview,.acd-level-tabs,.acd-search-wrap{min-width:0!important;max-width:100%!important}
+  .acd-level-tabs{overflow-x:auto!important}
+  .bt-header-inner{padding-block:6px!important}
+  .bt-hamburger,.bt-header-actions button,.bt-nav a,.bt-card button:not(.amy-info-btn,.bt-mini-chip),
+  .bt-hub-meta a,.bt-playback-controls button,.bt-account-controls button,.bt-drawer-summary{min-height:48px!important}
+  .bt-brand-mark,.bt-seg button.is-active,.bt-btn-sm.bt-btn-primary{
+    color:var(--lg-on)!important;background:var(--lg-action)!important;box-shadow:none!important
+  }
+  .bt-brand{letter-spacing:-.02em!important}
+  .bt-card-title,.bt-hub-card h2{letter-spacing:-.02em}
+  .bt-hub-card{padding:20px!important}
+  .bt-hub-card.is-featured{min-height:170px}
+  .bt-metric-value,.bt-table{font-variant-numeric:tabular-nums}
+  .bt-account-bar{padding:14px!important}
+  .bt-account-metrics{row-gap:11px!important}
+  .bt-metric--equity .bt-metric-value{font:700 21px/1.3 var(--lg-font)!important}
+  .bt-metric-label{letter-spacing:.045em!important}
+  .bt-playback-bar{border-block:1px solid var(--lg-line)!important;padding-block:10px!important}
+  .bt-playback-controls{gap:6px!important;flex-wrap:wrap}
+  .bt-playback-controls .bt-btn-sm{border-radius:12px!important}
+  #playToggle{min-width:92px!important;font-size:14px!important}
+  .bt-tf-seg button{min-height:40px!important}
+  .bt-account-controls .bt-select{min-width:0!important;max-width:100%}
+  .tv-top-bar,.bt-ohlc-bar,.tv-tool-dock{scrollbar-width:thin;scrollbar-color:var(--lg-line) transparent}
+  @media(max-width:600px){
+    .bt-account-controls{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto!important;gap:6px!important}
+    .bt-account-controls .bt-select{grid-column:1/-1;width:100%!important}
+    .bt-account-controls #currencyToggle{grid-row:2;grid-column:1}
+    .bt-account-controls button{padding-inline:9px!important}
+    .bt-account-controls .bt-seg{justify-self:start}
+    .bt-account-bar .bt-metric-value{overflow-wrap:anywhere}
+    .bt-tf-seg button{padding-inline:4px!important}
+    .bt-card{min-width:0}
+    .bt-table{font-size:12px}
+  }
+}

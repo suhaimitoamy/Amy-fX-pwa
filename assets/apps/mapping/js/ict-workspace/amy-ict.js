@@ -14,7 +14,6 @@ export function isWeekendGap(t1, t2) {
   if (!t1 || !t2 || t2 <= t1) return false;
   const gap = t2 - t1;
   if (gap < 44 * 3600 || gap > 56 * 3600) return false;
-  if (gap === 172800) return true;
   try {
     const parts1 = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/New_York',
@@ -68,57 +67,266 @@ export function pivotAt(candles,end,left=3,right=left){
   const p={index:idx,time:c.open_time,confirmedAt:candles[end].close_time};
   return {high:high?{...p,level:c.high}:null,low:low?{...p,level:c.low}:null};
 }
-function zone(kind,side,low,high,c,index){return {id:`${kind}:${side}:${c.open_time}`,kind,side,low,high,ce:(low+high)/2,formedAt:c.close_time,time:c.open_time,formedIndex:index,status:1,lifecycle:'FRESH'};}
+function zone(kind,side,low,high,c,index){return {id:`${kind}:${side}:${c.open_time}`,kind,side,low,high,ce:(low+high)/2,formedAt:c.close_time,time:c.open_time,formedIndex:index,status:1,lifecycle:'FRESH',touchCount:0,ceTouched:false,firstTouchTime:null,lastTouchTime:null,touches:[],_inTouch:false};}
 function advanceZone(z,c,newThisBar=false){
   if(!z||z.status===4||newThisBar)return;
-  if(z.side==='BUY'?c.close<z.low:c.close>z.high)z.status=4;
-  else if(overlaps(c,z))z.status=2;
+  const isBuy=z.side==='BUY';
+  const broke=isBuy?c.close<z.low:c.close>z.high;
+  const hit=overlaps(c,z);
+  const hitCe=isBuy?c.low<=z.ce:c.high>=z.ce;
+  if(hit){
+    if(hitCe)z.ceTouched=true;
+    const tPrice=isBuy?Math.max(z.low,Math.min(z.high,c.low)):Math.min(z.high,Math.max(z.low,c.high));
+    if(!z._inTouch){
+      z._inTouch=true;
+      z.touchCount=(z.touchCount||0)+1;
+      if(!z.firstTouchTime)z.firstTouchTime=c.open_time;
+      z.lastTouchTime=c.open_time;
+      z.touches=z.touches||[];
+      z.touches.push({index:z.touchCount,time:c.open_time,price:round(tPrice),hitCe,broken:broke});
+    }else if(z.touches?.length){
+      const cur=z.touches[z.touches.length-1];
+      if(hitCe&&!cur.hitCe){cur.hitCe=true;cur.price=round(z.ce);}
+      if(broke)cur.broken=true;
+      z.lastTouchTime=c.open_time;
+    }
+  }else{
+    z._inTouch=false;
+  }
+  if(broke)z.status=4;
+  else if(hit)z.status=2;
   else if(z.status===2)z.status=3;
   z.lifecycle=['NONE','FRESH','ACTIVE','MITIGATED','FAILED'][z.status];
 }
 export function dashboardEngine(candles,options={}){
   const s={...DEFAULTS,...options},atr=wilderAtr(candles),history=[],events=[];
-  let ph=null,pl=null,bias=0,mss=0,invalid=null,rh=null,rl=null,sweep=null,bullFvg=null,bearFvg=null,bullOb=null,bearOb=null,dolMemory=null;
+  let ph=null,pl=null,protectedHigh=null,protectedLow=null,bias=0,mss=0,invalid=null,rh=null,rl=null,sweep=null,bullFvg=null,bearFvg=null,bullOb=null,bearOb=null,dolMemory=null,lastBreak=null,lastBullBreakTime=null,lastBearBreakTime=null;
+  const bslPool=[],sslPool=[];
+
+  const findOriginOb=(index,side,minThick)=>{
+    const maxBack=Math.max(2,s.obLength||10);
+    for(let off=1;off<=maxBack&&index-off>=0;off++){
+      const originIdx=index-off;
+      const cur=candles[originIdx];
+      if(!pair(cur,candles[originIdx+1]))break;
+      const isOpp=side==='BUY'?cur.close<cur.open:cur.close>cur.open;
+      if(!isOpp)continue;
+      const bodyLo=Math.min(cur.open,cur.close),bodyHi=Math.max(cur.open,cur.close);
+      const bodyThick=bodyHi-bodyLo,fullThick=cur.high-cur.low;
+      if(fullThick<minThick)continue;
+      const lo=bodyThick>=minThick?bodyLo:cur.low;
+      const hi=bodyThick>=minThick?bodyHi:cur.high;
+      let preBroken=false;
+      for(let mid=originIdx+1;mid<=index;mid++){
+        if(side==='BUY'?candles[mid].close<lo:candles[mid].close>hi){preBroken=true;break;}
+      }
+      if(preBroken)continue;
+      return zone('OB',side,lo,hi,cur,originIdx);
+    }
+    return null;
+  };
+
+  const resolveDirectedDol=(dir,price,keyLvls)=>{
+    if(!dir||!finite(price))return {target:null,name:null};
+    const cands=[];
+    if(dir===1){
+      for(const p of bslPool)if(!p.consumed&&p.level>price)cands.push({level:p.level,name:'BSL Swing'});
+      if(finite(ph?.level)&&ph.level>price)cands.push({level:ph.level,name:'BSL M15'});
+      if(finite(rh)&&rh>price)cands.push({level:rh,name:'Range High'});
+      if(finite(keyLvls?.asiaHigh)&&keyLvls.asiaHigh>price)cands.push({level:keyLvls.asiaHigh,name:'Asia High'});
+      if(finite(keyLvls?.pdh)&&keyLvls.pdh>price)cands.push({level:keyLvls.pdh,name:'PDH'});
+      cands.sort((a,b)=>a.level-b.level);
+    }else{
+      for(const p of sslPool)if(!p.consumed&&p.level<price)cands.push({level:p.level,name:'SSL Swing'});
+      if(finite(pl?.level)&&pl.level<price)cands.push({level:pl.level,name:'SSL M15'});
+      if(finite(rl)&&rl<price)cands.push({level:rl,name:'Range Low'});
+      if(finite(keyLvls?.asiaLow)&&keyLvls.asiaLow<price)cands.push({level:keyLvls.asiaLow,name:'Asia Low'});
+      if(finite(keyLvls?.pdl)&&keyLvls.pdl<price)cands.push({level:keyLvls.pdl,name:'PDL'});
+      cands.sort((a,b)=>b.level-a.level);
+    }
+    return cands[0]?{target:cands[0].level,name:cands[0].name}:{target:null,name:null};
+  };
+
   for(let i=0;i<candles.length;i++){
     const c=candles[i],prev=candles[i-1],p=pivotAt(candles,i,s.swingLen);
-    if(p.high)ph=p.high;if(p.low)pl=p.low;
-    const contiguous=pair(prev,c),bull=contiguous&&ph&&pl&&c.close>ph.level&&prev.close<=ph.level,
-      bear=contiguous&&ph&&pl&&c.close<pl.level&&prev.close>=pl.level;
-    let invalidNow=false,changed=false;
-    const oldBias=bias;
-    if(bias===1&&invalid!=null&&c.close<invalid||bias===-1&&invalid!=null&&c.close>invalid){
-      invalidNow=true;changed=true;bias=bias===1?(bear?-1:0):(bull?1:0);mss=bias;
-      if(bias){invalid=bias===1?pl.level:ph.level;rh=bias===1?Math.max(ph.level,c.high):ph.level;rl=bias===-1?Math.min(pl.level,c.low):pl.level;}
-    }else if(bull&&bias!==1||bear&&bias!==-1){bias=bull?1:-1;mss=bias;invalid=bull?pl.level:ph.level;rh=bull?Math.max(ph.level,c.high):ph.level;rl=bear?Math.min(pl.level,c.low):pl.level;changed=true;}
-    else if(bull&&bias===1){mss=1;rh=Math.max(rh??ph.level,c.high);}
-    else if(bear&&bias===-1){mss=-1;rl=Math.min(rl??pl.level,c.low);}
-    if(bull||bear)events.push({kind:oldBias===(bull?1:-1)?'BOS':'MSS',side:bull?'BUY':'SELL',level:bull?ph.level:pl.level,time:c.close_time,from:bull?ph.time:pl.time});
-    if(changed)sweep=null;
-    const min=s.tick*s.minSweepTicks;
-    const bslSweep=ph&&c.high>ph.level&&c.close<ph.level&&c.high-ph.level>=min;
-    const sslSweep=pl&&c.low<pl.level&&c.close>pl.level&&pl.level-c.low>=min;
-    if(sslSweep&&!bslSweep)sweep={dir:1,index:i,time:c.close_time,price:pl.level,extreme:c.low};
-    if(bslSweep&&!sslSweep)sweep={dir:-1,index:i,time:c.close_time,price:ph.level,extreme:c.high};
-    const sweepInvalid=sweep&&(sweep.dir===1?c.close<sweep.price:c.close>sweep.price);
-    const invalidSweep=sweepInvalid?{...sweep}:null;if(sweepInvalid)sweep=null;
-    const sweepStatus=sweep?(i-sweep.index<=s.freshBars?1:2):sweepInvalid?3:0;
-    const dolDir=sweepStatus===1?sweep.dir:0,dolTarget=dolDir===1?ph?.level:dolDir===-1?pl?.level:null;
-    const dolKey=sweep&&dolTarget!=null?`${sweep.time}:${dolTarget}`:null;
-    if(dolKey!==dolMemory?.key)dolMemory=dolKey?{key:dolKey,reached:false}:null;
-    if(dolMemory&&(dolDir===1?c.high>=dolTarget:c.low<=dolTarget))dolMemory.reached=true;
-    const dolReached=Boolean(dolMemory?.reached);
-    const dolStatus=!dolDir||dolTarget==null?0:dolReached?2:1,dolAlign=!dolDir||!bias?0:dolDir===bias?1:-1;
-    const a=candles[i-2],three=a&&pair(a,prev)&&contiguous;
-    const newBull=three&&c.low>a.high,newBear=three&&c.high<a.low;
-    if(newBull)bullFvg=zone('FVG','BUY',a.high,c.low,c,i);
-    if(newBear)bearFvg=zone('FVG','SELL',c.high,a.low,c,i);
+    if(p.high){
+      ph=p.high;
+      bslPool.push({level:p.high.level,time:p.high.time,consumed:false});
+      if(bslPool.length>12)bslPool.shift();
+    }
+    if(p.low){
+      pl=p.low;
+      sslPool.push({level:p.low.level,time:p.low.time,consumed:false});
+      if(sslPool.length>12)sslPool.shift();
+    }
+
+    const curAtr=atr[i]||Math.max(c.high-c.low,s.tick);
+    const isGoldScale=c.close>100;
+    const minSweep=Math.max(s.tick*s.minSweepTicks,isGoldScale?Math.max(0.25,curAtr*0.08):curAtr*0.05);
+    const minFvgThick=isGoldScale?Math.max(0.8,curAtr*0.15):Math.max(s.tick*2,curAtr*0.1);
+    const minObThick=isGoldScale?Math.max(0.6,curAtr*0.12):Math.max(s.tick*2,curAtr*0.08);
+
+    const contiguous=pair(prev,c);
     const bodies=candles.slice(Math.max(0,i-19),i+1),avg=bodies.length===20&&consecutive(bodies)?mean(bodies.map(body)):null;
     const bullDisp=contiguous&&avg!=null&&c.close>c.open&&body(c)>avg*s.dispMult&&c.close>prev.high;
     const bearDisp=contiguous&&avg!=null&&c.close<c.open&&body(c)>avg*s.dispMult&&c.close<prev.low;
-    if(bullDisp)bullOb=zone('OB','BUY',prev.close<prev.open?prev.low:c.low,prev.close<prev.open?prev.open:c.open,c,i);
-    if(bearDisp)bearOb=zone('OB','SELL',prev.close>prev.open?prev.open:c.open,prev.close>prev.open?prev.high:c.high,c,i);
+
+    // Continuation BOS tests latest unconsumed swing pivot; reversal MSS tests protected opposing pivot
+    const bullRef=(bias===-1&&protectedHigh)?protectedHigh:ph;
+    const bearRef=(bias===1&&protectedLow)?protectedLow:pl;
+    const bullFresh=Boolean(bullRef&&bullRef.time!==lastBullBreakTime);
+    const bearFresh=Boolean(bearRef&&bearRef.time!==lastBearBreakTime);
+    const bull=contiguous&&bullFresh&&pl&&c.close>bullRef.level&&prev.close<=bullRef.level;
+    const bear=contiguous&&bearFresh&&ph&&c.close<bearRef.level&&prev.close>=bearRef.level;
+
+    let invalidNow=false,changed=false;
+    const oldBias=bias;
+    if(bias===1&&invalid!=null&&c.close<invalid||bias===-1&&invalid!=null&&c.close>invalid){
+      invalidNow=true;changed=true;
+      const flippedTo=bias===1?(bear?-1:0):(bull?1:0);
+      bias=flippedTo;mss=flippedTo;
+      if(bias===1){
+        invalid=pl?.level??null;protectedLow=pl;protectedHigh=ph;
+        rh=Math.max(ph?.level??c.high,c.high);rl=pl?.level??c.low;
+      }else if(bias===-1){
+        invalid=ph?.level??null;protectedHigh=ph;protectedLow=pl;
+        rh=ph?.level??c.high;rl=Math.min(pl?.level??c.low,c.low);
+      }else{
+        // Reset dealing range bounds cleanly when bias returns to NEUTRAL
+        invalid=null;protectedHigh=ph;protectedLow=pl;
+        rh=ph?Math.max(ph.level,c.high):c.high;
+        rl=pl?Math.min(pl.level,c.low):c.low;
+      }
+    }else if(bull&&bias!==1||bear&&bias!==-1){
+      bias=bull?1:-1;mss=bias;
+      invalid=bull?pl.level:ph.level;
+      protectedLow=pl;protectedHigh=ph;
+      rh=bull?Math.max(bullRef.level,c.high):ph.level;
+      rl=bear?Math.min(bearRef.level,c.low):pl.level;
+      changed=true;
+    }else if(bull&&bias===1){
+      mss=1;
+      let legLow=(pl&&pl.time>=bullRef.time)?pl:null;
+      if(!legLow){
+        for(let k=i;k>=0&&candles[k].open_time>=bullRef.time;k--){
+          if(!legLow||candles[k].low<legLow.level)legLow={level:candles[k].low,time:candles[k].open_time};
+        }
+      }
+      if(legLow&&(!protectedLow||legLow.level>=protectedLow.level)){
+        protectedLow=legLow;invalid=legLow.level;rl=legLow.level;
+      }else if(pl&&(!protectedLow||pl.level>protectedLow.level)){
+        protectedLow=pl;invalid=pl.level;rl=pl.level;
+      }
+      protectedHigh=ph;
+      rh=Math.max(rh??bullRef.level,c.high);
+    }else if(bear&&bias===-1){
+      mss=-1;
+      let legHigh=(ph&&ph.time>=bearRef.time)?ph:null;
+      if(!legHigh){
+        for(let k=i;k>=0&&candles[k].open_time>=bearRef.time;k--){
+          if(!legHigh||candles[k].high>legHigh.level)legHigh={level:candles[k].high,time:candles[k].open_time};
+        }
+      }
+      if(legHigh&&(!protectedHigh||legHigh.level<=protectedHigh.level)){
+        protectedHigh=legHigh;invalid=legHigh.level;rh=legHigh.level;
+      }else if(ph&&(!protectedHigh||ph.level<protectedHigh.level)){
+        protectedHigh=ph;invalid=ph.level;rh=ph.level;
+      }
+      protectedLow=pl;
+      rl=Math.min(rl??bearRef.level,c.low);
+    }
+    // Keep active Dealing Range leg synced with live expansion extremes (never freeze $80-$100 behind price)
+    if(bias===1&&rh!=null&&c.high>rh)rh=c.high;
+    if(bias===-1&&rl!=null&&c.low<rl)rl=c.low;
+    if(bias===1&&rl!=null&&protectedLow&&protectedLow.level>rl)rl=protectedLow.level;
+    if(bias===-1&&rh!=null&&protectedHigh&&protectedHigh.level<rh)rh=protectedHigh.level;
+
+    if(bull||bear){
+      if(bull)lastBullBreakTime=bullRef.time;
+      if(bear)lastBearBreakTime=bearRef.time;
+      const ev={
+        kind:oldBias===(bull?1:-1)?'BOS':'MSS',
+        side:bull?'BUY':'SELL',
+        level:bull?bullRef.level:bearRef.level,
+        time:c.close_time,
+        from:bull?bullRef.time:bearRef.time,
+        displaced:bull?bullDisp:bearDisp
+      };
+      events.push(ev);
+      lastBreak=ev;
+    }
+
+    // Multi-pool BSL / SSL sweep scan BEFORE consuming close-breaks
+    if(changed)sweep=null;
+    let sweptBsl=null;
+    for(const pHigh of bslPool){
+      if(!pHigh.consumed&&c.high>=pHigh.level+minSweep&&c.close<pHigh.level){
+        pHigh.consumed=true;
+        if(!sweptBsl||pHigh.level>sweptBsl.level)sweptBsl=pHigh;
+      }
+    }
+    if(!sweptBsl&&ph&&c.high>=ph.level+minSweep&&c.close<ph.level)sweptBsl=ph;
+
+    let sweptSsl=null;
+    for(const pLow of sslPool){
+      if(!pLow.consumed&&c.low<=pLow.level-minSweep&&c.close>pLow.level){
+        pLow.consumed=true;
+        if(!sweptSsl||pLow.level<sweptSsl.level)sweptSsl=pLow;
+      }
+    }
+    if(!sweptSsl&&pl&&c.low<=pl.level-minSweep&&c.close>pl.level)sweptSsl=pl;
+
+    if(sweptSsl&&!sweptBsl){
+      sweep={dir:1,reactionSide:'BUY',pool:'SSL',index:i,time:c.close_time,price:sweptSsl.level,extreme:c.low};
+      for(const pLow of sslPool)if(Math.abs(pLow.level-sweptSsl.level)<s.tick*5)pLow.consumed=true;
+    }
+    if(sweptBsl&&!sweptSsl){
+      sweep={dir:-1,reactionSide:'SELL',pool:'BSL',index:i,time:c.close_time,price:sweptBsl.level,extreme:c.high};
+      for(const pHigh of bslPool)if(Math.abs(pHigh.level-sweptBsl.level)<s.tick*5)pHigh.consumed=true;
+    }
+    // Mark broken liquidity pools as consumed
+    for(const pHigh of bslPool){if(!pHigh.consumed&&c.high>=pHigh.level+minSweep*0.5&&c.close>pHigh.level)pHigh.consumed=true;}
+    for(const pLow of sslPool){if(!pLow.consumed&&c.low<=pLow.level-minSweep*0.5&&c.close<pLow.level)pLow.consumed=true;}
+    const sweepInvalid=sweep&&(sweep.dir===1?c.close<sweep.price:c.close>sweep.price);
+    const invalidSweep=sweepInvalid?{...sweep}:null;if(sweepInvalid)sweep=null;
+    const sweepStatus=sweep?(i-sweep.index<=s.freshBars?1:2):sweepInvalid?3:0;
+
+    // Persistent Directed DOL: fresh sweep has priority, else active structural bias
+    const dolDir=sweepStatus===1?sweep.dir:(bias||0);
+    const dolPick=resolveDirectedDol(dolDir,c.close,options.keyLevels);
+    const dolTarget=dolPick.target;
+    const dolName=dolPick.name;
+    const dolKey=dolDir&&dolTarget!=null?`${dolDir}:${dolTarget.toFixed(2)}`:null;
+    if(dolKey!==dolMemory?.key)dolMemory=dolKey?{key:dolKey,target:dolTarget,dir:dolDir,reached:false}:null;
+    if(dolMemory&&(dolMemory.dir===1?c.high>=dolMemory.target:c.low<=dolMemory.target))dolMemory.reached=true;
+    const dolReached=Boolean(dolMemory?.reached);
+    const dolStatus=!dolDir||dolTarget==null?0:dolReached?2:1,dolAlign=!dolDir||!bias?0:dolDir===bias?1:-1;
+
+    // FVG with contiguity + minimum thickness + middle-candle displacement
+    const a=candles[i-2],three=a&&pair(a,prev)&&contiguous;
+    const midRange=prev?Math.max(prev.high-prev.low,s.tick):s.tick;
+    const midRatio=prev?body(prev)/midRange:0;
+    const bullGap=three?c.low-a.high:0;
+    const bearGap=three?a.low-c.high:0;
+    const newBull=three&&bullGap>=minFvgThick&&prev.close>prev.open&&midRatio>=0.45;
+    const newBear=three&&bearGap>=minFvgThick&&prev.close<prev.open&&midRatio>=0.45;
+    if(newBull)bullFvg=zone('FVG','BUY',a.high,c.low,c,i);
+    if(newBear)bearFvg=zone('FVG','SELL',c.high,a.low,c,i);
+
+    // OB anchored to BOS/MSS or strong displacement, locating true last opposing origin candle
+    let newBullOb=false,newBearOb=false;
+    if(bull||bullDisp){
+      const found=findOriginOb(i,'BUY',minObThick);
+      if(found){bullOb=found;newBullOb=true;}
+    }
+    if(bear||bearDisp){
+      const found=findOriginOb(i,'SELL',minObThick);
+      if(found){bearOb=found;newBearOb=true;}
+    }
+
     // Deliberate correctness fix: a zone's formation candle is not a subsequent retest.
-    advanceZone(bullFvg,c,newBull);advanceZone(bearFvg,c,newBear);advanceZone(bullOb,c,bullDisp);advanceZone(bearOb,c,bearDisp);
+    advanceZone(bullFvg,c,newBull);advanceZone(bearFvg,c,newBear);advanceZone(bullOb,c,newBullOb);advanceZone(bearOb,c,newBearOb);
+
     const candidates=(bias===1?[bullOb,bullFvg]:bias===-1?[bearOb,bearFvg]:[]).filter(z=>z&&z.status<4);
     const poi=candidates.sort((a,b)=>distance(c.close,a)-distance(c.close,b))[0]||null;
     const high=rh!=null&&rl!=null?Math.max(rh,rl):null,low=rh!=null&&rl!=null?Math.min(rh,rl):null;
@@ -131,13 +339,14 @@ export function dashboardEngine(candles,options={}){
     const coreReason=[
       bias===1?'Bias M15 Bullish':bias===-1?'Bias M15 Bearish':'Bias M15 Netral',
       priceZone===1?'Lokasi Premium':priceZone===-1?'Lokasi Diskon':'Lokasi Equilibrium',
-      sweepStatus===1?`${sweep?.dir===1?'SSL':'BSL'} Swept (Fresh)`:null,
-      dolStatus===1?`Target DOL: ${number(dolTarget)}`:dolStatus===2?'DOL Reached':null,
+      sweepStatus===1?`${sweep?.pool||(sweep?.dir===1?'SSL':'BSL')} Swept (Fresh)`:null,
+      dolStatus===1?`Target DOL: ${dolName?dolName+' ':''}${number(dolTarget)}`:dolStatus===2?'DOL Reached':null,
       poi?`POI: ${poi.side} ${poi.kind} (${poi.lifecycle})`:null
     ].filter(Boolean).join(' · ');
-    const item={time:c.close_time,candle:{...c},atr:atr[i],biasDir:bias,mssDir:mss,bullMss:Boolean(bull),bearMss:Boolean(bear),bullDisp:Boolean(bullDisp),bearDisp:Boolean(bearDisp),protectedHigh:ph?.level??null,protectedLow:pl?.level??null,
+    const item={time:c.close_time,candle:{...c},atr:atr[i],biasDir:bias,mssDir:mss,bullMss:Boolean(bull),bearMss:Boolean(bear),bullDisp:Boolean(bullDisp),bearDisp:Boolean(bearDisp),lastBreak:lastBreak?{...lastBreak}:null,
+      protectedHigh:protectedHigh?.level??ph?.level??null,protectedLow:protectedLow?.level??pl?.level??null,
       invalidLevel:invalid,invalidStatus,rangeHigh:high,rangeLow:low,eq,eqLow,eqHigh,priceZone,locationStatus:bias&&priceZone?-bias*priceZone:0,
-      bsl:ph?.level??null,ssl:pl?.level??null,sweep:sweep?{...sweep}:invalidSweep,sweepDir:sweep?.dir||0,sweepStatus,dolDir,dolTarget,dolStatus,dolAlign,dolDistance:dolTarget==null?null:Math.abs(dolTarget-c.close),
+      bsl:ph?.level??null,ssl:pl?.level??null,sweep:sweep?{...sweep}:invalidSweep,sweepDir:sweep?.dir||0,sweepStatus,dolDir,dolTarget,dolName,dolStatus,dolAlign,dolDistance:dolTarget==null?null:Math.abs(dolTarget-c.close),
       poi:poi?{...poi}:null,poiPriority:priority,poiLocation:poiLoc,poiDistance:distance(c.close,poi),alasanInti:coreReason,coreReason};
     history.push(item);
   }
@@ -165,42 +374,92 @@ export function localParts(seconds,tz='America/New_York'){
   return {date:`${p.year}-${p.month}-${p.day}`,year:+p.year,month:+p.month,day:+p.day,minute:+p.hour*60+(+p.minute)};
 }
 export function sessions(seconds){
-  const ny=localParts(seconds),ld=localParts(seconds,'Europe/London'),jp=localParts(seconds,'Asia/Tokyo');
+  const ny=localParts(seconds),ld=localParts(seconds,'Europe/London');
   return [ny.minute>=420&&ny.minute<540?'NY':null,ld.minute>=420&&ld.minute<600?'LONDON_OPEN':null,
-    ld.minute>=900&&ld.minute<1020?'LONDON_CLOSE':null,jp.minute>=600&&jp.minute<840?'ASIA':null].filter(Boolean);
+    ld.minute>=900&&ld.minute<1020?'LONDON_CLOSE':null,ny.minute>=1200?'ASIA':null].filter(Boolean);
 }
-// M1 key levels are only published after observed session/day start and complete coverage.
-export function keyLevelHistory(m1=[]){
-  const history=[];let mo=null,moTime=null,day=null,asia=null,working=null;
-  for(let i=0;i<m1.length;i++){
-    const c=m1[i],p=localParts(c.open_time),previous=m1[i-1],prev=previous?localParts(previous.open_time):null;
-    if(p.date!==day){day=p.date;mo=null;moTime=null;}
-    if(p.minute===0){mo=c.open;moTime=c.open_time;}
+// Intraday key levels (NY Midnight Open & Asia 20:00-00:00 NY) with M1 -> M5 -> M15 fallback.
+export function keyLevelHistory(candles=[]){
+  const history=[];let mo=null,moTime=null,moStatus='UNAVAILABLE',day=null,asia=null,working=null;
+  for(let i=0;i<candles.length;i++){
+    const c=candles[i],dur=Math.max(60,c.close_time-c.open_time),sourceTf=dur<=60?'M1':dur<=300?'M5':'M15';
+    const p=localParts(c.open_time),previous=candles[i-1],prev=previous?localParts(previous.open_time):null;
+    if(p.date!==day){day=p.date;mo=null;moTime=null;moStatus='UNAVAILABLE';}
+    if(p.minute===0){mo=c.open;moTime=c.open_time;moStatus='FIXED';}
+    else if(mo==null&&p.minute>0&&p.minute<=15){mo=c.open;moTime=c.open_time;moStatus='ESTIMATED';}
     const inAsia=p.minute>=1200,wasAsia=prev&&prev.minute>=1200;
-    if(inAsia&&!wasAsia)working=p.minute===1200?{high:c.high,low:c.low,time:c.open_time,last:c.open_time,complete:true}:null;
-    if(inAsia&&working){if(working.last!==c.open_time)working.complete=false;working.high=Math.max(working.high,c.high);working.low=Math.min(working.low,c.low);working.last=c.close_time;}
-    if(!inAsia&&wasAsia&&working){if(working.last!==c.open_time)working.complete=false;if(working.complete)asia={...working,locked:true};working=null;}
-    const current=inAsia?(working?.complete?{...working,locked:false}:null):asia;
+    if(inAsia&&!wasAsia)working=p.minute<=1215?{high:c.high,low:c.low,time:c.open_time,last:c.open_time,covered:0,complete:true}:null;
+    if(inAsia&&working){
+      if(working.last!==c.open_time)working.complete=false;
+      working.high=Math.max(working.high,c.high);
+      working.low=Math.min(working.low,c.low);
+      working.covered+=dur;
+      working.last=c.close_time;
+    }
+    if(!inAsia&&wasAsia&&working){
+      if(working.last!==c.open_time)working.complete=false;
+      const minCovered=dur<=60?11520:7200;
+      if(working.complete||working.covered>=minCovered)asia={...working,locked:true,sourceTf};
+      working=null;
+    }
+    const liveOk=working&&(working.complete||working.covered>=Math.min(dur*2,1800));
+    const current=inAsia?(liveOk?{...working,locked:false,sourceTf}:null):asia;
     const valid=current&&c.close_time-current.last<=36*3600?current:null;
-    history.push({time:c.close_time,date:day,midnightOpen:mo,midnightTime:moTime,midnightStatus:mo==null?'UNAVAILABLE':'FIXED',
-      asiaHigh:valid?.high??null,asiaLow:valid?.low??null,asiaTime:valid?.time??null,asiaStatus:valid?(valid.locked?'LOCKED':'TRACKING'):'UNAVAILABLE'});
+    history.push({time:c.close_time,date:day,barDuration:dur,sourceTf,midnightOpen:mo,midnightTime:moTime,midnightStatus:mo==null?'UNAVAILABLE':moStatus,
+      asiaHigh:valid?.high??null,asiaLow:valid?.low??null,asiaTime:valid?.time??null,asiaStatus:valid?(valid.locked?'LOCKED':'TRACKING'):'UNAVAILABLE',asiaSource:valid?.sourceTf??null});
   }return history;
 }
-export function keyLevels({m1=[],d1=[],m15=[],nowSeconds,options={}}){
-  const current=last(keyLevelHistory(m1)),ny=localParts(nowSeconds),daily=last(d1),p=pivotList(m15,options.swingLen||5);
-  const snapshot=current&&nowSeconds-current.time<=900?current:{};
-  return {...snapshot,midnightOpen:current?.date===ny.date?snapshot.midnightOpen??null:null,midnightStatus:current?.date===ny.date?snapshot.midnightStatus||'UNAVAILABLE':'UNAVAILABLE',
-    asiaHigh:snapshot.asiaHigh??null,asiaLow:snapshot.asiaLow??null,asiaStatus:snapshot.asiaStatus||'UNAVAILABLE',pdh:daily?.high??null,pdl:daily?.low??null,bsl:last(p.highs)?.level??null,ssl:last(p.lows)?.level??null};
+export function keyLevels({m1=[],m5=[],m15=[],d1=[],nowSeconds,options={}}){
+  const ny=localParts(nowSeconds),daily=last(d1),p=pivotList(m15,options.swingLen||5);
+  const pickFresh=(bars)=>{
+    if(!Array.isArray(bars)||!bars.length)return null;
+    const cur=last(keyLevelHistory(bars));
+    if(!cur)return null;
+    const maxAge=Math.max(900,(cur.barDuration||60)*2+300);
+    return nowSeconds-cur.time<=maxAge?cur:null;
+  };
+  const candidates=[pickFresh(m1),pickFresh(m5),pickFresh(m15)].filter(Boolean);
+  const moSnap=candidates.find(s=>s.date===ny.date&&s.midnightOpen!=null)||null;
+  const isNowInAsia=ny.minute>=1200;
+  const rawAsiaSnap=candidates.find(s=>s.asiaHigh!=null&&s.asiaLow!=null)||null;
+  const asiaSnap=rawAsiaSnap&&(rawAsiaSnap.asiaStatus==='LOCKED'||(isNowInAsia&&rawAsiaSnap.asiaStatus==='TRACKING'))?rawAsiaSnap:null;
+  const baseSnap=moSnap||asiaSnap||candidates[0]||{};
+  return {
+    ...baseSnap,
+    midnightOpen:moSnap?.midnightOpen??null,
+    midnightTime:moSnap?.midnightTime??null,
+    midnightStatus:moSnap?.midnightStatus||'UNAVAILABLE',
+    midnightSource:moSnap?.sourceTf||null,
+    asiaHigh:asiaSnap?.asiaHigh??null,
+    asiaLow:asiaSnap?.asiaLow??null,
+    asiaTime:asiaSnap?.asiaTime??null,
+    asiaStatus:asiaSnap?.asiaStatus||'UNAVAILABLE',
+    asiaSource:asiaSnap?.asiaSource||asiaSnap?.sourceTf||null,
+    pdh:daily?.high??null,
+    pdl:daily?.low??null,
+    bsl:last(p.highs)?.level??null,
+    ssl:last(p.lows)?.level??null
+  };
 }
 export function pivotList(candles,len=3,right=len){const highs=[],lows=[];for(let i=0;i<candles.length;i++){const p=pivotAt(candles,i,len,right);if(p.high)highs.push(p.high);if(p.low)lows.push(p.low);}return {highs,lows};}
 export function classicPivot(c){if(!c)return null;const p=(c.high+c.low+c.close)/3,r=c.high-c.low,r3=c.high+2*(p-c.low),s3=c.low-2*(c.high-p);
   return {PIVOT:p,R1:2*p-c.low,S1:2*p-c.high,R2:p+r,S2:p-r,R3:r3,S3:s3,R4:r3+r,S4:s3-r};}
-// Completed exchange-day records are grouped without ever importing the current week/month.
+function nyTradingDate(seconds){
+  const ny=localParts(seconds,'America/New_York');
+  const base=new Date(Date.UTC(ny.year,ny.month-1,ny.day));
+  const rawWeekday=base.getUTCDay();
+  if(ny.minute>=17*60)base.setUTCDate(base.getUTCDate()+1);
+  const year=base.getUTCFullYear(),month=base.getUTCMonth()+1,day=base.getUTCDate();
+  return {year,month,day,weekday:base.getUTCDay(),rawWeekday,date:`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`};
+}
+// Completed exchange-day records are grouped by NY 17:00 trading day without importing the current week/month.
 export function pivotSources(d1,nowSeconds){
-  const date=localParts(nowSeconds,'UTC'),utc=new Date(Date.UTC(date.year,date.month-1,date.day)),day=utc.getUTCDay(),weekStart=+utc/1000-((day+6)%7)*86400;
-  const monthStart=Date.UTC(date.year,date.month-1,1)/1000;
+  const td=nyTradingDate(nowSeconds),cur=Date.UTC(td.year,td.month-1,td.day)/1000;
+  const weekStart=cur-((td.weekday+6)%7)*86400;
+  const curMonthKey=td.year*12+(td.month-1),prevMonthKey=curMonthKey-1;
   const aggregate=rows=>rows.length?{open:rows[0].open,high:Math.max(...rows.map(c=>c.high)),low:Math.min(...rows.map(c=>c.low)),close:last(rows).close}:null;
-  const priorWeek=d1.filter(c=>c.open_time>=weekStart-7*86400&&c.open_time<weekStart),priorMonth=d1.filter(c=>c.open_time>=Date.UTC(date.year,date.month-2,1)/1000&&c.open_time<monthStart);
+  const priorWeek=d1.filter(c=>{const ctd=nyTradingDate(c.open_time),dSec=Date.UTC(ctd.year,ctd.month-1,ctd.day)/1000;return dSec>=weekStart-7*86400&&dSec<weekStart;});
+  const priorMonth=d1.filter(c=>{const ctd=nyTradingDate(c.open_time);return ctd.year*12+(ctd.month-1)===prevMonthKey;});
   return {D:classicPivot(last(d1)),W:priorWeek.length>=4?classicPivot(aggregate(priorWeek)):null,M:priorMonth.length>=15?classicPivot(aggregate(priorMonth)):null};
 }
 export function m15Confirmation(d, levels={}){
@@ -239,13 +498,13 @@ export function m15Confirmation(d, levels={}){
   const buyHealthyDr=d.priceZone===-1||d.locationStatus===1;
   const sellHealthyDr=d.priceZone===1||d.locationStatus===1;
 
-  const buyEqBounce=d.eq!=null&&c.low<=d.eq&&c.close>=d.eq;
+  const buyEqBounce=d.eq!=null&&c.low<=d.eq&&c.close>=d.eq&&(d.rangeHigh==null||c.close<d.rangeHigh);
   const buyPoiCeBounce=poi?.ce!=null&&c.low<=poi.ce&&c.close>=poi.ce;
-  const buyCeBounce=d.biasDir===1&&buyHealthyDr&&(buyEqBounce||buyPoiCeBounce)&&c.close>=c.open;
+  const buyCeBounce=d.biasDir===1&&((buyHealthyDr&&buyPoiCeBounce)||buyEqBounce)&&c.close>=c.open;
 
-  const sellEqBounce=d.eq!=null&&c.high>=d.eq&&c.close<=d.eq;
+  const sellEqBounce=d.eq!=null&&c.high>=d.eq&&c.close<=d.eq&&(d.rangeLow==null||c.close>d.rangeLow);
   const sellPoiCeBounce=poi?.ce!=null&&c.high>=poi.ce&&c.close<=poi.ce;
-  const sellCeBounce=d.biasDir===-1&&sellHealthyDr&&(sellEqBounce||sellPoiCeBounce)&&c.close<=c.open;
+  const sellCeBounce=d.biasDir===-1&&((sellHealthyDr&&sellPoiCeBounce)||sellEqBounce)&&c.close<=c.open;
   const ceBounce=buyCeBounce||sellCeBounce;
 
   const confirmed=Boolean(wickReject||displacementBreak||ceBounce);
@@ -353,9 +612,10 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
   let bullBreakLevel = null, bearBreakLevel = null;
   let bullAge = 0, bearAge = 0;
   let bullActive = false, bearActive = false;
-  let lastSignalDir = 0, lastSignalLevel = null;
+  let lastSignalDir = 0, lastSignalLevel = null, lastSignalAge = 999;
 
   for (let i = 0; i < candlesLTF.length; i++) {
+    lastSignalAge++;
     const p = pivotAt(candlesLTF, i, s.triggerSwing || s.swingLen);
     if (p.high) lastHigh = p.high.level;
     if (p.low) lastLow = p.low.level;
@@ -412,12 +672,20 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
     if (bullSignal && !bearSignal) {
       lastSignalDir = 1;
       lastSignalLevel = bullBreakLevel;
+      lastSignalAge = 0;
       bullActive = false;
     } else if (bearSignal && !bullSignal) {
       lastSignalDir = -1;
       lastSignalLevel = bearBreakLevel;
+      lastSignalAge = 0;
       bearActive = false;
     }
+  }
+
+  // Bersihkan level break usang jika sinyal sudah kadaluarsa melebihi validBars (12 candle = 60m)
+  if (lastSignalAge > s.validBars) {
+    lastSignalLevel = null;
+    lastSignalDir = 0;
   }
 
   const c = last(candlesLTF);
@@ -428,6 +696,63 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
   const lowerWick = Math.min(c.open, c.close) - c.low;
   const bullRejectNow = c.close > c.open && lowerWick >= safeBody * s.rejectWick;
   const bearRejectNow = c.close < c.open && upperWick >= safeBody * s.rejectWick;
+
+  // ===================== CISD (Change In State of Delivery) =====================
+  // Deteksi pembalikan pengantaran algoritma institusional:
+  // - Bearish CISD: di area Premium, cari candle bullish terakhir yang mencetak puncak.
+  //   Wajib ada candle bearish yang Body-nya ditutup (Close) di bawah Open candle bullish tersebut.
+  // - Bullish CISD: di area Discount, cari candle bearish terakhir yang mencetak lembah.
+  //   Wajib ada candle bullish yang Body-nya ditutup (Close) di atas Open candle bearish tersebut.
+  const cisdLookback = Math.min(candlesLTF.length, 12);
+  const recentSlice = candlesLTF.slice(-cisdLookback);
+
+  let cisdBearConfirmed = false;
+  let cisdBearLevel = null;
+  let highestHighIdx = -1;
+  let maxH = -Infinity;
+  for (let idx = 0; idx < recentSlice.length; idx++) {
+    if (recentSlice[idx].high > maxH) {
+      maxH = recentSlice[idx].high;
+      highestHighIdx = idx;
+    }
+  }
+  if (highestHighIdx >= 0) {
+    let lastBullCandle = null;
+    for (let idx = highestHighIdx; idx >= 0; idx--) {
+      if (recentSlice[idx].close > recentSlice[idx].open) {
+        lastBullCandle = recentSlice[idx];
+        break;
+      }
+    }
+    cisdBearLevel = lastBullCandle ? lastBullCandle.open : recentSlice[highestHighIdx].open;
+    if (c.close < c.open && c.close < cisdBearLevel) {
+      cisdBearConfirmed = true;
+    }
+  }
+
+  let cisdBullConfirmed = false;
+  let cisdBullLevel = null;
+  let lowestLowIdx = -1;
+  let minL = Infinity;
+  for (let idx = 0; idx < recentSlice.length; idx++) {
+    if (recentSlice[idx].low < minL) {
+      minL = recentSlice[idx].low;
+      lowestLowIdx = idx;
+    }
+  }
+  if (lowestLowIdx >= 0) {
+    let lastBearCandle = null;
+    for (let idx = lowestLowIdx; idx >= 0; idx--) {
+      if (recentSlice[idx].close < recentSlice[idx].open) {
+        lastBearCandle = recentSlice[idx];
+        break;
+      }
+    }
+    cisdBullLevel = lastBearCandle ? lastBearCandle.open : recentSlice[lowestLowIdx].open;
+    if (c.close > c.open && c.close > cisdBullLevel) {
+      cisdBullConfirmed = true;
+    }
+  }
 
   const zoneTol = curAtr * s.zoneAtr;
   const chaseTol = curAtr * s.maxChaseAtr;
@@ -452,9 +777,13 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
 
   const dashRangeHigh = (finite(d.rangeHigh) && finite(d.rangeLow)) ? Math.max(d.rangeHigh, d.rangeLow) : null;
   const dashRangeLow = (finite(d.rangeHigh) && finite(d.rangeLow)) ? Math.min(d.rangeHigh, d.rangeLow) : null;
-  const autoRangeHigh = dashRangeHigh ?? resistance;
-  const autoRangeLow = dashRangeLow ?? support;
-  const autoRangeSize = (autoRangeHigh != null && autoRangeLow != null) ? Math.max(autoRangeHigh - autoRangeLow, s.tick) : null;
+  const structRangeHigh = lastHigh ?? levels?.pdh ?? d.pdh ?? resistance;
+  const structRangeLow = lastLow ?? levels?.pdl ?? d.pdl ?? support;
+  const autoRangeHigh = dashRangeHigh ?? structRangeHigh;
+  const autoRangeLow = dashRangeLow ?? structRangeLow;
+  const minRange = Math.max(Number(d.atr || curAtr || 0) * 2.5, 6.0);
+  const rawRange = (autoRangeHigh != null && autoRangeLow != null) ? (autoRangeHigh - autoRangeLow) : 0;
+  const autoRangeSize = rawRange >= minRange ? rawRange : null;
 
   const fibA = Math.min(s.fibShallow, s.fibDeep);
   const fibB = Math.max(s.fibShallow, s.fibDeep);
@@ -494,13 +823,13 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
   const breakSellFresh = breakSell && lastSignalLevel != null &&
     c.close <= lastSignalLevel + zoneTol && c.close >= lastSignalLevel - chaseTol;
 
-  const mathBuyZone = inBuyFibZone || nearSupport || touchBullPoi || sslReject || asiaLowReject || breakBuyFresh;
-  const mathSellZone = inSellFibZone || nearResistance || touchBearPoi || bslReject || asiaHighReject || breakSellFresh;
+  const mathBuyZone = inBuyFibZone || nearSupport || touchBullPoi || sslReject || asiaLowReject || breakBuyFresh || cisdBullConfirmed;
+  const mathSellZone = inSellFibZone || nearResistance || touchBearPoi || bslReject || asiaHighReject || breakSellFresh || cisdBearConfirmed;
 
   const baseTrendBuyZone = d.priceZone === -1 || touchBullPoi || sslReject || asiaLowReject || inBuyFibZone || nearSupport;
   const baseTrendSellZone = d.priceZone === 1 || touchBearPoi || bslReject || asiaHighReject || inSellFibZone || nearResistance;
-  const basePullbackSellZone = d.priceZone === 1 || bslReject || asiaHighReject || d.dolStatus === 2 || inSellFibZone || nearResistance;
-  const basePullbackBuyZone = d.priceZone === -1 || sslReject || asiaLowReject || d.dolStatus === 2 || inBuyFibZone || nearSupport;
+  const basePullbackSellZone = d.priceZone === 1 || bslReject || asiaHighReject || d.dolStatus === 2 || inSellFibZone || nearResistance || cisdBearConfirmed;
+  const basePullbackBuyZone = d.priceZone === -1 || sslReject || asiaLowReject || d.dolStatus === 2 || inBuyFibZone || nearSupport || cisdBullConfirmed;
 
   const trendBuyZone = baseTrendBuyZone && mathBuyZone;
   const trendSellZone = baseTrendSellZone && mathSellZone;
@@ -514,19 +843,19 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
 
   const trendBuyBreak = contextOk && d.biasDir === 1 && (trendBuyZone && breakBuyFresh || (m15BuyTrend && m15Conf.displacementBreak));
   const trendSellBreak = contextOk && d.biasDir === -1 && (trendSellZone && breakSellFresh || (m15SellTrend && m15Conf.displacementBreak));
-  const pullbackSellBreak = contextOk && d.biasDir === 1 && pullbackSellZone && breakSellFresh;
-  const pullbackBuyBreak = contextOk && d.biasDir === -1 && pullbackBuyZone && breakBuyFresh;
+  const pullbackSellBreak = contextOk && d.biasDir === 1 && pullbackSellZone && breakSellFresh && cisdBearConfirmed;
+  const pullbackBuyBreak = contextOk && d.biasDir === -1 && pullbackBuyZone && breakBuyFresh && cisdBullConfirmed;
 
   const trendBuyReject = contextOk && d.biasDir === 1 && (trendBuyZone && bullRejectNow || (m15BuyTrend && (m15Conf.wickReject || m15Conf.ceBounce)));
   const trendSellReject = contextOk && d.biasDir === -1 && (trendSellZone && bearRejectNow || (m15SellTrend && (m15Conf.wickReject || m15Conf.ceBounce)));
-  const pullbackSellReject = contextOk && d.biasDir === 1 && pullbackSellZone && bearRejectNow;
-  const pullbackBuyReject = contextOk && d.biasDir === -1 && pullbackBuyZone && bullRejectNow;
+  const pullbackSellReject = contextOk && d.biasDir === 1 && pullbackSellZone && cisdBearConfirmed;
+  const pullbackBuyReject = contextOk && d.biasDir === -1 && pullbackBuyZone && cisdBullConfirmed;
 
   let rawSignalType = 0;
-  if (pullbackSellBreak || pullbackSellReject) rawSignalType = -2;
-  else if (pullbackBuyBreak || pullbackBuyReject) rawSignalType = 2;
-  else if (trendBuyBreak || trendBuyReject || m15BuyTrend) rawSignalType = 1;
+  if (trendBuyBreak || trendBuyReject || m15BuyTrend) rawSignalType = 1;
   else if (trendSellBreak || trendSellReject || m15SellTrend) rawSignalType = -1;
+  else if ((pullbackSellBreak || pullbackSellReject) && !touchBullPoi && !inBuyFibZone && !nearSupport) rawSignalType = -2;
+  else if ((pullbackBuyBreak || pullbackBuyReject) && !touchBearPoi && !inSellFibZone && !nearResistance) rawSignalType = 2;
 
   const rawSignalDir = (rawSignalType === 1 || rawSignalType === 2) ? 1 : (rawSignalType === -1 || rawSignalType === -2) ? -1 : 0;
   const rawSignalIsBreak = rawSignalType === 1 ? (trendBuyBreak || (m15BuyTrend && m15Conf.displacementBreak)) :
@@ -539,13 +868,15 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
     : nearSupport ? support
     : (touchBullPoi && d.poi?.low != null ? d.poi.low
     : (sslReject && d.ssl != null ? d.ssl
-    : (support != null && c.low <= support + zoneTol ? support : c.close)));
+    : (cisdBullConfirmed ? c.close
+    : (support != null && c.low <= support + zoneTol ? support : c.close))));
   const sellZoneEntry = inSellFibZone && sellFibLow != null && sellFibHigh != null
     ? Math.min(sellFibHigh, Math.max(c.close, sellFibLow))
     : nearResistance ? resistance
     : (touchBearPoi && d.poi?.high != null ? d.poi.high
     : (bslReject && d.bsl != null ? d.bsl
-    : (resistance != null && c.high >= resistance - zoneTol ? resistance : c.close)));
+    : (cisdBearConfirmed ? c.close
+    : (resistance != null && c.high >= resistance - zoneTol ? resistance : c.close))));
 
   const rawEntryCandidate = rawSignalIsBreak && lastSignalLevel != null
     ? lastSignalLevel
@@ -556,11 +887,15 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
   const sellFresh = rawSignalDir === -1 && rawEntryCandidate != null &&
     c.close <= rawEntryCandidate + zoneTol && c.close >= rawEntryCandidate - chaseTol;
 
-  const m15Fresh = m15DirectConfirmed;
+  // Anti-chase guard: Jangan izinkan status READY jika harga sudah melarikan diri melebihi batas toleransi chase
+  const isChased = (rawSignalDir === 1 && rawEntryCandidate != null && c.close > rawEntryCandidate + chaseTol) ||
+                   (rawSignalDir === -1 && rawEntryCandidate != null && c.close < rawEntryCandidate - chaseTol);
+
+  const m15Fresh = m15DirectConfirmed && !isChased;
   const entryFresh = rawSignalType === 0 ? true : (m15Fresh || (rawSignalDir === 1 ? buyFresh : sellFresh));
   const signalType = (rawSignalType !== 0 && entryFresh) ? rawSignalType : 0;
-  const missedSignal = (rawSignalType !== 0 && !entryFresh);
-  const status = missedSignal && !m15Fresh ? 'MISSED' : signalType !== 0 ? 'READY' : 'NO ENTRY';
+  const missedSignal = (rawSignalType !== 0 && (!entryFresh || isChased));
+  const status = missedSignal ? 'MISSED' : signalType !== 0 ? 'READY' : 'NO ENTRY';
 
   let entry = rawEntryCandidate ?? c.close;
   let sl = null, tp1 = null, tp2 = null, risk = null, rr1 = null, rr2 = null;
@@ -570,10 +905,10 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
       c.low,
       lastLow ?? c.low,
       d.poi?.low ?? c.low,
-      support ?? c.low,
-      autoRangeLow ?? c.low
+      (support != null && support > entry - 5.0) ? support : c.low
     );
     sl = buyBaseSl - curAtr * s.slBufferAtr;
+    if (entry - sl > 3.50) sl = entry - 3.50;
     risk = Math.max(entry - sl, s.tick);
 
     const tp1Cands = [
@@ -595,10 +930,10 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
       c.high,
       lastHigh ?? c.high,
       d.poi?.high ?? c.high,
-      resistance ?? c.high,
-      autoRangeHigh ?? c.high
+      (resistance != null && resistance < entry + 5.0) ? resistance : c.high
     );
     sl = sellBaseSl + curAtr * s.slBufferAtr;
+    if (sl - entry > 3.50) sl = entry + 3.50;
     risk = Math.max(sl - entry, s.tick);
 
     const tp1Cands = [
@@ -619,14 +954,16 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
 
   let zoneText = 'NO ENTRY';
   if (rawSignalDir === 1) {
-    zoneText = inBuyFibZone ? 'Fibo discount zone (OTE 61.8-78.6%)' :
+    zoneText = (rawSignalType === 2 && cisdBullConfirmed) ? 'CISD Bullish discount zone' :
+      inBuyFibZone ? 'Fibo discount zone (OTE 61.8-78.6%)' :
       nearSupport ? 'SNR support zone' :
       touchBullPoi ? 'Bullish POI zone' :
       sslReject ? 'SSL reject zone' :
       asiaLowReject ? 'Asia Low reject zone' :
       breakBuyFresh ? 'Break-retest zone' : 'Math zone';
   } else if (rawSignalDir === -1) {
-    zoneText = inSellFibZone ? 'Fibo premium zone (OTE 61.8-78.6%)' :
+    zoneText = (rawSignalType === -2 && cisdBearConfirmed) ? 'CISD Bearish premium zone' :
+      inSellFibZone ? 'Fibo premium zone (OTE 61.8-78.6%)' :
       nearResistance ? 'SNR resistance zone' :
       touchBearPoi ? 'Bearish POI zone' :
       bslReject ? 'BSL reject zone' :
@@ -639,22 +976,24 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
   const signalNames = {
     1: 'BUY ENTRY (Trend Buy)',
     '-1': 'SELL ENTRY (Trend Sell)',
-    '-2': 'PULLBACK SELL (Pullback di Pucuk Premium)',
-    2: 'PULLBACK BUY (Pullback di Dasar Diskon)',
+    '-2': 'PULLBACK SELL (CISD Pucuk Premium)',
+    2: 'PULLBACK BUY (CISD Dasar Diskon)',
     0: 'NO ENTRY'
   };
 
   const reasons = [
     `Bias utama: ${d.biasDir === 1 ? 'Bullish' : d.biasDir === -1 ? 'Bearish' : 'Neutral'}`,
     m15DirectConfirmed ? `Pemicu M15: ${m15Conf.reason} (Otoritas M15 Close)` :
+      rawSignalType === -2 ? `Pemicu: CISD Bearish di pucuk Premium (Close ${number(c.close)} < Open Bull ${number(cisdBearLevel)})` :
+      rawSignalType === 2 ? `Pemicu: CISD Bullish di dasar Diskon (Close ${number(c.close)} > Open Bear ${number(cisdBullLevel)})` :
       rawSignalIsBreak ? 'Pemicu: Break + Retest + Rejection (wick 1.2x)' :
       rawSignalType !== 0 ? 'Pemicu: Rejection area (wick 1.2x)' :
       missedSignal ? 'Status: Missed entry' : 'Status: No entry',
     `Math zone: ${zoneText}`,
     `Lokasi: ${d.priceZone === 1 ? 'Premium' : d.priceZone === -1 ? 'Discount' : 'EQ Zone'}`
   ];
-  if (rawSignalType === -2) reasons.push('Catatan: sell ini pullback korektif, bukan ubah bias utama');
-  if (rawSignalType === 2) reasons.push('Catatan: buy ini pullback korektif, bukan ubah bias utama');
+  if (rawSignalType === -2) reasons.push('Catatan: CISD terkonfirmasi, sell pullback korektif ke EQ');
+  if (rawSignalType === 2) reasons.push('Catatan: CISD terkonfirmasi, buy pullback korektif ke EQ');
   if (touchBullPoi || touchBearPoi) reasons.push(`POI tersentuh: ${d.poi ? `${d.poi.side} ${d.poi.kind}` : 'None'}`);
   if (sslReject) reasons.push('SSL reject terkonfirmasi');
   if (bslReject) reasons.push('BSL reject terkonfirmasi');
@@ -685,6 +1024,12 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
     side: (signalType === 1 || signalType === 2) ? 'BUY' : (signalType === -1 || signalType === -2) ? 'SELL' : null,
     isBreak: rawSignalIsBreak,
     isPullback: Math.abs(signalType) === 2,
+    cisd: {
+      bearConfirmed: cisdBearConfirmed,
+      bearLevel: cisdBearLevel,
+      bullConfirmed: cisdBullConfirmed,
+      bullLevel: cisdBullLevel
+    },
     fresh: entryFresh,
     mathZone: zoneText,
     inFiboOte: inBuyFibZone || inSellFibZone,
@@ -700,22 +1045,26 @@ export function entryAssistantV3(d, candlesLTF=[], levels={}, pivots={}, options
 
 export function analyzeAmy({h1=[],m15=[],m5=[],m1=[],d1=[],nowSeconds,settings={}}){
   const H=clean(h1,nowSeconds,3600),M=clean(m15,nowSeconds,900),T=clean(m5,nowSeconds,300),I=clean(m1,nowSeconds,60),D=clean(d1,nowSeconds);
-  const dashboard=dashboardEngine(M,settings),trigger=triggerEngine(T,settings),levels=keyLevels({m1:I,d1:D,m15:M,nowSeconds});
+  const executionT=T.length>=15?T:M;
+  const levels=keyLevels({m1:I,m5:T,d1:D,m15:M,nowSeconds});
+  const dashboard=dashboardEngine(M,{...settings,keyLevels:levels}),trigger=triggerEngine(executionT,settings);
   const pivots=pivotSources(D,nowSeconds);
-  const signals=[],keyHistory=keyLevelHistory(I);let cursor=0,keyCursor=0;
+  const keySource=I.length?I:(T.length>=48?T:M);
+  const keyTol=Math.max(900,keySource[0]?(keySource[0].close_time-keySource[0].open_time)*2+300:900);
+  const signals=[],keyHistory=keyLevelHistory(keySource);let cursor=0,keyCursor=0;
   for(const t of trigger){while(cursor+1<dashboard.history.length&&dashboard.history[cursor+1].time<=t.time)cursor++;
     const d=dashboard.history[cursor];if(!d||d.time>t.time)continue;
     // Key levels must be evaluated as of this candle, never with today's final Asia range.
     while(keyCursor+1<keyHistory.length&&keyHistory[keyCursor+1].time<=t.time)keyCursor++;
-    const historicLevels=keyHistory[keyCursor]?.time<=t.time&&t.time-keyHistory[keyCursor].time<=900?keyHistory[keyCursor]:{};
+    const historicLevels=keyHistory[keyCursor]?.time<=t.time&&t.time-keyHistory[keyCursor].time<=keyTol?keyHistory[keyCursor]:{};
     const entry=entryScore(d,t,historicLevels,settings);if(entry.score>=60&&d.biasDir&&entry.winDir===d.biasDir&&d.invalidStatus<2)signals.push({...entry,time:t.candle.open_time});
   }
   const current=dashboard.current,latestTrigger=last(trigger)||null,entry=entryScore(current,latestTrigger,levels,settings);
   const m15Conf=m15Confirmation(current,levels);
-  const assistant=entryAssistantV3(current,T,levels,pivots,settings);
+  const assistant=entryAssistantV3(current,executionT,levels,pivots,settings);
   const visuals=baseVisuals(M,settings);
   return {
-    chartCandles:{M15:M.slice(-500),M5:T.slice(-500),M1:I.slice(-500)},
+    chartCandles:{H1:H.slice(-200),M15:M.slice(-500),M5:T.slice(-500),M1:I.slice(-500)},
     policy:AMY_POLICY,
     dashboard:current,
     entry,
@@ -780,16 +1129,19 @@ export function baseVisuals(candles,options={}){
     for(const [swing,dir] of [[top,1],[btm,-1]])if(swing&&!swing.crossed&&(dir===1?c.close>swing.level:c.close<swing.level)){
       swing.crossed=true;const search=candles.slice(swing.index+1,i);if(search.length){const origin=search.reduce((x,y)=>dir===1?(min(y)<=min(x)?y:x):(max(y)>=max(x)?y:x));
         const z=zone('OB',dir===1?'BUY':'SELL',min(origin),max(origin),c,i);z.time=origin.open_time;z.breaker=false;ob.push(z);}}
-    for(const z of ob){if(z.formedIndex>=i||z.removed)continue;if(!z.breaker&&(z.side==='BUY'?Math.min(c.open,c.close)<z.low:Math.max(c.open,c.close)>z.high)){z.breaker=true;z.breakTime=c.close_time;}
+    for(const z of ob){if(z.formedIndex>=i||z.removed)continue;if(!z.breaker&&(z.side==='BUY'?Math.min(c.open,c.close)<z.low:Math.max(c.open,c.close)>z.high)){z.breaker=true;z.lifecycle='BROKEN';z.status=4;z.breakTime=c.close_time;}
       else if(z.breaker&&(z.side==='BUY'?c.close>z.high:c.close<z.low))z.removed=true;}
     for(const z of [...fvg,...implied,...vi])if(z.formedIndex<i&&z.status!==4){if(z.side==='BUY'?c.low<z.low:c.high>z.high){z.status=4;z.lifecycle='BROKEN';z.end=c.close_time;}else if(overlaps(c,z)){z.status=2;z.lifecycle='TOUCHED';}}
     for(const z of gaps)if(z.formedIndex<i&&z.status!==4){if(z.side==='BUY'?c.low<z.low:c.high>z.high){z.status=4;z.lifecycle='BROKEN';z.end=c.close_time;}else if(overlaps(c,z)){z.status=2;z.lifecycle='TOUCHED';}}
     for(const z of liquidity)if(z.status==='ACTIVE'&&z.formedAt<c.close_time){if(z.side==='BUY'?c.close>z.high:c.close<z.low){z.status='TAKEN';z.end=c.close_time;}}
-    const date=new Date(c.open_time*1000),weekday=date.getUTCDay(),previous=b?new Date(b.open_time*1000):null;
-    if(weekday===5)friday=c;
-    if(b&&date.toISOString().slice(0,10)!==previous.toISOString().slice(0,10)){
+    const curNy=nyTradingDate(c.open_time),prevNy=b?nyTradingDate(b.open_time):null;
+    if(curNy.rawWeekday===5)friday=c;
+    if(b&&curNy.date!==prevNy.date){
       gaps.push({kind:'NDOG',side:c.open>=b.close?'BUY':'SELL',time:b.open_time,formedAt:c.open_time,low:Math.min(c.open,b.close),high:Math.max(c.open,b.close),ce:(c.open+b.close)/2,formedIndex:i,status:1,lifecycle:'FRESH'});
-      if(weekday===1&&friday)gaps.push({kind:'NWOG',side:c.open>=friday.close?'BUY':'SELL',time:friday.open_time,formedAt:c.open_time,low:Math.min(c.open,friday.close),high:Math.max(c.open,friday.close),ce:(c.open+friday.close)/2,formedIndex:i,status:1,lifecycle:'FRESH'});
+      if(curNy.weekday===1&&friday){
+        gaps.push({kind:'NWOG',side:c.open>=friday.close?'BUY':'SELL',time:friday.open_time,formedAt:c.open_time,low:Math.min(c.open,friday.close),high:Math.max(c.open,friday.close),ce:(c.open+friday.close)/2,formedIndex:i,status:1,lifecycle:'FRESH'});
+        friday=null;
+      }
     }
   }
   const bpr=[]; // causal overlap of the latest opposing FVGs at each formation event

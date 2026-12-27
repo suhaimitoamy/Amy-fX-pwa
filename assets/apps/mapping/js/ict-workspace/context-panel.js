@@ -45,8 +45,8 @@ function renderTournament(c) {
   const container=$('driver-tournament-list'),badge=$('tournament-leader-badge');
   if(!container)return;
   const evaluation=currentDriverEvaluation(payload,c);
-  const labels={DISABLED:'NONAKTIF',DATA_STALE:'DATA TERLAMBAT',NEWS_LOCK:'NEWS LOCK',CALENDAR_UNVERIFIED:'KALENDER BELUM VALID',WAITING_STRUCTURE:'MENUNGGU STRUKTUR',ARMED:'MENUNGGU RETEST',WAITING_M5_BREAK:'MENUNGGU BREAK M5',WAITING_TARGET:'MENUNGGU TARGET',CONFIRMED:'TERKONFIRMASI',RISK_PAUSED:'BATAS RISIKO',INVALIDATED:'BATAL',EXPIRED:'KEDALUWARSA',WAITING_TRIGGER:'MENUNGGU LIMIT',WAITING_NEXT_OPEN:'MENUNGGU OPEN',ACTIVE:'AKTIF · SIMULASI',BE_ACTIVE:'BE AKTIF · SIMULASI'};
-  if(badge){badge.textContent=!c?'MENUNGGU KONTEKS':!evaluation?'Evaluasi strategi belum tersedia':`${evaluation.drivers.filter(d=>d.state==='CONFIRMED').length}/6 driver terkonfirmasi · M5 ${time(evaluation.sourceTime)}`;badge.style.color='var(--muted)';}
+  const labels={DISABLED:'NONAKTIF',DATA_STALE:'DATA TERLAMBAT',NEWS_LOCK:'NEWS LOCK',CALENDAR_UNVERIFIED:'KALENDER BELUM VALID',WAITING_STRUCTURE:'MENUNGGU STRUKTUR',ARMED:'MENUNGGU RETEST',WAITING_M5_BREAK:'MENUNGGU RETEST',WAITING_TARGET:'MENUNGGU TARGET',CONFIRMED:'TERKONFIRMASI',RISK_PAUSED:'BATAS RISIKO',INVALIDATED:'BATAL',EXPIRED:'KEDALUWARSA',WAITING_TRIGGER:'MENUNGGU LIMIT',WAITING_NEXT_OPEN:'MENUNGGU OPEN',ACTIVE:'AKTIF · SIMULASI',BE_ACTIVE:'BE AKTIF · SIMULASI'};
+  if(badge){badge.textContent=!c?'MENUNGGU KONTEKS':!evaluation?'Evaluasi strategi belum tersedia':`${evaluation.drivers.filter(d=>d.state==='CONFIRMED').length}/6 driver terkonfirmasi · M15 ${time(evaluation.sourceTime)}`;badge.style.color='var(--muted)';}
   const opened=new Set(Array.from(container.querySelectorAll?.('details[open]')||[]).map(el=>el.dataset.driver));
   container.innerHTML=getTournamentDrivers(payload?.history).map((d,idx)=>{
     const live=evaluation?.drivers.find(x=>x.id===d.id),stats=evaluation?.statistics?.[d.id];
@@ -92,33 +92,8 @@ function renderDriverSetups(c){
   const isClosed = c?.session === 'PASAR TUTUP' || !isMarketOpenNow();
   const e=currentDriverEvaluation(payload,c),items=c&&e&&!isClosed?(payload?.active||[]):[];
   if(summary)summary.textContent=isClosed?'Pasar tutup · Rencana driver nonaktif di akhir pekan.':!c?'Menunggu data server terkini.':!e?'Menunggu evaluasi driver.':items.length?`${items.length} rencana driver · evaluasi ${time(e.sourceTime)}`:'Belum ada trigger driver baru. Alasan tiap driver tersedia di Detail.';
-  root.innerHTML=isClosed?'<div class="empty-state">Pasar Gold tutup. Evaluasi driver akan aktif kembali saat pasar buka.</div>':items.map(s=>`<details class="inline-detail"><summary>${esc(s.driverName)} · ${esc(s.direction)} · ${['WAITING_TRIGGER','WAITING_NEXT_OPEN'].includes(s.status)?(s.status==='WAITING_TRIGGER'?'MENUNGGU LIMIT':'MENUNGGU OPEN'):driverSetupReady(s,c)?'AKTIF · SIMULASI':'WAIT · PERIKSA DATA / BERITA'}</summary><p>Entry ${number(s.entry)} · SL ${number(s.stopLoss)} · TP ${number(s.target)}</p><p>${['WAITING_TRIGGER','WAITING_NEXT_OPEN'].includes(s.status)?(s.status==='WAITING_TRIGGER'?'Limit Fib aktif setelah observasi; tunggu retest berikutnya.':'Entry acuan; harga final mengikuti open setelah observasi.'):'Harga milik posisi model; jangan mengejar entry yang sudah lewat.'}</p><button type="button" data-driver-plan="${esc(s.id)}">Tampilkan level di chart</button></details>`).join('');
-  if (!isClosed) {
-    try {
-      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('amyfx_notified_driver_plans') : null;
-      const notified = raw ? JSON.parse(raw) : {};
-      let hasNew = false;
-      for (const s of items) {
-        const planKey = `${s.id}_${s.status}`;
-        if (!notified[planKey]) {
-          notified[planKey] = Date.now();
-          hasNew = true;
-          const statusText = s.status === 'WAITING_TRIGGER' ? 'Rencana Limit' : (s.status === 'ARMED' ? 'Menunggu Retest' : (s.status === 'ACTIVE' ? 'Aktif' : s.status));
-          const title = `⚡ Setup Driver: ${s.driverName || 'Gold'} (${s.direction})`;
-          const body = `${statusText} · Entry ${number(s.entry)} · SL ${number(s.stopLoss)} · TP ${number(s.target)}`;
-          if (window.Android?.showNotificationWithUrl) {
-            window.Android.showNotificationWithUrl(title, body, `${location.href.split('#')[0]}#Dashboard`);
-          }
-        }
-      }
-      if (hasNew && typeof localStorage !== 'undefined') {
-        const keys = Object.keys(notified).slice(-40);
-        const trimmed = {};
-        keys.forEach(k => trimmed[k] = notified[k]);
-        localStorage.setItem('amyfx_notified_driver_plans', JSON.stringify(trimmed));
-      }
-    } catch (_) {}
-  }
+  root.innerHTML=isClosed?'<div class="empty-state">Pasar Gold tutup. Evaluasi driver akan aktif kembali saat pasar buka.</div>':items.map(s=>`<details class="inline-detail"><summary>${esc(s.driverName)} · ${esc(s.direction)} · ${['WAITING_TRIGGER','WAITING_NEXT_OPEN'].includes(s.status)?(s.status==='WAITING_TRIGGER'?'MENUNGGU LIMIT':'MENUNGGU OPEN'):(s.status==='ACTIVE'||driverSetupReady(s,c))?'AKTIF · SIMULASI':'WAIT · PERIKSA DATA / BERITA'}</summary><p>Entry ${number(s.entry)} · SL (Swing) ${number(s.stopLoss)} · TP1 ${number(s.target)}${s.target2?' · TP2 '+number(s.target2):''}</p><p>${['WAITING_TRIGGER','WAITING_NEXT_OPEN'].includes(s.status)?(s.status==='WAITING_TRIGGER'?'Limit Fib aktif setelah observasi; tunggu retest berikutnya.':'Entry acuan; harga final mengikuti open setelah observasi.'):'Harga milik posisi model; jangan mengejar entry yang sudah lewat.'}</p><button type="button" data-driver-plan="${esc(s.id)}">Tampilkan level di chart</button></details>`).join('');
+  // Notifikasi driver dinonaktifkan permanen atas preferensi pengguna (anti-spam & anti-false-signal)
   window.dispatchEvent(new CustomEvent('amyfx:driver-setups',{detail:items}));
 }
 function empty(reason){
@@ -130,7 +105,7 @@ function empty(reason){
   for(const id of ['h1-bias','h1-health','m15-poi','m15-range','m15-control','m15-risk','m1-confirmation','m1-evidence','m5-confirmation','m5-evidence']){
     setTxt(id,'—');
   }
-  setTxt('primary-status','MENUNGGU');setTxt('primary-scenario','Tunggu candle H1, M15, dan M5 yang segar.');
+  setTxt('primary-status','MENUNGGU');setTxt('primary-scenario','Tunggu candle H1 dan M15 yang segar.');
   setTxt('alternative-scenario','Belum ada skenario alternatif yang dapat ditinjau.');
   setTxt('execution-status','BELUM SIAP');setTxt('execution-reason',reason);
   setHtml('execution-checklist','');setHtml('evidence','');setHtml('liquidity','<p>Level belum tersedia.</p>');
@@ -142,31 +117,82 @@ function empty(reason){
   }
 }
 function render(){
-  const c=failed?null:currentContext(payload);
+  const weekendClosed=!isMarketOpenNow();
+  let c=failed?null:currentContext(payload);
+  if(!failed&&!c&&weekendClosed&&payload?.context?.version==='amyfx-gold-context-v1'&&payload?.context?.source?.M15){
+    c={
+      ...payload.context,
+      execution:{
+        ...(payload.context.execution||{}),
+        status:'NOT READY',
+        aPlusReady:false,
+        reason:'Pasar Gold tutup (akhir pekan). Menunggu pembukaan sesi.'
+      }
+    };
+  }
   if(!c){
     empty(failed?'Server belum berhasil dihubungi. Coba Perbarui saat koneksi pulih.':'Evaluasi server belum lengkap atau candle tertutup sudah terlambat.');
     return;
   }
   const setTxt=(i,v)=>{const el=$(i);if(el)el.textContent=v;};
   const setHtml=(i,v)=>{const el=$(i);if(el)el.innerHTML=v;};
-  const tf=c.source?.M5?'M5':'M1';
-  const confTime=c.source?.M5||c.source?.M1;
-  const confObj=c.m5||c.m1;
-  setTxt('connection','Candle server terkini');setTxt('context-state','KONTEKS · BUKAN SINYAL');
+  if(window.AmyAdaptivePlaybook?.liquidity) return publish(c);
+  const tf=c.source?.M15?'M15':(c.source?.M5?'M5':'M1');
+  const confTime=c.source?.M15||c.source?.M5||c.source?.M1;
+  const confObj=c.m15||c.m5||c.m1;
+  setTxt('connection',weekendClosed?'Pasar Tutup (Akhir Pekan)':'Candle server terkini');setTxt('context-state','KONTEKS · BUKAN SINYAL');
   setTxt('market-state',(c.marketState||'MENUNGGU').replaceAll('NO_SETUP','Belum ada setup').replaceAll('BULLISH','Bullish').replaceAll('BEARISH','Bearish').replaceAll('NEUTRAL','Netral'));
   setTxt('market-story',c.narrative||'Menunggu penjelasan server.');
-  setTxt('context-source',`H1 ${time(c.source.H1)} · M15 ${time(c.source.M15)} · ${tf} ${time(confTime)}`);
-  const dr = c.m15?.dealingRange;
+  setTxt('context-source',`H1 ${time(c.source?.H1)} · M15 ${time(c.source?.M15)}${c.source?.M5?` · M5 ${time(c.source.M5)}`:''}`);
+
+  const ind=(typeof window!=='undefined'?window.amyfxLastIndicators:null);
+  const livePrice=(typeof window!=='undefined'&&Number.isFinite(Number(window.amyfxCurrentPrice))&&Number(window.amyfxCurrentPrice)>0)
+    ?Number(window.amyfxCurrentPrice)
+    :Number(c.price||0);
+
+  const rHigh=Number(c.m15?.dealingRange?.rangeHigh??ind?.dealingRange?.rangeHigh??ind?.keyLevels?.pdHigh);
+  const rLow=Number(c.m15?.dealingRange?.rangeLow??ind?.dealingRange?.rangeLow??ind?.keyLevels?.pdLow);
+  const eq=(Number.isFinite(rHigh)&&Number.isFinite(rLow)&&rHigh>rLow)?(rHigh+rLow)/2:null;
+  const dr=(Number.isFinite(rHigh)&&Number.isFinite(rLow)&&rHigh>rLow)
+    ?{
+        location:(livePrice>eq+(rHigh-rLow)*0.025)?'PREMIUM':(livePrice<eq-(rHigh-rLow)*0.025)?'DISCOUNT':'EQUILIBRIUM',
+        eq,
+        rangeLow:rLow,
+        rangeHigh:rHigh
+      }
+    :c.m15?.dealingRange;
+
   const drLoc = dr?.location ? ` [${dr.location}]` : '';
   const confScore = c.confluence ? ` · Skor: ${c.confluence.score}/100 (${c.confluence.grade})${c.confluence.winDir?` · dominan ${c.confluence.winDir===1?'BUY':'SELL'}`:''}` : '';
-  setTxt('h1-bias',id(c.h1?.bias||'NEUTRAL'));setTxt('h1-health',`Kesehatan: ${id(c.h1?.health)}`);
-  setTxt('m15-poi',c.m15?.poi?`${c.m15.poi.label}${c.m15.poi.ce?` (CE: ${number(c.m15.poi.ce)})`:''} · ${id(c.m15.poi.lifecycle)}`:'Area belum valid');
-  setTxt('m15-range',c.m15?.poi?`${number(c.m15.poi.low)}–${number(c.m15.poi.high)}`:'Menunggu area M15');
+  setTxt('h1-bias',id(c.h1?.bias||'NEUTRAL'));
+  setTxt('h1-health',`Kesehatan: ${id(c.h1?.health)}`);
+
+  const poi=(c.m15?.poi&&Number.isFinite(Number(c.m15.poi.low))&&Math.abs(Number(c.m15.poi.low)-livePrice)<80)
+    ?c.m15.poi
+    :(ind?.poi?.ob?.[0]||ind?.poi?.fvg?.[0]||c.m15?.poi);
+  setTxt('m15-poi',poi?`${poi.label||(poi.side==='BUY'?'+OB':'-OB')}${poi.ce?` (CE: ${number(poi.ce)})`:''} · ${id(poi.lifecycle||'ACTIVE')}`:'Area belum valid');
+  setTxt('m15-range',poi?`${number(poi.low||poi.bot)}–${number(poi.high||poi.top)}`:'Menunggu area M15');
   setTxt('m15-control',id(c.m15?.control||'BALANCED'));
   const aPlus = c.execution?.aPlusReady === true && c.execution?.status === 'READY TO REVIEW' && c.confluence?.score >= 75;
+  if (aPlus && !$('lm-status')) {
+    const lastAPlusKey = `amy_last_aplus_${c.execution?.setupId || c.source?.M15 || 'current'}`;
+    try {
+      if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(lastAPlusKey) !== 'notified') {
+        sessionStorage.setItem(lastAPlusKey, 'notified');
+        if (typeof window.Android?.playNativeChime === 'function') {
+          window.Android.playNativeChime('GOLD_A_PLUS');
+        } else if (typeof window.Android?.playGoldChime === 'function') {
+          window.Android.playGoldChime();
+        }
+        if (typeof window.Android?.triggerPatternHaptic === 'function') {
+          window.Android.triggerPatternHaptic('TARGET');
+        }
+      }
+    } catch {}
+  }
   setTxt('m15-risk',aPlus?`🟢 Grade A+${drLoc}: Bukti lengkap${confScore}`:c.m15?.opposingControl?`H1 berlawanan · konteks tambahan${drLoc}${confScore}`:`BIAS M15${drLoc} · BELUM A+${confScore}`);
   const confStatus=id(confObj?.status||'WAITING');
-  const confEvidence=confObj?.sweep?`Sweep ${number(confObj.sweep.level)} · MSS ${number(confObj.mss?.level)}`:'Menunggu sweep atau respons POI dan break/displacement M5.';
+  const confEvidence=confObj?.sweep?`Sweep ${number(confObj.sweep.level)} · MSS ${number(confObj.mss?.level)}`:'Menunggu sweep atau respons POI dan konfirmasi struktur M15.';
   setTxt('m5-confirmation',confStatus);
   setTxt('m1-confirmation',confStatus);
   setTxt('m5-evidence',confEvidence);
@@ -197,6 +223,9 @@ function render(){
     row(`${tf} · bukti`,`${confObj?.status||'WAITING'} · sweep ${number(confObj?.sweep?.level)} · MSS ${number(confObj?.mss?.level)} · micro FVG ${confObj?.microFvg?`${number(confObj.microFvg.low)}–${number(confObj.microFvg.high)}`:'—'}`));
   setHtml('liquidity',(c.liquidity||[]).map(item=>row(`${item.label} · ${item.status}`,number(item.level))).join('')||'<p>Belum ada level eksternal/internal yang tervalidasi.</p>');
   setHtml('gold-condition',row('Volatilitas',`${id(c.volatility?.condition||'UNKNOWN')} · ATR M15 ${number(c.volatility?.atr)}`)+row('Sesi',c.session||'Belum tersedia')+row('Berita berdampak tinggi',c.news?.note||'Belum diverifikasi'));
+  publish(c);
+}
+function publish(c){
   window.AmyMarketContext=Object.freeze(c);
   try{localStorage.setItem('amyfx.market-context.v1',JSON.stringify(c));}catch{}
   window.dispatchEvent(new CustomEvent('amyfx:market-context',{detail:c}));
@@ -243,7 +272,7 @@ async function refresh(){
 window.addEventListener('amyfx:refresh-context',refresh);
 window.addEventListener('online',refresh);
 window.addEventListener('offline',()=>{generation++;request?.abort();clearTimeout(timer);failed=true;render();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){generation++;request?.abort();clearTimeout(timer);}else {if($('driver-methods'))$('driver-methods').innerHTML=methodControls();render();refresh();void initializeMethods();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){generation++;request?.abort();clearTimeout(timer);}else {if($('driver-methods'))$('driver-methods').innerHTML=methodControls();render();refresh();if(!window.AmyAdaptivePlaybook?.liquidity)void initializeMethods();}});
 window.addEventListener('pagehide',()=>{generation++;request?.abort();clearTimeout(timer);});
 window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
 
@@ -267,7 +296,7 @@ try{
     if(parsed)payload={ok:true,mode:'market_context',context:parsed,active:[],history:[]};
   }
 }catch(_){}
-render();refresh();void initializeMethods();
+render();refresh();if(!window.AmyAdaptivePlaybook?.liquidity)void initializeMethods();
 if(typeof document?.querySelectorAll==='function'){
   document.querySelectorAll('[data-tab="History"]').forEach(el=>el.addEventListener('click',renderArchive));
 }

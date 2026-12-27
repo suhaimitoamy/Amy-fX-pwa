@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="39" font-weight="800" letter-spacing="-0.7" fill="#0f172a">Peta Prasmanan Liquidity: BSL &amp; SSL</text>
+  <text x="450" y="102" text-anchor="middle" font-size="21" font-weight="500" fill="#334155">Di balik garis support-resistance rapi, berkumpul ribuan Stop Loss ritel</text>
+  
+    <rect x="108" y="162" width="684" height="76" fill="#dfc2cc"/><line x1="108" y1="238" x2="792" y2="238" stroke="#dc2626" stroke-width="2.8"/><text x="450" y="206.07999999999998" text-anchor="middle" font-size="19.5" font-weight="800" fill="#111827">BUY-SIDE LIQUIDITY (BSL) — Tabungan SL Seller &amp; Buy Stop</text>
+    <line x1="108" y1="238" x2="792" y2="238" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/><text x="280" y="262" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Equal Highs (EQH) / PDH Kemarin</text>
+
+    <polyline points="145,550 240,240 330,390 420,240 485,360 565,188 645,476 745,646" fill="none" stroke="#5b21b6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="746.4,631.1 745,646 731.2,640.0" fill="none" stroke="#5b21b6" stroke-width="3.9000000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="108" y="586" width="684" height="76" fill="#e6f2e2"/><line x1="108" y1="586" x2="792" y2="586" stroke="#16a34a" stroke-width="2.6"/><line x1="108" y1="662" x2="792" y2="662" stroke="#16a34a" stroke-width="2.8"/><text x="450" y="630.08" text-anchor="middle" font-size="19.5" font-weight="800" fill="#15803d">SELL-SIDE LIQUIDITY (SSL) — Tabungan SL Buyer &amp; Sell Stop</text>
+    <line x1="108" y1="586" x2="792" y2="586" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/><text x="275" y="572" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Equal Lows (EQL) / PDL Kemarin</text>
+
+    <rect x="570" y="266" width="236" height="108" rx="11" fill="#f3e5e9" stroke="#dc2626" stroke-width="2.3"/><text x="688" y="305" text-anchor="middle" font-size="18.5" font-weight="800" fill="#dc2626">STOP HUNT BSL</text><text x="688" y="329" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">Wick naik makan SL EQH</text><text x="688" y="348" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1e293b">lalu dibanting turun</text>
+    <text x="240" y="226" text-anchor="middle" font-size="15.5" font-weight="800" fill="#dc2626">Top 1</text>
+    <text x="420" y="226" text-anchor="middle" font-size="15.5" font-weight="800" fill="#dc2626">Top 2 (Sejajar!)</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#dc2626"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">BSL (Di Atas Puncak):</tspan><tspan font-weight="500" fill="#1f2937"> berisi Stop Loss posisi Sell — jadi magnet</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">saat harga naik menyapu.</text>
+  <circle cx="88" cy="829" r="7.5" fill="#16a34a"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">SSL (Di Bawah Lembah):</tspan><tspan font-weight="500" fill="#1f2937"> berisi Stop Loss posisi Buy — jadi magnet</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">sebelum memantul naik.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#5b21b6"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">EQH / EQL Sejajar:</tspan><tspan font-weight="500" fill="#1f2937"> makin rapi &quot;Double Top/Bottom&quot;, makin</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">menggoda umpan likuiditasnya.</text>
+</svg>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="980" viewBox="0 0 900 980" font-family="'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <rect width="900" height="980" rx="18" fill="#dce0ec"/>
+  <text x="450" y="64" text-anchor="middle" font-size="36" font-weight="800" letter-spacing="-0.7" fill="#0f172a">SMT Divergence: Membaca Jejak Manipulasi</text>
+  <text x="450" y="102" text-anchor="middle" font-size="18" font-weight="500" fill="#334155">Gold &amp; Silver seharusnya kompak — saat satu mencetak puncak tipuan, jebakan terbongkar!</text>
+  
+    <!-- PANEL ATAS: XAUUSD -->
+    <rect x="68" y="150" width="764" height="240" fill="rgba(255,255,255,0.46)" stroke="#dc2626" stroke-width="2"/><line x1="68" y1="390" x2="832" y2="390" stroke="#dc2626" stroke-width="2.8"/>
+    <text x="190" y="184" font-size="19" font-weight="800" fill="#0f172a">XAU/USD (GOLD)</text>
+    <line x1="112" y1="232" x2="780" y2="232" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/><text x="256" y="220" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Swing High / BSL Lama</text>
+    <polyline points="128,360 268,232 392,315 520,184 648,362" fill="none" stroke="#5b21b6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="648.1,347.0 648,362 633.8,357.3" fill="none" stroke="#5b21b6" stroke-width="3.9000000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="520" cy="184" r="9" fill="#dc2626"/>
+    <text x="814" y="192" text-anchor="end" font-size="16.5" font-weight="800" fill="#dc2626">Cetak HIGHER HIGH (Sapu BSL!)</text>
+    <!-- PANEL BAWAH: XAGUSD (SILVER) -->
+    <rect x="68" y="424" width="764" height="240" fill="rgba(255,255,255,0.46)" stroke="#5b21b6" stroke-width="2"/><line x1="68" y1="664" x2="832" y2="664" stroke="#5b21b6" stroke-width="2.8"/>
+    <text x="190" y="458" font-size="19" font-weight="800" fill="#0f172a">XAG/USD (SILVER)</text>
+    <line x1="112" y1="492" x2="780" y2="492" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"/><text x="256" y="480" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1e293b">Swing High / BSL Sejajar</text>
+    <polyline points="128,636 268,494 392,588 520,514 648,646" fill="none" stroke="#5b21b6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="645.9,631.2 648,646 633.2,643.4" fill="none" stroke="#5b21b6" stroke-width="3.9000000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="520" cy="514" r="9" fill="#16a34a"/>
+    <text x="814" y="528" text-anchor="end" font-size="16.5" font-weight="800" fill="#15803d">GAGAL Tembus (Lower High!)</text>
+    <!-- Garis Vertikal Pembanding Waktu yang Sama -->
+    <line x1="520" y1="184" x2="520" y2="514" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6 5"/>
+    <text x="450" y="704" text-anchor="middle" font-size="17" font-weight="800" fill="#5b21b6">Korelasi Retak pada Jam Sama = Sinyal Kuat Smart Money Reversal!</text>
+  
+  <rect x="54" y="742" width="792" height="204" rx="14" fill="rgba(255,255,255,0.36)" stroke="#5b21b6" stroke-width="2.4"/>
+  <circle cx="88" cy="769" r="7.5" fill="#dc2626"/><text x="110" y="775" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#dc2626">Bearish SMT (XAU vs XAG):</tspan><tspan font-weight="500" fill="#1f2937"> Gold mencetak Higher High menyapu BSL,</tspan></text><text x="110" y="798" font-size="18.5" font-weight="500" fill="#1f2937">sementara Silver gagal (Lower High).</text>
+  <circle cx="88" cy="829" r="7.5" fill="#16a34a"/><text x="110" y="835" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#16a34a">Bullish SMT:</tspan><tspan font-weight="500" fill="#1f2937"> Gold mencetak Lower Low menyapu SSL, sementara</tspan></text><text x="110" y="858" font-size="18.5" font-weight="500" fill="#1f2937">Silver bertahan mencetak Higher Low.</text>
+  <circle cx="88" cy="889" r="7.5" fill="#5b21b6"/><text x="110" y="895" font-size="18.5" font-weight="600" fill="#1e293b"><tspan font-weight="800" fill="#5b21b6">Cek juga dengan DXY:</tspan><tspan font-weight="500" fill="#1f2937"> karena terbalik arah, Gold cetak Low baru</tspan></text><text x="110" y="918" font-size="18.5" font-weight="500" fill="#1f2937">saat DXY gagal cetak High baru = konfirmasi kuat!</text>
+</svg>

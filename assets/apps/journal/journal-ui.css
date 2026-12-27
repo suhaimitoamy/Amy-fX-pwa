@@ -1,0 +1,328 @@
+@layer journal {
+  body.amyfx-module--journal {
+    --jd-ink:#f6f8fc;--jd-sub:#b9c7da;--jd-gold:#ffdb93;--jd-plus:#efc780;
+    --jd-up:#6be6bf;--jd-down:#ff8685;--jd-line:#bed9ff2e;--jd-rim:#bbdbff55;
+    --jd-fill:#adccff0b;--jd-wash:#f4c7731a;--jd-bg:#060e1c;--jd-blur:#081425e6;
+    --jd-edge:inset 0 1px 2px #e1f2ff17,inset 0 0 15px #94c8ff0c,0 8px 18px #0002;
+    --jd-card:linear-gradient(132deg,#1f324aeb,#0e1c2eef 64%,#17283ed9);
+    --jd-gutter:clamp(14px,4vw,22px);
+    --jd-safe:env(safe-area-inset-bottom,0px);
+    --jd-dock:calc(98px + var(--jd-safe));
+    margin:0!important;padding:0!important;min-height:100dvh!important;
+    display:block!important;
+    color:var(--jd-ink)!important;font:15px/1.43 Inter,system-ui,sans-serif!important;
+    background:radial-gradient(ellipse 86% 55% at -10% 85%,#13467869,transparent),radial-gradient(ellipse 90% 40% at 100% -10%,#17417348,transparent),var(--jd-bg)!important;
+    background-attachment:fixed!important;
+    -webkit-tap-highlight-color:transparent;
+    font-variant-numeric:tabular-nums;
+  }
+  :root[data-amyfx-theme="light"] .amyfx-module--journal {
+    --jd-ink:#102238;--jd-sub:#475d73;--jd-gold:#80500c;--jd-plus:#f2cd8b;
+    --jd-up:#007356;--jd-down:#ae2637;--jd-line:#22406426;--jd-rim:#506e8a50;
+    --jd-fill:#334c7409;--jd-bg:#f4f7fc;--jd-blur:#f5f9ffeb;
+    --jd-card:linear-gradient(145deg,#fff,#e5eef9e8);
+    --jd-edge:inset 0 2px 5px #fff9,0 5px 18px #20345010;
+    background:linear-gradient(150deg,#fbf6ed,#edf3fc 45%,#f7faff)!important;
+  }
+  .amyfx-module--journal [hidden],.jd-sheet:not([open]),body.is-locked .app-shell,
+  .amyfx-module--journal #amy-local-root #amy-local-fab,.jd-sr {display:none!important}
+  .amyfx-module--journal .app-shell {
+    margin:0 auto!important;padding:0!important;width:100%!important;max-width:690px!important;
+    display:block!important;min-height:100dvh!important;overflow:visible!important;
+    background:none!important;border:0!important;box-shadow:none!important;
+    color:var(--jd-ink)!important;
+  }
+  .app-shell :is(button,input,textarea,select) {font-family:inherit!important}
+  .amyfx-module--journal .app-shell main {
+    padding:4px var(--jd-gutter) var(--jd-dock)!important;
+    width:100%!important;margin:0!important;max-width:none!important;overflow:visible!important;
+  }
+  .app-shell .view.is-active:not([hidden]) {
+    display:block!important;min-width:0!important;animation:jd-fade .18s ease-out;
+    margin:0!important;border:0!important;padding:0!important;
+  }
+  .app-shell :is(button,summary):focus-visible {outline:2px solid var(--jd-gold)!important;outline-offset:2px}
+  .app-shell :is(button,[role=button]) {cursor:pointer;touch-action:manipulation}
+  .app-shell :is(input,select,textarea) {scroll-margin-block:100px var(--jd-dock)}
+  .app-shell :is(.jl-note-editor,.jl-date-group,.jl-trade-summary,.jl-note-row,.jl-disclosure) {scroll-margin-block:90px var(--jd-dock)}
+  .app-shell :where(.jd-header button,.jd-section button,.jd-item,.jd-plan,.jd-link,.jd-tabs button,.jd-score,
+    .bottom-nav button,.amy-guard-cfg-btn,.jl-date-head,.jl-trade-summary,.jd-filter-info button) {
+    min-width:0!important;min-height:44px!important;max-width:none!important;
+    display:flex!important;align-items:center;justify-content:center;gap:8px;
+    border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+    font:inherit!important;letter-spacing:normal!important;text-shadow:none!important;text-transform:none!important;
+    text-align:left;line-height:1.35!important;color:var(--jd-ink)!important;
+    margin:0!important;padding:0!important;transition:opacity .16s,transform .16s;
+  }
+  .app-shell :is(.jd-header,.jd-sheet,.bottom-nav,.jd-section,.jd-plan,.jd-review,.jd-tabs) button:active {transform:scale(.97)!important;opacity:.78}
+  .jd-icon {width:22px!important;height:22px!important;flex:none;display:block;overflow:visible}
+  .app-shell [data-glyph] {font-style:normal}
+  .app-shell .jd-header {
+    position:sticky!important;top:0;z-index:32;display:flex;align-items:center;gap:4px;
+    padding:calc(9px + env(safe-area-inset-top,0px)) calc(var(--jd-gutter) - 9px) 12px;
+    background:linear-gradient(180deg,var(--jd-bg) 5%,var(--jd-blur) 80%,transparent);
+    backdrop-filter:blur(17px);
+  }
+  .app-shell .jd-header button,.app-shell .jd-section button {width:44px!important;flex:none}
+  .jd-brand {flex:1;min-width:0}
+  .jd-brand span,.jd-sheet [data-page] h3,.jd-kind {
+    color:var(--jd-gold)!important;font-size:11px!important;font-weight:700!important;letter-spacing:.14em!important;
+    text-transform:uppercase!important;
+  }
+  .jd-brand h1,.app-shell .jd-section h2,.jd-review h3 {
+    margin:0!important;padding:0!important;color:var(--jd-ink)!important;letter-spacing:-.035em!important;
+    font-size:24px!important;font-weight:700!important;line-height:1.19!important;
+  }
+  .app-shell .jd-header #jdAccount:not([hidden]) {
+    background:var(--jd-fill)!important;border:1px solid var(--jd-rim)!important;
+    width:auto!important;min-height:40px!important;padding:0 12px!important;border-radius:24px!important;
+    font-weight:600!important;font-size:14px!important;
+  }
+  #jdAccount .jd-icon {width:16px!important}
+  .app-shell .bottom-nav {
+    position:fixed!important;left:50%!important;right:auto!important;bottom:calc(7px + var(--jd-safe))!important;
+    transform:translateX(-50%)!important;z-index:34!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:0!important;align-items:center!important;justify-items:center;width:min(98%,662px)!important;
+    max-width:none!important;padding:8px 4px!important;height:auto!important;min-height:70px!important;
+    border-radius:23px!important;background:var(--jd-card),var(--jd-blur)!important;backdrop-filter:blur(19px)!important;
+    box-shadow:inset 0 2px 7px #bbdeff24,0 -6px 23px #0002!important;border:1px solid var(--jd-rim)!important;
+  }
+  .app-shell .bottom-nav button {
+    width:100%!important;flex-direction:column!important;gap:4px!important;
+    font-size:clamp(10px,3.05vw,13px)!important;font-weight:500!important;
+    color:var(--jd-sub)!important;min-height:52px!important;
+  }
+  .bottom-nav button::before,.bottom-nav button::after {display:none!important}
+  .app-shell .bottom-nav button.is-active {color:var(--jd-gold)!important;font-weight:700!important}
+  .bottom-nav .jd-icon {height:23px!important;width:23px!important}
+  .bottom-nav [data-view=statistics] .jd-icon {stroke-width:3}
+  .app-shell .bottom-nav #jdAdd {
+    width:49px!important;height:49px!important;min-height:49px!important;border-radius:50%!important;
+    color:#171207!important;background:linear-gradient(155deg,#ffedba,var(--jd-plus) 63%,#bd8d50)!important;
+    box-shadow:inset 0 1px 2px #ffffffe0,0 3px 14px #eeb55526,0 3px 7px #0003!important;
+  }
+  #jdAdd .jd-icon {width:26px!important;height:26px!important;stroke-width:2.4}
+  .app-shell :is(.jd-hero,.jl-disc-hero,.jp-hero-equity,.jl-note-editor,.jl-empty-state,.jd-review,.jl-disclosure,.jp-empty-card) {
+    background:var(--jd-card)!important;border:1px solid var(--jd-rim)!important;border-radius:19px!important;
+    box-shadow:var(--jd-edge)!important;color:var(--jd-ink)!important;
+  }
+  .jd-hero {overflow:hidden}
+  .jd-daily {
+    isolation:isolate;position:relative;display:flex;flex-direction:column;gap:4px;justify-content:center;
+    padding:16px 14px 14px 17px;min-height:clamp(116px,36vw,152px);overflow:hidden;
+  }
+  .jd-daily::before {
+    content:"";position:absolute;z-index:-1;inset:0 -3% 0 auto;width:57%;
+    background:url(journal-cover.webp) no-repeat center right / contain;
+    mix-blend-mode:screen;mask-image:linear-gradient(to right,transparent 3%,#000 44%);
+  }
+  :root[data-amyfx-theme="light"] .jd-daily::before {mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side at 53% 50%,black 57%,transparent 105%)}
+  .jd-daily span {font-size:14px;font-weight:500}
+  .jd-daily #jdNet {font-size:clamp(27px,8vw,38px);max-width:65%;overflow-wrap:anywhere;line-height:1.22;letter-spacing:-.04em}
+  .jd-daily #jdClosed {font-size:13px;max-width:58%;color:var(--jd-sub)}
+  .app-shell :is(.positive,.is-pos,.followed strong,.buy) {color:var(--jd-up)!important}
+  .app-shell :is(.negative,.is-neg,.violation strong,.sell) {color:var(--jd-down)!important}
+  .app-shell :is(.is-warn,.jd-direction:not(.buy,.sell)) {color:var(--jd-gold)!important}
+  .app-shell :is(#journalDailyGuardSlot,.amy-guard-bar,.jl-date-group,.jl-trade-row,.jl-date-rows) {
+    display:block!important;color:var(--jd-ink)!important;background:none!important;border:none!important;box-shadow:none!important;
+    margin:0!important;padding:0!important;border-radius:0!important;
+  }
+  .app-shell #journalDailyGuardSlot {margin:0 15px!important;border-top:1px solid var(--jd-line)!important}
+  .app-shell .amy-guard-cfg-btn {width:100%!important;min-height:49px!important;font-size:14px!important;font-weight:600!important}
+  .amy-guard-cfg-btn b {margin-left:auto;color:var(--jd-gold);white-space:nowrap}
+  .amy-guard-cfg-btn .jd-icon {color:var(--jd-gold);height:19px!important;width:19px!important}
+  .amy-guard-cfg-btn .jd-icon:last-child {color:var(--jd-sub);width:15px!important}
+  .amy-guard-cfg-btn[aria-expanded=true] svg:last-child {transform:rotate(90deg)}
+  .app-shell .amy-guard-bar .amy-guard-copy {padding:0 0 12px!important;white-space:normal!important;overflow:visible!important}
+  .app-shell .amy-guard-title,.app-shell .amy-guard-sub {white-space:normal!important;display:block!important;line-height:1.55!important;color:var(--jd-sub)!important}
+  .app-shell .is-locked :is(.amy-guard-title,.amy-guard-cfg-btn b) {color:var(--jd-down)!important}
+  .app-shell .is-warning .amy-guard-title {color:var(--jd-gold)!important}
+  .app-shell .amy-guard-editor:not([hidden]) {display:flex!important;flex-wrap:wrap!important;gap:9px!important;padding-bottom:15px!important}
+  .amy-guard-editor label {min-width:0;flex:1}
+  .amy-guard-editor input {width:100%!important;min-height:42px!important}
+  .app-shell .jd-plan {
+    width:100%!important;margin-top:12px!important;min-height:49px!important;font-size:14px!important;font-weight:600!important;
+    border-radius:13px!important;background:var(--jd-fill)!important;border:1px solid var(--jd-rim)!important;gap:10px!important;
+    padding:7px 13px!important;
+  }
+  .jd-plan span {flex:1;overflow-wrap:anywhere}
+  .jd-plan i:first-child,.jd-link {color:var(--jd-gold)!important}
+  .jd-plan i:last-child .jd-icon,.jd-item>.jd-icon {width:16px!important;color:var(--jd-sub)}
+  .app-shell .jd-section {display:flex;align-items:center;gap:0;min-height:46px;margin:14px -9px 2px 0}
+  .app-shell .jd-section h2 {font-size:21px!important;flex:1;overflow-wrap:anywhere}
+  .app-shell .jd-section button {color:var(--jd-sub)!important}
+  .app-shell .jd-section button:is(.has-filter,[aria-expanded=true]) {color:var(--jd-gold)!important}
+  .jd-filter-info {display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--jd-sub)}
+  .app-shell :is(.jd-filter-info button,.jd-link) {color:var(--jd-gold)!important;font-size:13px!important;font-weight:600!important}
+  .app-shell .jl-date-head {
+    width:100%!important;justify-content:space-between!important;color:var(--jd-sub)!important;min-height:43px!important;
+    font-size:13px!important;border-bottom:1px solid var(--jd-line)!important;
+  }
+  .jl-date-head .jl-date-left {display:flex!important;flex-direction:row!important;gap:10px!important;align-items:center;flex-wrap:wrap}
+  .jl-date-left strong {font-size:13px!important;color:var(--jd-sub)!important}
+  .jl-date-left small {font-size:11px!important}
+  .jl-date-head[aria-expanded=true] :is(.jl-date-left small,.jl-date-right em) {display:none!important}
+  .app-shell .jl-trade-summary {
+    width:100%!important;justify-content:space-between!important;gap:13px!important;min-height:74px!important;
+    padding:11px 2px!important;border-bottom:1px solid var(--jd-line)!important;opacity:1!important;
+  }
+  .jl-trade-summary:disabled {pointer-events:none}
+  .jd-direction .jd-icon {width:20px!important;height:20px!important;stroke-width:2.6}
+  .app-shell .jl-trade-copy {display:grid!important;gap:4px!important;flex:1;min-width:0}
+  .app-shell :is(.jl-trade-meta,.jl-trade-title) {
+    display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left!important;
+  }
+  .app-shell .jl-trade-title {color:var(--jd-ink)!important;font-size:16px!important;font-weight:700!important}
+  .app-shell .jl-trade-meta,.app-shell .jl-trade-figure small,.jd-context,.jd-item small {font-size:13px!important;font-weight:400!important;color:var(--jd-sub)!important}
+  .app-shell .jl-trade-figure {max-width:43%;font-size:17px!important;overflow-wrap:anywhere;display:grid!important;gap:3px;text-align:right}
+  .jl-trade-figure strong {font-size:inherit!important;letter-spacing:-.02em}
+  .jl-trade-figure small {text-align:right}
+  .app-shell .jl-trade-row,.app-shell .jl-date-group {overflow:visible!important}
+  .jd-sheet .jl-trade-copy :is(.jl-trade-title,.jl-trade-meta) {white-space:normal!important;overflow-wrap:anywhere}
+  .jd-sheet .jl-trade-detail {display:block!important;padding:12px 0!important}
+  .app-shell .jl-empty-state:not([hidden]) {margin:20px 0!important;padding:25px 13px!important}
+
+
+  .app-shell .jd-sheet[open] {
+    display:flex!important;flex-direction:column;position:fixed!important;inset:auto 0 0!important;
+    margin:0 auto!important;padding:11px 18px calc(14px + var(--jd-safe))!important;
+    width:min(100%,680px)!important;max-width:100%!important;max-height:90dvh!important;
+    height:auto!important;overflow:hidden!important;box-sizing:border-box!important;
+    background:var(--jd-card),var(--jd-bg)!important;border:1px solid var(--jd-rim)!important;
+    border-radius:25px 25px 0 0!important;box-shadow:var(--jd-edge),0 -15px 35px #0003!important;
+    color:var(--jd-ink)!important;animation:jd-rise .22s ease-out;
+  }
+  body:has(.jd-sheet[open]) {overflow:hidden!important}
+  .jd-sheet::backdrop {background:rgba(1,6,14,.56);backdrop-filter:blur(2px)}
+  .jd-handle {width:42px;height:4px;background:var(--jd-rim);border-radius:9px;margin-inline:auto;flex:none}
+  .jd-sheet .jd-section {margin-top:8px;flex:none}
+  #jdScroll {overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  #jdScroll section {margin:0!important;padding:0!important;color:var(--jd-ink)!important;border:0!important;box-shadow:none!important;background:none!important}
+  #jdScroll h3 {margin:14px 0 4px!important;font-size:12px!important;letter-spacing:.06em!important}
+  .app-shell .jd-item {
+    width:100%!important;justify-content:flex-start!important;gap:13px!important;min-height:55px!important;
+    padding:10px 0!important;border-bottom:1px solid var(--jd-line)!important;font-weight:600!important;font-size:16px!important;
+  }
+  .app-shell .jd-item>i {
+    display:grid;place-items:center;width:39px;height:39px;flex:none;border-radius:12px;
+    color:var(--jd-gold);background:var(--jd-fill);border:1px solid var(--jd-rim);box-shadow:var(--jd-edge)
+  }
+  .app-shell .jd-item>.jd-icon {margin-left:auto}
+  .app-shell .jd-item small {display:block;margin-top:3px}
+  .app-shell .jd-item[aria-pressed=true] {color:var(--jd-gold)!important}
+  .jd-item[aria-pressed=true]>.jd-icon {display:none}
+  .jd-item[aria-pressed=true]::after {content:'✓';margin-left:auto}
+  .jd-context {margin-block:8px}
+  .app-shell :is(#notesSearchInput,#journalSearchInput) {
+    border-radius:14px!important;border:1px solid var(--jd-rim)!important;
+    background:var(--jd-fill)!important;color:var(--jd-ink)!important;
+    height:46px!important;padding:10px 13px!important;width:100%!important;box-sizing:border-box;
+    margin:10px 0!important;font-size:15px!important;
+  }
+  .app-shell .jd-tabs,.app-shell #jdCompliance {display:flex;align-items:stretch;gap:0}
+  .app-shell .jd-tabs,.app-shell .jp-seg,.app-shell .jp-subtabs-bar {
+    padding:3px!important;background:var(--jd-fill)!important;border:1px solid var(--jd-line)!important;
+    border-radius:14px!important;box-shadow:none!important;
+  }
+  .app-shell .jd-tabs button {flex:1 1 auto;font-size:13px!important;white-space:nowrap}
+  .app-shell :is(.jd-tabs button[aria-pressed=true],.jp-seg .jp-seg-btn.is-active,.jp-subtabs-bar [aria-selected=true]) {
+    background:var(--jd-wash)!important;color:var(--jd-gold)!important;border-radius:11px!important;
+    box-shadow:inset 0 0 0 1px #e2b97288,inset 0 2px 7px #e8b45d21!important;font-weight:700!important;
+  }
+  .app-shell #notesView .jd-section {margin-top:0}
+  #notesCount {color:var(--jd-sub);font-size:12px}
+  .app-shell .jl-note-row {padding:14px 2px!important;background:none!important;border-radius:0!important;border:0!important;border-bottom:1px solid var(--jd-line)!important;box-shadow:none!important}
+  .jd-kind {display:block;letter-spacing:.05em!important;margin-bottom:6px}
+  .app-shell .jl-note-title {font-size:16px!important;color:var(--jd-ink)!important}
+  .app-shell .jl-note-preview {color:var(--jd-sub)!important;line-height:1.55!important}
+  .app-shell .jl-note-row.is-open .jl-note-preview {display:block!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;max-height:none!important}
+  .app-shell .jl-disc-hero {margin-top:0!important;padding:16px!important}
+  .app-shell .jd-review {margin:14px 0;padding:15px 13px 0}
+  .jd-review h3 {font-size:17px!important}
+  .app-shell #jdCompliance {margin:15px 0 8px;border-bottom:1px solid var(--jd-line);padding-bottom:14px}
+  .app-shell .jd-score {flex:1;flex-direction:column;gap:4px;font-size:12px!important;color:var(--jd-sub)!important;text-align:center}
+  .jd-score strong {font-size:21px;color:var(--jd-ink)}
+  .app-shell .jd-score+.jd-score {border-left:1px solid var(--jd-line)!important}
+  .jd-review .jd-link {width:100%;justify-content:space-between!important}
+  .jd-review .jd-icon {width:16px!important}
+  .app-shell #journalNewHabitBtn {margin-left:auto!important}
+  .app-shell .jl-checklist-section>div:first-child {gap:6px;flex-wrap:wrap!important}
+  .app-shell #statisticsViewContent .jp-toolbar {padding:0!important;gap:8px!important}
+  .app-shell #statisticsViewContent .jp-meta-line {color:var(--jd-sub)!important}
+  .app-shell .jp-controls {display:flex!important;gap:6px!important;align-items:center!important;flex-wrap:wrap!important}
+  .app-shell .jp-controls .jp-seg:first-child {flex:1!important}
+  .app-shell .jp-controls .jp-seg-btn {min-height:36px!important;font-size:13px!important;min-width:32px!important;padding:5px!important}
+  .app-shell .jp-hero-equity {padding:14px!important;margin:0!important}
+  .app-shell .jp-kpi-strip {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1px!important;
+    border-radius:16px!important;border:1px solid var(--jd-line)!important;
+    background:var(--jd-line)!important;padding:0!important;overflow:hidden!important;
+  }
+  .app-shell .jp-kpi-cell {padding:12px!important;background:var(--jd-bg)!important;border:0!important;border-radius:0!important}
+  .app-shell .jp-kpi-label:after {content:' ›';color:var(--jd-gold)}
+  .app-shell .jp-kpi-label,.app-shell .jp-kpi-sub {color:var(--jd-sub)!important}
+  .app-shell [data-jd-stat]:active {opacity:.7}
+  .app-shell .jp-subtabs-bar [data-jp-subtab] {min-height:41px!important;font-size:13px!important}
+  .amyfx-module--journal :is(#journalSheetDialog,#mt5ScanDialog,#jHabitDialog,#itemDialog) {
+    color:var(--jd-ink)!important;background:var(--jd-card),var(--jd-bg)!important;
+    border:1px solid var(--jd-rim)!important;box-shadow:var(--jd-edge)!important;
+  }
+  .amyfx-module--journal :is(.jl-primary-btn,.jp-primary-btn) {border-radius:13px!important;min-height:43px!important}
+  .amyfx-module--journal .jl-sheet-form {padding-bottom:calc(16px + var(--jd-safe))!important}
+  .app-shell :is(.view-heading,.view-actions,.page-actions) {flex-wrap:wrap}
+  .app-shell :is(#libraryView,#mediaView) .card-grid {grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))!important}
+  .app-shell .jd-sheet .jd-item {display:flex!important;align-items:center!important;gap:13px!important}
+  .app-shell .jd-sheet .jd-item>i {width:39px!important;height:39px!important}
+  .app-shell .jd-sheet .jd-item span {text-align:left!important}
+  .app-shell .jd-plan {display:flex!important;align-items:center!important}
+  .app-shell .jp-pro-mount .jp-main,.app-shell .jp-pro-mount>div {min-width:0}
+  .app-shell .jp-pro-mount .jp-hero-equity,.app-shell .jp-pro-mount .jp-kpi-strip {margin-block:12px!important}
+  .app-shell .jl-trade-figure.is-flat {color:var(--jd-gold)!important}
+  .app-shell .jl-trade-figure .is-flat {color:var(--jd-gold)!important}
+  .app-shell .jd-section #jdPrevious:not([hidden]) {margin-left:-10px!important}
+  .app-shell .jl-note-row.is-open .jl-note-title {white-space:normal!important;overflow-wrap:anywhere}
+  .app-shell .jd-tabs button {min-height:42px!important}
+  .app-shell .jd-score {text-align:center!important}
+  .app-shell .jd-sheet [data-page=detail] .jl-trade-summary {padding:8px 0!important}
+  .amyfx-module--journal .app-shell [hidden],body.amyfx-module--journal.is-locked .app-shell {display:none!important}
+  @media (max-width:359px) {
+    .app-shell .jd-header {gap:0}
+    .jd-brand h1 {font-size:20px!important}
+    .app-shell .jd-header #jdAccount:not([hidden]) {font-size:13px!important;padding-inline:8px!important}
+    .app-shell .jd-tabs button {font-size:12px!important}
+    .app-shell .jl-trade-summary {gap:8px!important}
+    .app-shell .jl-trade-figure,.app-shell .jl-trade-title {font-size:15px!important}
+    .app-shell .jd-score {font-size:11px!important}
+    .app-shell .jp-subtabs-bar [data-jp-subtab] {font-size:12px!important;padding:4px!important}
+    .app-shell .amy-guard-cfg-btn {font-size:13px!important;gap:5px}
+  }
+  @media (max-height:500px) {
+    .app-shell .jd-header {position:static!important}
+    body:has(input:focus,textarea:focus) .app-shell .bottom-nav {display:none!important}
+  }
+  @keyframes jd-rise {from {transform:translateY(22px);opacity:.4}}
+  @keyframes jd-fade {from {opacity:.5}}
+  @media (prefers-reduced-motion:reduce) {
+    .app-shell * {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+}
+@layer journal {
+  .app-shell .jp-playbook-table {max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+  .app-shell .jp-pb-row {grid-template-columns:minmax(68px,1.5fr) 36px 40px 33px minmax(76px,1fr)!important;gap:4px;padding:10px 2px}
+  .jp-pb-name {min-width:0;flex-wrap:wrap;overflow-wrap:anywhere}
+  .app-shell .jp-pb-row .jp-num {white-space:normal!important;overflow-wrap:anywhere}
+  .app-shell :is(.jp-subtab-pane,.jp-ledger-section,.jp-split-grid,.jp-row-top,.jp-row-title) {min-width:0;overflow-wrap:anywhere}
+  .app-shell .jd-sheet .side-nav-button {box-shadow:none!important;border-radius:0!important}
+  .app-shell .jd-sheet .side-nav-button::before {display:none!important}
+  .app-shell .jd-item {font-weight:700!important}
+  .app-shell .jd-item small {margin-top:4px}
+  @media (max-width:359px) {
+    .app-shell .jd-daily #jdNet {font-size:23px}
+    .app-shell .jd-daily #jdClosed {font-size:12px}
+    .app-shell .jd-plan {font-size:13px!important}
+    .app-shell .jd-header #jdAccount:not([hidden]) {font-size:12px!important}
+    .app-shell .jd-sheet .jd-item {min-height:54px!important}
+    .app-shell .jp-pb-row {gap:2px}
+  }
+}

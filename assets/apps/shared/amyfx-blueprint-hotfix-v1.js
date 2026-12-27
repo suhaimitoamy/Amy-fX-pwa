@@ -440,12 +440,14 @@
     }
   }
 
-  let scheduled = false;
+  let repairTimer = null;
+  let hasRepairedOnce = false;
   function scheduleRepair() {
-    if (scheduled) return;
-    scheduled = true;
+    if (document.hidden || repairTimer) return;
     const run = () => {
-      scheduled = false;
+      repairTimer = null;
+      if (document.hidden) return;
+      hasRepairedOnce = true;
       installLayoutFixes();
       patchCanonicalContext();
       reconcileVaultReferences();
@@ -454,8 +456,13 @@
       patchLegacyJournalAssistant();
       repairJournalSummary();
     };
-    if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
-    else setTimeout(run, 0);
+    if (!hasRepairedOnce) {
+      repairTimer = typeof requestAnimationFrame === "function" ? requestAnimationFrame(run) : setTimeout(run, 0);
+      return;
+    }
+    repairTimer = setTimeout(() => {
+      repairTimer = typeof requestAnimationFrame === "function" ? requestAnimationFrame(run) : setTimeout(run, 0);
+    }, 300);
   }
 
   function boot() {

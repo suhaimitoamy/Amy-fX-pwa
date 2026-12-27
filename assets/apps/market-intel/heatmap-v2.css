@@ -1,7 +1,7 @@
 .dynamic-heat-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 10px}
-.dynamic-heat-summary>div{min-width:0;padding:10px 11px;border-radius:12px;background:#111;border:1px solid rgba(255,255,255,.06)}
-.dynamic-heat-summary small{display:block;color:#777;font-size:9px;font-weight:900;letter-spacing:.08em;margin-bottom:4px}
-.dynamic-heat-summary strong{display:block;color:#eee;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.dynamic-heat-summary>div{min-width:0;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1)}
+.dynamic-heat-summary small{display:block;color:#94a3b8;font-size:10px;font-weight:900;letter-spacing:.08em;margin-bottom:4px}
+.dynamic-heat-summary strong{display:block;color:#f1f5f9;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
 .dynamic-heatmap-canvas{display:flex!important;flex-direction:column;gap:0!important;padding:5px 0!important;overflow-y:auto!important;min-height:420px}
 .dynamic-heat-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.035);position:relative}
 .dynamic-heat-row:last-child{border-bottom:0}
@@ -12,7 +12,7 @@
 .dynamic-heat-price{text-align:right;font-family:'Courier New',monospace;min-width:0}
 .dynamic-heat-price strong{display:block;color:#9a9a9a;font-size:13px;line-height:1.15}
 .dynamic-heat-row.current .dynamic-heat-price strong{color:#e8c94b;text-shadow:0 0 7px rgba(212,175,55,.35)}
-.dynamic-heat-price small{display:block;color:#666;font-size:9px;margin-top:3px}
+.dynamic-heat-price small{display:block;color:#8b9bb0;font-size:10px;margin-top:3px}
 .dynamic-heat-price span{color:#d4af37;font-size:10px}
 .dynamic-heat-body{min-width:0}
 .dynamic-heat-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
@@ -23,9 +23,9 @@
 .dynamic-heat-row.support .dynamic-heat-track i{background:linear-gradient(90deg,rgba(34,197,94,.48),#22c55e);box-shadow:0 0 10px rgba(34,197,94,.25)}
 .dynamic-heat-row.mixed .dynamic-heat-track i{background:linear-gradient(90deg,rgba(168,85,247,.5),#a855f7)}
 .dynamic-heat-row.current .dynamic-heat-track i{background:linear-gradient(90deg,rgba(212,175,55,.35),#d4af37)}
-.dynamic-heat-detail{display:flex;justify-content:space-between;gap:8px;color:#727272;font-size:8px;margin-top:5px;line-height:1.25}
+.dynamic-heat-detail{display:flex;justify-content:space-between;gap:8px;color:#94a3b8;font-size:10px;margin-top:5px;line-height:1.25}
 .dynamic-heat-detail span:last-child{text-align:right}
-.heat-change{flex:0 0 auto;padding:2px 5px;border-radius:999px;font-size:8px;font-weight:950;letter-spacing:.03em}
+.heat-change{flex:0 0 auto;padding:2px 5px;border-radius:999px;font-size:10px;font-weight:950;letter-spacing:.03em}
 .heat-change.up{color:#4ade80;background:rgba(74,222,128,.1)}
 .heat-change.down{color:#f87171;background:rgba(248,113,113,.1)}
 .heat-change.shift{color:#c084fc;background:rgba(192,132,252,.1)}
@@ -35,10 +35,10 @@
 
 /* Heatmap Radar Enhancements: Toolbar, Scale Bar, Depth Bar Glow & Expanded Details */
 .heat-filter-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
-.heat-filter-btn{padding:7px 6px;border-radius:10px;background:#141414;border:1px solid rgba(255,255,255,.08);color:#aaa;font-size:9px;font-weight:850;cursor:pointer;text-align:center}
+.heat-filter-btn{min-height:42px;padding:10px 8px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;font-size:11px;font-weight:800;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center}
 .heat-filter-btn.active{background:rgba(212,175,55,.14);border-color:#d4af37;color:#e8c94b}
 
-.heat-scale-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:#0d0d0d;border:1px solid rgba(255,255,255,.04);margin-bottom:10px;font-size:8px;font-weight:850}
+.heat-scale-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:10px;background:#0d0d0d;border:1px solid rgba(255,255,255,.04);margin-bottom:10px;font-size:10px;font-weight:750}
 .scale-item.hot{color:#ef4444}
 .scale-item.med{color:#eab308}
 .scale-item.low{color:#888}
@@ -48,5 +48,5 @@
 .dynamic-heat-row.hot-spot .dynamic-heat-track i{box-shadow:0 0 12px rgba(239,68,68,.4)}
 .dynamic-heat-row.support.hot-spot .dynamic-heat-track i{box-shadow:0 0 12px rgba(34,197,94,.4)}
 
-.dynamic-heat-expanded{margin-top:6px;padding:7px 9px;border-radius:8px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.06);font-size:8px;color:#bbb;line-height:1.4}
+.dynamic-heat-expanded{margin-top:6px;padding:7px 9px;border-radius:8px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.09);font-size:11px;color:#cbd5e1;line-height:1.45}
 .dynamic-heat-expanded p{margin:0}

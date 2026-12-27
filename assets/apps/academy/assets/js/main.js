@@ -163,8 +163,10 @@
 
     // Insert before hamburger or at end of nav
     var hamburger = nav.querySelector('.hamburger');
-    if (hamburger) {
+    if (hamburger && hamburger.parentNode === nav) {
       nav.insertBefore(btn, hamburger);
+    } else if (hamburger && hamburger.parentNode) {
+      hamburger.parentNode.insertBefore(btn, hamburger);
     } else {
       nav.appendChild(btn);
     }
@@ -279,10 +281,14 @@
 
         try {
           var readSet = JSON.parse(localStorage.getItem('amy_read_topics') || '[]');
-          var folderMatch = url.match(/bagian-\d+[^/]+/);
+          var folderMatch = url.match(/(?:modul|bagian)-\d+[^/]*/i);
+          var folderName = folderMatch ? folderMatch[0] : '';
           if (folderMatch && readSet.indexOf(folderMatch[0]) === -1) {
             readSet.push(folderMatch[0]);
             localStorage.setItem('amy_read_topics', JSON.stringify(readSet));
+          }
+          if (window.Android && typeof window.Android.recordLastStudiedLesson === 'function') {
+            window.Android.recordLastStudiedLesson(title, url, folderName);
           }
         } catch(e) {}
       }
@@ -299,7 +305,7 @@
       var link = card.querySelector('a');
       if (!link) return;
       var href = link.getAttribute('href');
-      var folderMatch = href.match(/bagian-\d+[^/]+/);
+      var folderMatch = href.match(/(?:modul|bagian)-\d+[^/]*/i);
       if (folderMatch) {
         var folder = folderMatch[0];
         var badge = document.createElement('span');
@@ -335,12 +341,16 @@
     var pBar = document.getElementById('academyProgressBar');
     var pText = document.getElementById('academyProgressText');
     if (pBar && pText) {
-      var totalBagian = 35;
+      var totalBagian = (courseCards && courseCards.length) ? courseCards.length : 10;
       var count = Math.min(totalBagian, readSet.length);
       var pct = Math.min(100, Math.round((count / totalBagian) * 100));
       pBar.style.width = pct + '%';
-      pText.textContent = 'Menyelesaikan ' + count + ' dari ' + totalBagian + ' Pertemuan (' + pct + '%)';
+      pText.textContent = 'Menyelesaikan ' + count + ' dari ' + totalBagian + ' Modul (' + pct + '%)';
     }
+  }
+  if (typeof window !== 'undefined') {
+    window.updateCourseProgress = updateCourseProgress;
+    window.trackReadingProgress = trackReadingProgress;
   }
 
   function initAcademySearch() {
@@ -521,6 +531,10 @@ if (!window.amyHapticListenerAdded) {
     const x=(String(t||'')+' '+String(b||'')).toLowerCase();
     if(x.includes('scanner terhubung'))return 'scanner_connected';
     if(x.includes('amy fx aktif'))return 'scanner_alive';
+    if(x.includes('alarm harga')||x.includes('tes alarm')||x.includes('tes notifikasi'))return 'price_alarm';
+    if(x.includes('sentuh')||x.includes('disentuh')||x.includes('tp1')||x.includes('tp2')||x.includes('jebol sl')||x.includes('peluru utama'))return 'poi_signal';
+    if(x.includes('breaking news')||x.includes('berita'))return 'news_alert';
+    if(x.includes('tingkatkan skill')||x.includes('materi terakhir'))return 'learning_reminder';
     if(x.includes('liquidity sweep'))return 'liquidity_sweep';
     if(x.includes('ssl')||x.includes('bsl'))return 'bsl_ssl_touched';
     return 'amyfx_alert';
@@ -549,10 +563,12 @@ if (!window.amyHapticListenerAdded) {
     try{window.focus()}catch(e){}
   }
   function allow(t,b){
+    const knd=kind(t,b);
+    if(knd==='price_alarm'||knd==='poi_signal'||knd==='news_alert'||knd==='learning_reminder')return true;
     const n=now();
     const k=key(t,b);
 
-    if(n<muteUntil && kind(t,b)!=='scanner_alive')return false;
+    if(n<muteUntil && knd!=='scanner_alive')return false;
 
     const last=read();
     const prev=last[k]||0;
@@ -637,3 +653,53 @@ if (!window.amyHapticListenerAdded) {
   script.onerror=function(){window.__amyLearningBridgeLoaderV1=false;};
   document.head.appendChild(script);
 })();
+
+/* AMY_MASTERCLASS_PDF_BRIDGE */
+(function setupMasterclassPdfOpener() {
+  if (window.__amyMasterclassPdfOpenerLoaded) return;
+  window.__amyMasterclassPdfOpenerLoaded = true;
+
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('.open-masterclass-pdf-btn, [data-pdf-filename]');
+    if (!btn) return;
+    e.preventDefault();
+    var pdfName = btn.getAttribute('data-pdf-filename') || 'Amy FX Academy - Modul 01 [Fondasi Pasar].pdf';
+    if (window.Android && typeof window.Android.openPdfDocument === 'function') {
+      window.Android.openPdfDocument(pdfName);
+    } else if (window.Android && typeof window.Android.openPdf === 'function') {
+      window.Android.openPdf(pdfName);
+    } else {
+      window.open('/sdcard/Download/' + encodeURIComponent(pdfName), '_blank');
+    }
+  });
+})();
+
+/* AMY_LEGACY_HASH_TO_CHAPTER_REDIRECT */
+(function setupLegacyHashRedirect() {
+  if (typeof window === 'undefined' || !window.location || typeof window.location.hash !== 'string') return;
+  function checkAndRedirectHash() {
+    if (!window.location || typeof window.location.hash !== 'string') return;
+    var hash = window.location.hash.replace(/^#/, '').trim();
+    if (!hash || hash === 'top') return;
+    var pathname = String(window.location.pathname || '');
+    if (pathname.endsWith('/index.html') || pathname.endsWith('/')) {
+      if (typeof document !== 'undefined' && typeof document.querySelector === 'function') {
+        var targetLink = document.querySelector('a[href="' + hash + '.html"], a[href$="/' + hash + '.html"]');
+        if (targetLink && targetLink.getAttribute && targetLink.getAttribute('href') && typeof window.location.replace === 'function') {
+          window.location.replace(targetLink.getAttribute('href'));
+        }
+      }
+    }
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', checkAndRedirectHash, { once: true });
+    } else {
+      checkAndRedirectHash();
+    }
+  }
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('hashchange', checkAndRedirectHash);
+  }
+})();
+

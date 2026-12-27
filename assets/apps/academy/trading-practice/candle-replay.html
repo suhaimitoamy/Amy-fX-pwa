@@ -1,31 +1,793 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070b12"><title>Candle Replay — Trading Practice</title>
-<script src="../../shared/amyfx-theme-controller.js" data-amyfx-theme-controller="v1"></script><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="assets/css/practice.css"><script>const ROOT_PATH='../';</script><script src="../assets/js/auth.js"></script><script src="../assets/js/main.js" defer></script><!-- Amy FX PWA runtime overlay -->
+<html lang="id">
+<head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../../icons/amy-fx-180.png">
 <script src="../../../../platform-adapter.js"></script>
-<script src="../../../../pwa-live-price-bridge.js"></script>
 <script src="../../../../member-auth.js"></script>
-<script src="../../../../pwa-bootstrap.js"></script>
+<script src="../../../../pwa-live-price-bridge.js"></script>
 <script src="../../../../pwa-update-bridge.js"></script>
-<!-- /Amy FX PWA runtime overlay -->
+<script src="../../../../pwa-bootstrap.js"></script>
+<script src="../../../../pwa-market-reminders.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#070b12">
+  <title>Backtest Replay Lab — Amy FX</title>
+  <script src="../../shared/amyfx-theme-controller.js" data-amyfx-theme-controller="v1"></script>
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <link rel="stylesheet" href="assets/css/practice.css?v=498">
+  <link rel="stylesheet" href="assets/css/replay-lab.css">
+<link rel="stylesheet" href="../../shared/luxury-glass.css">
+<link rel="stylesheet" href="../../shared/luxury-study.css">
+  <link rel="stylesheet" href="assets/css/replay-map.css">
 </head>
-<body class="amyfx-module amyfx-module--academy practice-page"><script>requireLogin();</script>
-<header class="topbar hide-until-auth"><nav class="nav"><a class="brand" href="index.html" style="white-space:nowrap; display:inline-flex; align-items:center; gap:10px;"><span class="brand-mark" style="white-space:nowrap; width:auto; min-width:44px; height:38px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; font-weight:900; letter-spacing:0.04em;">AMY</span><span>Candle Replay</span></a><button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button><div class="navlinks" id="navlinks"><a href="../index.html">Academy</a><a href="index.html">Practice</a><a href="chart-analysis.html">Chart</a><a href="guided-practice.html">Guided</a><a href="#replayHistory">Riwayat</a></div></nav></header>
-<main class="container hide-until-auth">
-  <section class="practice-hero replay-heading"><div><div class="eyebrow">TRADING PRACTICE</div><h1>Candle Replay</h1></div><a class="btn" href="#replayHistory">Riwayat</a></section>
-  <div id="replayWorkspace">
-  <div class="practice-toolbar"><label>Data <select id="datasetSource" aria-label="Pilih pack historis"><option>Memuat…</option></select></label><label>Timeframe <select id="timeframe"><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select></label><label>Kecepatan <select id="speed"><option value="1500">0.5×</option><option value="900" selected>1×</option><option value="450">2×</option><option value="180">5×</option></select></label><details class="drawing-menu"><summary>Alat Gambar</summary><div class="drawing-menu-grid"><button type="button" data-drawing-tool="select">Pilih / Geser</button><button type="button" data-drawing-tool="trend">Trend</button><button type="button" data-drawing-tool="horizontal">Horizontal</button><button type="button" data-drawing-tool="horizontalRay">Ray</button><button type="button" data-drawing-tool="parallelChannel">Channel</button><button type="button" data-drawing-tool="fibonacci">Fibonacci</button><button type="button" data-drawing-tool="longPosition">Long</button><button type="button" data-drawing-tool="shortPosition">Short</button><button type="button" data-drawing-tool="priceRange">Rentang Harga</button><button type="button" data-drawing-tool="rectangle">Rectangle</button><button type="button" data-drawing-tool="arrow">Arrow</button><button type="button" data-drawing-tool="path">Path</button><button type="button" data-drawing-tool="circle">Circle</button><button type="button" data-drawing-tool="text">Text</button><button type="button" data-drawing-tool="note">Note</button><button type="button" data-drawing-tool="priceNote">Price Note</button><button type="button" id="finishDrawing">Gesture Chart</button><button type="button" id="undoDrawing">Urungkan</button><button type="button" id="deleteDrawing" class="danger-action" disabled>Hapus Terpilih</button><button type="button" id="clearDrawings" class="danger-action">Hapus Semua</button><span id="drawingStatus" class="drawing-menu-help" role="status" aria-live="polite">Gesture chart aktif.</span></div></details></div>
-  <div class="ohlc-strip"><span>Cursor<strong id="ohlcTime">—</strong></span><span>O<strong id="ohlcOpen">—</strong></span><span>H<strong id="ohlcHigh">—</strong></span><span>L<strong id="ohlcLow">—</strong></span><span>C<strong id="ohlcClose">—</strong></span><span>Terlihat<strong id="visibleCount">0 candle</strong></span></div>
-  <div class="practice-layout">
-    <section><div id="chart" class="practice-chart-shell"></div><div class="practice-panel" style="margin-top:12px"><input id="replaySlider" class="replay-slider" type="range" min="0" max="100" value="0" aria-label="Posisi replay"><div class="replay-controls" style="margin-top:10px"><button id="resetReplay">Awal</button><button id="previousCandle">−1</button><button id="nextCandle">+1</button><button id="nextFive">+5</button><button id="playPause">Putar</button></div><div id="replayStatus" class="practice-status">Menyiapkan replay…</div><details class="replay-source"><summary>Info data</summary><p id="sourceNote" class="source-note"></p></details></div></section>
-    <aside class="practice-side"><section class="practice-panel"><h2>Catat keputusan</h2><form id="tradeForm"><div class="practice-form-grid"><label class="practice-field">Keputusan<select name="bias"><option>WAIT</option><option>BUY</option><option>SELL</option></select></label><label class="practice-field">Entry<input name="entry" inputmode="decimal"></label><label class="practice-field">Stop Loss<input name="stopLoss" inputmode="decimal"></label><label class="practice-field">Take Profit<input name="takeProfit" inputmode="decimal"></label><label class="practice-field full">Catatan<textarea name="notes" placeholder="Alasan keputusan sebelum membuka candle berikutnya"></textarea></label></div><button id="tradeSubmit" class="practice-button" type="submit" disabled>Simpan keputusan</button></form><div id="decisionLockState" class="decision-lock-state" data-state="idle"><span>Belum dikunci</span><strong>Pilih posisi replay</strong></div><div id="tradeStatus" class="practice-status" role="status" aria-live="polite">Hasil mengikuti candle berikutnya.</div></section><section class="practice-panel"><a class="btn" href="chart-analysis.html">Kelola data historis →</a></section><details class="practice-panel"><summary>Panduan replay</summary><p>Ganti timeframe tidak memindahkan waktu di dalam pack aktif. +1 berarti satu candle timeframe aktif. Setup tersimpan lokal dan tidak dihitung sebagai strategi otomatis.</p></details></aside>
-  </div>
-  </div>
-  <section id="replayHistory" class="practice-panel replay-history" aria-labelledby="replayHistoryTitle">
-    <h2 id="replayHistoryTitle">Riwayat entry Candle Replay</h2>
-    <p>Keputusan tersimpan di perangkat ini. Hasil diperbarui sampai cursor yang sudah diputar; hasil tersimpan tetap ada saat mundur.</p>
-    <div id="replayHistoryStatus" class="practice-status" role="status" aria-live="polite">Memuat riwayat…</div>
-    <div id="replayHistoryRows" class="replay-history-list"></div>
-  </section>
-</main>
-<script src="vendor/lightweight-charts.standalone.production.js"></script><script src="assets/js/practice-core.js"></script><script src="assets/js/storage.js"></script><script src="assets/js/zip-reader.js"></script><script src="assets/js/data-provider.js"></script><script src="assets/js/replay-engine.js"></script><script src="assets/js/trade-engine.js"></script><script src="assets/js/drawing-core.js"></script><script src="assets/js/chart-engine.js"></script><script src="assets/js/practice-ui.js"></script><script src="assets/js/candle-replay.js"></script>
-</body></html>
+<body class="amyfx-module amyfx-module--backtest">
+  <header class="bt-header">
+    <div class="bt-header-inner">
+      <div class="bt-header-left">
+        <button type="button" id="btBackBtn" class="bt-back-btn" data-back-fallback="../../../index.html#beranda" aria-label="Kembali ke menu Backtest" title="Kembali">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <a class="bt-brand" href="index.html">
+          <span class="bt-brand-mark">A</span>
+          <span>Amy FX</span>
+          <span class="bt-brand-sub">Backtest</span>
+        </a>
+      </div>
+
+      <nav class="bt-nav" id="navlinks" aria-label="Navigasi Backtest Lab">
+        <a href="../../../index.html#beranda">Beranda</a>
+        <a href="candle-replay.html" class="is-active">Replay</a>
+        <a href="backtest-history.html">Performa</a>
+        <a href="guided-practice.html">Latihan</a>
+        <a href="../index.html">Tutorial</a>
+      </nav>
+
+      <div class="bt-header-actions">
+        <button type="button" id="themeToggleBtn" class="bt-btn-sm">Terang</button>
+        <button type="button" id="hamburger" class="bt-hamburger" aria-label="Buka menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="bt-container">
+    <!-- Pro Simulasi Account Bar (Synced with Profile Parameter Trading) -->
+    <section class="bt-account-bar" aria-label="Akun Simulasi Backtest">
+      <div class="bt-account-metrics">
+        <div class="bt-metric bt-metric--equity">
+          <span class="bt-metric-label">Ekuitas</span>
+          <span class="bt-metric-value is-gold" id="accEquity">—</span>
+        </div>
+        <div class="bt-metric">
+          <span class="bt-metric-label">Saldo</span>
+          <span class="bt-metric-value" id="accBalance">—</span>
+        </div>
+        <div class="bt-metric">
+          <span class="bt-metric-label">Float</span>
+          <span class="bt-metric-value" id="accFloating">—</span>
+        </div>
+        <div class="bt-metric">
+          <span class="bt-metric-label">Net R</span>
+          <span class="bt-metric-value" id="accNetR">+0.00R</span>
+        </div>
+        <div class="bt-metric">
+          <span class="bt-metric-label">Win Rate</span>
+          <span class="bt-metric-value" id="accWinRate">—</span>
+        </div>
+      </div>
+
+      <div class="bt-account-controls">
+        <select id="sessionSelect" class="bt-select" aria-label="Pilih Sesi Backtest"></select>
+        <button type="button" id="editSessionBtn" class="bt-btn-sm" title="Atur modal & risiko sesi aktif">Modal</button>
+        <button type="button" id="newSessionBtn" class="bt-btn-sm">+ Sesi</button>
+        <button type="button" id="resetSessionBtn" class="bt-btn-sm bt-btn-danger">Reset</button>
+        <div class="bt-seg" id="currencyToggle" role="group" aria-label="Mata Uang">
+          <button type="button" data-currency="IDR" class="is-active" aria-pressed="true">Rp</button>
+          <button type="button" data-currency="USD" aria-pressed="false">$</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="bt-replay-grid" id="replayGrid">
+      <!-- Left: TradingView-Style Replay Chart Workspace -->
+      <section class="bt-chart-stage tv-workspace" id="replayWorkspace">
+        <!-- Row 1: Unified Single-Row TradingView Top Bar -->
+        <div class="tv-top-bar">
+          <div class="bt-toolbar-group bt-source-group">
+            <select id="replaySourceSelect" class="bt-select bt-source-select" aria-label="Pilih Dataset Historis"></select>
+            <button type="button" id="openDataManager" class="bt-btn-sm bt-btn-primary">Cloud</button>
+            <details class="tv-pop-menu" id="tvIndicatorMenu">
+              <summary class="tv-view-btn" title="Indikator Teknikal (Zero Future Leak)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span>fx</span>
+              </summary>
+              <div class="tv-pop-panel tv-indicator-panel" id="tvIndicatorPanel">
+                <div class="tv-pop-title">Indikator &amp; Sesi (Nol Bocor Masa Depan)</div>
+                <label class="tv-check-row"><input type="checkbox" data-indicator="ema20"> <span class="tv-dot" style="background:#38bdf8"></span> EMA 20</label>
+                <label class="tv-check-row"><input type="checkbox" data-indicator="ema50"> <span class="tv-dot" style="background:#f59e0b"></span> EMA 50</label>
+                <label class="tv-check-row"><input type="checkbox" data-indicator="ema200"> <span class="tv-dot" style="background:#a855f7"></span> EMA 200</label>
+                <label class="tv-check-row"><input type="checkbox" data-indicator="vwap"> <span class="tv-dot" style="background:#f472b6"></span> VWAP Intraday</label>
+                <label class="tv-check-row"><input type="checkbox" data-indicator="bb"> <span class="tv-dot" style="background:#94a3b8"></span> Bollinger Bands (20, 2)</label>
+                <label class="tv-check-row"><input type="checkbox" data-indicator="sessions"> <span class="tv-dot" style="background:#2dd4bf"></span> Arsir Sesi (Asia / London / NY)</label>
+                <label class="tv-check-row"><input type="checkbox" id="indIctCheckbox"> <span class="tv-dot" style="background:#facc15"></span> Level ICT (PDH / PDL / Asia H-L)</label>
+              </div>
+            </details>
+
+            <details class="tv-pop-menu tv-unified-menu" id="tvUnifiedMenu">
+              <summary class="tv-view-btn" title="Menu Alat &amp; Tampilan Chart">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>Menu</span>
+              </summary>
+              <div class="tv-pop-panel tv-unified-panel" id="tvViewActions">
+                <div class="tv-pop-title">Tampilan &amp; Kontrol Replay</div>
+                <label class="tv-unified-style-row">
+                  <span>Gaya Grafik</span>
+                  <select id="chartStyleSelect" class="bt-select tv-style-select" aria-label="Tipe Grafik" title="Tipe Grafik">
+                    <option value="candles" selected>Candle</option>
+                    <option value="heikin">Heikin Ashi</option>
+                    <option value="hollow">Hollow</option>
+                    <option value="bars">Bar OHLC</option>
+                    <option value="line">Garis</option>
+                    <option value="area">Area</option>
+                  </select>
+                </label>
+                <div class="tv-unified-grid">
+                  <button type="button" id="replayCutBtn" class="tv-view-btn" aria-pressed="false" title="Potong Bar: pilih titik mulai Replay langsung di chart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="6" cy="6" r="3"></circle>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                      <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                      <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                    </svg>
+                    <span>Potong</span>
+                  </button>
+                  <button type="button" id="replayQuickTradeToggle" class="tv-view-btn" aria-pressed="false" title="Tampilkan tombol Instant BUY / SELL di atas chart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span>1-Klik</span>
+                  </button>
+                  <button type="button" id="replayIctToggle" class="tv-view-btn" aria-pressed="false" title="Tampilkan garis PDH/PDL dan Asia High/Low tanpa membocorkan masa depan">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="3" y1="6" x2="21" y2="6"></line>
+                      <line x1="3" y1="12" x2="21" y2="12" stroke-dasharray="3 3"></line>
+                      <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <span>ICT</span>
+                  </button>
+                  <button type="button" id="replayFollow" class="tv-view-btn" aria-pressed="true" title="Kembali mengikuti candle aktif (Cursor)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="7"></circle>
+                      <line x1="12" y1="2" x2="12" y2="5"></line>
+                      <line x1="12" y1="19" x2="12" y2="22"></line>
+                      <line x1="2" y1="12" x2="5" y2="12"></line>
+                      <line x1="19" y1="12" x2="22" y2="12"></line>
+                    </svg>
+                    <span>Cursor</span>
+                  </button>
+                  <button type="button" id="replaySplitToggle" class="tv-view-btn" aria-pressed="false" title="Tampilkan 2 Timeframe sinkron berdampingan (HTF + LTF)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <line x1="12" y1="4" x2="12" y2="20"></line>
+                    </svg>
+                    <span>Split 2 TF</span>
+                  </button>
+                  <button type="button" id="toggleOrderPanelBtn" class="tv-view-btn" aria-pressed="true" title="Tampilkan / Sembunyikan Panel Order agar ruang chart lebih lega">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <line x1="15" y1="4" x2="15" y2="20"></line>
+                    </svg>
+                    <span>Panel</span>
+                  </button>
+                  <button type="button" id="replaySnapshotBtn" class="tv-view-btn" title="Simpan Screenshot Chart (PNG)" aria-label="Simpan Screenshot Chart">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span class="tv-snap-label">Foto</span>
+                  </button>
+                  <button type="button" id="replayShortcutBtn" class="tv-view-btn" title="Pintasan Keyboard (?)" aria-label="Pintasan Keyboard">
+                    <span>? Pintasan</span>
+                  </button>
+                </div>
+              </div>
+            </details>
+
+            <button type="button" id="replayFullscreen" class="tv-view-btn tv-fs-btn" aria-pressed="false" aria-label="Buka layar penuh" title="Layar Penuh">
+              <svg class="tv-icon-expand" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <svg class="tv-icon-collapse" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 14 10 14 10 20"></polyline>
+                <polyline points="20 10 14 10 14 4"></polyline>
+                <line x1="14" y1="10" x2="21" y2="3"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <span class="tv-fs-label">Penuh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Timeframe Bar + Live OHLC Telemetry -->
+        <div class="tv-tf-row">
+          <div class="bt-seg bt-tf-seg" id="tfSegBar" role="group" aria-label="Timeframe">
+            <button type="button" data-tf="M1">M1</button>
+            <button type="button" data-tf="M5">M5</button>
+            <button type="button" data-tf="M15" class="is-active" aria-pressed="true">M15</button>
+            <button type="button" data-tf="M30">M30</button>
+            <button type="button" data-tf="H1">H1</button>
+            <button type="button" data-tf="H4">H4</button>
+            <button type="button" data-tf="D1">D1</button>
+          </div>
+
+          <div class="bt-ohlc-bar">
+            <div class="bt-ohlc-vals">
+              <span id="ohlcTime">—</span>
+              <span><b>O</b><span id="ohlcOpen">—</span></span>
+              <span><b>H</b><span id="ohlcHigh">—</span></span>
+              <span><b>L</b><span id="ohlcLow">—</span></span>
+              <span><b>C</b><span id="ohlcClose">—</span></span>
+            </div>
+            <div class="bt-ohlc-meta">
+              <span class="bt-tag bt-tag-be" id="replaySessionBadge">Session</span>
+              <span class="bt-source-badge" id="replaySourceBadge">Sample · Jan 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Chart Body: Single Drawing Tool Dock + Chart Canvas + Floating Pro Overlays -->
+        <div class="tv-chart-body" id="tvChartBody">
+          <div class="tv-tool-dock replay-drawing-actions" id="tvDrawingDock" role="toolbar" aria-label="Alat Gambar Chart">
+            <!-- practice-ui.js populates crisp SVG studio tool buttons + Magnet/Lock/Eye toggles here -->
+            <details class="drawing-menu" id="tvExtraToolsMenu">
+              <summary aria-label="Alat gambar lanjutan, objek dan gaya" title="Alat Lanjutan, Daftar Objek &amp; Gaya">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="1.5"></circle>
+                  <circle cx="12" cy="5" r="1.5"></circle>
+                  <circle cx="12" cy="19" r="1.5"></circle>
+                </svg>
+                <span class="tv-tool-label">Lainnya</span>
+              </summary>
+              <div class="drawing-menu-grid">
+                <div class="tv-menu-section-title">Alat Inti Scalper</div>
+                <button type="button" data-drawing-tool="fibonacci">Fibonacci</button>
+                <button type="button" data-drawing-tool="fibExtension">Fib Extension · 3 titik</button>
+                <button type="button" data-drawing-tool="horizontalRay">Sinar Horiz</button>
+                <button type="button" data-drawing-tool="vertical">Garis Vertikal</button>
+                <button type="button" data-drawing-tool="priceRange">Rentang Harga</button>
+                <button type="button" id="stayDrawingToggle" aria-pressed="false">Tetap Gambar</button>
+                <button type="button" id="undoDrawing">Undo</button>
+                <button type="button" id="redoDrawing">Redo</button>
+                <button type="button" id="deleteDrawing" disabled>Hapus</button>
+                <button type="button" id="clearDrawings">Bersihkan</button>
+                <button type="button" id="finishDrawing">Selesai</button>
+                <details class="tv-advanced-tools">
+                  <summary class="tv-advanced-summary">Alat Lanjutan (Jarang Dipakai)</summary>
+                  <div class="drawing-menu-grid tv-advanced-grid">
+                    <button type="button" data-drawing-tool="datePriceRange">Rentang Tgl/Hrg</button>
+                    <button type="button" data-drawing-tool="parallelChannel">Kanal Paralel</button>
+                    <button type="button" data-drawing-tool="arrow">Panah</button>
+                    <button type="button" data-drawing-tool="path">Kuas / Path</button>
+                    <button type="button" data-drawing-tool="circle">Lingkaran</button>
+                    <button type="button" data-drawing-tool="text">Teks</button>
+                    <button type="button" data-drawing-tool="note">Catatan</button>
+                    <button type="button" data-drawing-tool="priceNote">Label Harga</button>
+                  </div>
+                </details>
+                <div class="tv-obj-tree-wrap">
+                  <div class="tv-obj-tree-head">Daftar Objek (<span id="tvObjectCount">0</span>)</div>
+                  <div class="tv-obj-tree-list" id="tvObjectTreeList">
+                    <div class="tv-obj-tree-empty">Belum ada objek gambar.</div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="tv-canvas-stage">
+            <!-- Floating 1-Click Instant Order Strip (Toggleable via 1-Klik button) -->
+            <div class="tv-quick-trade-bar" id="tvQuickTradeBar" hidden>
+              <div class="tv-qt-main">
+                <button type="button" class="tv-qt-btn is-sell" id="qtSellBtn">
+                  <span class="tv-qt-dir">SELL</span>
+                  <strong class="tabular" id="qtBidPrice">—</strong>
+                </button>
+                <div class="tv-qt-mid">
+                  <span class="tv-qt-spread tabular" id="qtSpreadLabel">0.25</span>
+                  <input type="number" id="qtLotInput" class="tv-qt-lot tabular" value="0.10" step="0.01" min="0.01" max="50" aria-label="Lot 1-Klik">
+                </div>
+                <button type="button" class="tv-qt-btn is-buy" id="qtBuyBtn">
+                  <span class="tv-qt-dir">BUY</span>
+                  <strong class="tabular" id="qtAskPrice">—</strong>
+                </button>
+              </div>
+              <div class="tv-qt-sltp">
+                <label class="tv-qt-dist">
+                  <span>SL $</span>
+                  <input type="number" id="qtSlInput" class="tv-qt-mini tabular" value="5" step="0.5" min="0.5" max="200" aria-label="Jarak SL default ($)">
+                </label>
+                <label class="tv-qt-dist">
+                  <span>TP $</span>
+                  <input type="number" id="qtTpInput" class="tv-qt-mini tabular" value="10" step="0.5" min="0.5" max="500" aria-label="Jarak TP default ($)">
+                </label>
+              </div>
+            </div>
+
+            <!-- Auto-Pause / Trade Event Toast Banner -->
+            <div class="tv-event-toast" id="tvEventToast" role="status" aria-live="polite" hidden></div>
+
+            <!-- Right-Click Chart Context Menu -->
+            <div class="tv-context-menu" id="tvChartContextMenu" role="menu" hidden></div>
+
+            <!-- Floating Selected-Object Mini Toolbar (Color, Width, Dash, Duplicate, Send RR to Order, Delete) -->
+            <div class="tv-floating-obj-bar" id="tvFloatingObjBar" hidden role="toolbar" aria-label="Edit Objek Terpilih">
+              <div class="tv-obj-swatches" id="tvObjSwatches">
+                <button type="button" class="tv-swatch" data-swatch="#facc15" style="background:#facc15" aria-label="Warna Emas"></button>
+                <button type="button" class="tv-swatch" data-swatch="#2dd4bf" style="background:#2dd4bf" aria-label="Warna Hijau"></button>
+                <button type="button" class="tv-swatch" data-swatch="#fb7185" style="background:#fb7185" aria-label="Warna Merah"></button>
+                <button type="button" class="tv-swatch" data-swatch="#38bdf8" style="background:#38bdf8" aria-label="Warna Biru"></button>
+                <button type="button" class="tv-swatch" data-swatch="#a78bfa" style="background:#a78bfa" aria-label="Warna Ungu"></button>
+                <button type="button" class="tv-swatch" data-swatch="#f8fafc" style="background:#f8fafc" aria-label="Warna Putih"></button>
+              </div>
+              <select id="tvObjWidthSelect" class="tv-mini-select" aria-label="Ketebalan Garis" title="Ketebalan Garis">
+                <option value="1">1px</option>
+                <option value="2" selected>2px</option>
+                <option value="3">3px</option>
+                <option value="4">4px</option>
+              </select>
+              <select id="tvObjLineStyleSelect" class="tv-mini-select" aria-label="Pola Garis" title="Pola Garis">
+                <option value="solid" selected>Solid</option>
+                <option value="dashed">Putus</option>
+                <option value="dotted">Titik</option>
+              </select>
+              <button type="button" id="tvObjDuplicateBtn" class="tv-mini-action" title="Duplikat (Ctrl+D)">Duplikat</button>
+              <button type="button" id="tvObjSendOrderBtn" class="tv-mini-action is-accent" hidden title="Salin Entry, SL &amp; TP dari proyeksi R:R ke tiket Order">Kirim ke Order</button>
+              <button type="button" id="tvObjDeleteBtn" class="tv-mini-action is-danger" title="Hapus (Del)">Hapus</button>
+            </div>
+
+            <div class="tv-charts-grid" id="tvChartsGrid">
+              <div id="chart" class="practice-chart-shell"></div>
+              <div class="tv-secondary-pane" id="secondaryChartPane" hidden>
+                <div class="tv-secondary-head">
+                  <div class="bt-seg bt-tf-seg-sm" id="tfSecondaryBar" role="group" aria-label="Timeframe Panel Kedua">
+                    <button type="button" data-tf2="M1">M1</button>
+                    <button type="button" data-tf2="M5">M5</button>
+                    <button type="button" data-tf2="M15">M15</button>
+                    <button type="button" data-tf2="M30">M30</button>
+                    <button type="button" data-tf2="H1" class="is-active" aria-pressed="true">H1</button>
+                    <button type="button" data-tf2="H4">H4</button>
+                    <button type="button" data-tf2="D1">D1</button>
+                  </div>
+                  <div class="tv-secondary-meta">
+                    <span class="tabular tv-secondary-close" id="ohlc2Close">—</span>
+                    <button type="button" id="closeSplitBtn" class="tv-secondary-close-btn" title="Tutup Split 2 TF" aria-label="Tutup Split 2 TF">×</button>
+                  </div>
+                </div>
+                <div id="chartSecondary" class="practice-chart-shell tv-chart-secondary"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panes" id="labPanes" hidden>
+          <div><select id="labTf3" class="bt-select" aria-label="Grafik ketiga"></select><div id="labChart3" class="practice-chart-shell"></div></div>
+          <div><select id="labTf4" class="bt-select" aria-label="Grafik keempat"></select><div id="labChart4" class="practice-chart-shell"></div></div>
+        </div>
+        <!-- Timeline Progress Scrubber + Scale Modes (%, Log, Auto) -->
+        <div class="tv-scrubber-row" id="replayScrubberRow">
+          <span class="tv-scrub-counter tabular" id="replayBarCounter">Bar — / —</span>
+          <input type="range" id="replayScrubber" class="tv-scrubber" min="0" max="100" value="0" step="1" aria-label="Geser posisi timeline replay">
+          <div class="tv-scale-group" role="group" aria-label="Mode Skala Harga">
+            <button type="button" class="tv-scale-btn" data-scale-mode="percent" aria-pressed="false" title="Skala Persentase (%)">%</button>
+            <button type="button" class="tv-scale-btn" data-scale-mode="log" aria-pressed="false" title="Skala Logaritmik">Log</button>
+            <button type="button" class="tv-scale-btn is-active" id="scaleAutoBtn" title="Reset Skala Otomatis (Auto)">Auto</button>
+          </div>
+        </div>
+
+        <!-- Unified Bottom Playback & Killzone Transport Dock -->
+        <div class="bt-playback-bar">
+          <div class="bt-playback-controls">
+            <button type="button" class="bt-btn-sm" id="replayResetStartBtn" title="Kembali ke awal sesi Replay">⏮</button>
+            <button type="button" class="bt-btn-sm" data-step="-5">-5</button>
+            <button type="button" class="bt-btn-sm" data-step="-1">-1</button>
+            <button type="button" id="playToggle" class="bt-btn-sm bt-btn-primary">Putar</button>
+            <button type="button" class="bt-btn-sm" data-step="1">+1</button>
+            <button type="button" class="bt-btn-sm" data-step="5">+5</button>
+            <button type="button" class="bt-btn-sm" data-step="20">+20</button>
+            <select id="speedSelect" class="bt-select bt-speed-select" aria-label="Kecepatan Putar">
+              <option value="2800">0.25×</option>
+              <option value="1800">0.3x</option>
+              <option value="1400">0.5×</option>
+              <option value="700" selected>1x</option>
+              <option value="350">2×</option>
+              <option value="233">3×</option>
+              <option value="140">5×</option>
+              <option value="70">10×</option>
+              <option value="35">20×</option>
+            </select>
+            <select id="stepTfSelect" class="bt-select bt-speed-select tv-step-select" aria-label="Langkah Intra-Bar" title="Langkah Replay (Intra-Bar Sub-TF)">
+              <option value="AUTO" selected>Langkah: Bar</option>
+              <option value="M1">Langkah: 1m</option>
+              <option value="M5">Langkah: 5m</option>
+              <option value="M15">Langkah: 15m</option>
+            </select>
+            <button type="button" id="autoPauseToggle" class="bt-btn-sm tv-autopause-btn is-active" aria-pressed="true" title="Jeda otomatis saat order ter-fill atau kena SL/TP">Auto-Pause</button>
+          </div>
+
+          <div class="bt-killzone-group">
+            <button type="button" class="bt-btn-sm" id="replayRandomBtn" title="Loncat ke candle acak (Latihan Blind Backtest)">Acak</button>
+            <button type="button" class="bt-btn-sm" data-killzone="Asia">Asia</button>
+            <button type="button" class="bt-btn-sm" data-killzone="London">London</button>
+            <button type="button" class="bt-btn-sm" data-killzone="New York">NY</button>
+            <details class="bt-jump-pop">
+              <summary class="bt-btn-sm">Tgl</summary>
+              <div class="bt-jump-pop-body">
+                <input type="datetime-local" id="jumpDateInput" class="bt-input" aria-label="Loncat ke tanggal WITA" title="WITA">
+                <button type="button" id="jumpDateBtn" class="bt-btn-sm bt-btn-primary">Loncat</button>
+              </div>
+            </details>
+            <button type="button" id="bookmarkMomentBtn" class="bt-btn-sm" title="Bookmark momen candle ini" aria-label="Simpan bookmark momen ini">★</button>
+            <details class="bt-jump-pop bt-bm-pop" id="bookmarkDrawer">
+              <summary class="bt-btn-sm" title="Daftar Bookmark">BM (<span id="bookmarkCount">0</span>)</summary>
+              <div class="bt-bm-body" id="bookmarkList"></div>
+            </details>
+          </div>
+        </div>
+
+        <section class="lab-panel" aria-label="Mapping replay">
+          <div class="lab-row"><span id="labStep"></span>
+            <label><input id="labBlind" type="checkbox"> Sembunyikan tanggal</label>
+            <button class="bt-btn-sm" id="labRandom">Acak buta</button>
+          </div>
+          <div id="mapHeadline">Menunggu candle…</div>
+          <div class="rm-content">
+            <div id="mapDetail"></div>
+            <details class="rm-layers">
+              <summary>Layer chart</summary>
+              <label>Batas ERL dan equilibrium<input type="checkbox" data-rm-layer="edges" checked></label>
+              <label>Premium dan discount<input type="checkbox" data-rm-layer="shade" checked></label>
+              <label>Order Block dan FVG<input type="checkbox" data-rm-layer="zones" checked></label>
+              <label>Breaker dan IFVG<input type="checkbox" data-rm-layer="inverse" checked></label>
+              <label>BOS, MSS dan sweep<input type="checkbox" data-rm-layer="events" checked></label>
+              <label>Likuiditas minor<input type="checkbox" data-rm-layer="minor"></label>
+              <label>Level sesi dan hari lalu<input type="checkbox" data-rm-layer="sessions"></label>
+            </details>
+            <div class="lab-row"><label><input id="mapOverlay" type="checkbox"> Level Mapping</label>
+              <button class="bt-btn-sm" id="mapCopy" disabled>Salin ke tiket Market</button>
+            </div>
+            <small>Simulasi memakai candle tertutup. Kalender berita historis tidak diperiksa. Harga tiket mengikuti cursor.</small>
+          </div>
+          <details>
+            <summary>Grafik, indikator dan alat gambar</summary>
+            <div class="lab-row">
+              <label><input id="labFour" type="checkbox"> Empat grafik</label>
+              <label><input type="checkbox" id="labSync" checked> Salin gambar utama</label>
+              <label>Warna <select class="bt-select" id="labColor"><option value="classic">Hijau / merah</option><option value="ice">Biru / jingga</option><option value="mono">Abu-abu</option></select></label>
+              <label>Lebar <select class="bt-select" id="labSize"><option value="0">Otomatis</option><option value="5">Rapat</option><option value="10">Sedang</option><option value="16">Lebar</option></select></label>
+            </div>
+            <div id="labIndicators"></div>
+            <div id="labVolume" class="lab-output"></div>
+            <div class="lab-row">
+              <input class="bt-input" id="labName" maxlength="32" placeholder="Nama grup / gaya" aria-label="Nama grup atau gaya">
+              <button class="bt-btn-sm" data-lab="add">Masukkan ke grup</button>
+              <button class="bt-btn-sm" data-lab="visible">Tampil / sembunyi</button>
+              <button class="bt-btn-sm" data-lab="locked">Kunci / buka</button>
+              <button class="bt-btn-sm" data-lab="save">Simpan gaya</button>
+              <button class="bt-btn-sm" data-lab="apply">Pakai gaya</button>
+            </div>
+            <small id="labFeedback">Pilih objek di grafik utama dan beri nama grup atau gaya.</small>
+          </details>
+          <details>
+            <summary>Biaya simulasi dan tantangan</summary>
+            <div class="lab-row">
+              <label>Komisi USD / lot pulang pergi <input type="number" id="labFee" min="0" step="0.1" value="0"></label>
+              <label>Pengali slippage Market <input type="number" id="labSlip" min="0" step="0.1" value="1"></label>
+              <label><input type="checkbox" id="labDynamic"> Spread simulasi $0,20 / $0,45 saat volatil</label>
+              <label>Batas DD (R) <input id="labDD" type="number" min="0.1" step="0.1" value="5"></label>
+            </div>
+            <div id="mapReview" class="lab-output"></div>
+            <small>20 posisi pertama sesi pada pack ini. Pembanding membuka Market 1 lot dengan biaya yang sama saat keputusan trader mendapat konfirmasi Mapping. Hanya pasangan selesai dihitung. Satuan R mengikuti risiko masing-masing.</small>
+          </details>
+          <small id="labRewind" hidden>Mundur ke riwayat. Mengubah posisi akan mengganti tindakan berikutnya pada posisi tersebut. Posisi lama tanpa rekaman lengkap dapat disembunyikan.</small>
+        </section>
+        <div id="nextMonthBanner" class="bt-next-month-bar" hidden>
+          <span id="nextMonthText">Akhir bulan tercapai</span>
+          <button type="button" id="loadNextMonthBtn" class="bt-btn-sm bt-btn-primary">Lanjut Bulan Berikutnya</button>
+        </div>
+
+        <div class="bt-status-foot">
+          <span id="replayStatus">Memuat data…</span>
+          <span id="drawingStatus">Gesture aktif</span>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Active Positions & Order Ticket -->
+      <aside class="bt-side-stack" id="replaySideStack">
+        <!-- Active Open Positions Management -->
+        <section class="bt-card">
+          <div class="bt-card-head">
+            <h2 class="bt-card-title">Posisi Aktif</h2>
+            <span class="bt-tag bt-tag-open" id="openPositionsCount">0</span>
+          </div>
+          <div id="activePositionsList" class="bt-pos-list">
+            <div class="bt-empty-inline">Belum ada posisi aktif.</div>
+          </div>
+        </section>
+
+        <!-- Order Execution Ticket -->
+        <section class="bt-card">
+          <div class="bt-card-head">
+            <h2 class="bt-card-title">Order</h2>
+            <span class="bt-meta-hint" id="riskProfileHint">Risiko 1%</span>
+          </div>
+
+          <form id="tradeForm" autocomplete="off" novalidate>
+            <input type="hidden" name="bias" value="BUY">
+            <input type="hidden" name="orderType" value="MARKET">
+
+            <div class="bt-form-grid">
+              <div class="bt-field">
+                <label>Arah</label>
+                <div class="bt-seg bt-seg-full" id="biasSeg" role="group" aria-label="Arah">
+                  <button type="button" data-bias="BUY" class="is-buy is-active">BUY</button>
+                  <button type="button" data-bias="SELL" class="is-sell">SELL</button>
+                  <button type="button" data-bias="WAIT">WAIT</button>
+                </div>
+              </div>
+
+              <div class="bt-field">
+                <label>Tipe</label>
+                <div class="bt-seg bt-seg-full" id="orderTypeSeg" role="group" aria-label="Tipe Order">
+                  <button type="button" data-order-type="MARKET" class="is-active">Market</button>
+                  <button type="button" data-order-type="LIMIT">Limit</button>
+                  <button type="button" data-order-type="STOP">Stop</button>
+                  <button type="button" data-order-type="STOP_LIMIT">Stop Limit</button>
+                </div>
+              </div>
+
+              <label class="bt-field" id="labTriggerField" hidden>Pemicu stop
+                <input id="labTrigger" type="number" step="0.01" class="bt-input" placeholder="Limit di bar berikutnya">
+              </label>
+              <label class="bt-field">TP1 opsional · 50%
+                <input id="labTp1" type="number" step="0.01" class="bt-input" placeholder="Min. 0,02 lot">
+              </label>
+              <div class="bt-field">
+                <label>
+                  <span>Entry</span>
+                  <button type="button" class="bt-mini-chip" data-tap-target="entry" aria-pressed="false">Tap</button>
+                </label>
+                <input type="number" step="0.01" name="entry" class="bt-input tabular" placeholder="2640.00">
+              </div>
+
+              <div class="bt-field">
+                <label>
+                  <span>Lot</span>
+                  <button type="button" id="autoLotBtn" class="bt-mini-chip">Auto</button>
+                </label>
+                <input type="number" step="0.01" min="0.01" max="50" name="lot" class="bt-input tabular" value="0.10">
+              </div>
+
+              <div class="bt-field">
+                <label>
+                  <span>SL</span>
+                  <button type="button" class="bt-mini-chip" data-tap-target="stopLoss" aria-pressed="false">Tap</button>
+                </label>
+                <input type="number" step="0.01" name="stopLoss" class="bt-input tabular" placeholder="2635.00">
+              </div>
+
+              <div class="bt-field">
+                <label>
+                  <span>TP</span>
+                  <span class="bt-quick-links">
+                    <button type="button" id="quickRr2" class="bt-mini-chip">1:2</button>
+                    <button type="button" id="quickRr3" class="bt-mini-chip">1:3</button>
+                    <button type="button" class="bt-mini-chip" data-tap-target="takeProfit" aria-pressed="false">Tap</button>
+                  </span>
+                </label>
+                <input type="number" step="0.01" name="takeProfit" class="bt-input tabular" placeholder="2650.00">
+              </div>
+
+              <div class="bt-field is-full">
+                <label for="setupTypeSelect">Setup ICT</label>
+                <select id="setupTypeSelect" name="setupType" class="bt-select">
+                  <option value="Auto">Auto</option>
+                  <option value="FVG">FVG</option>
+                  <option value="Order Block">Order Block</option>
+                  <option value="Liquidity Sweep">Liquidity Sweep</option>
+                  <option value="BOS / MSS">BOS / MSS</option>
+                  <option value="IFVG">IFVG</option>
+                  <option value="Turtle Soup">Turtle Soup</option>
+                </select>
+              </div>
+
+              <div class="bt-field is-full">
+                <label for="tradeNotes">Catatan</label>
+                <textarea id="tradeNotes" name="notes" class="bt-textarea bt-textarea-compact" rows="1" placeholder="Catatan setup (opsional)"></textarea>
+              </div>
+            </div>
+
+            <div class="bt-order-summary">
+              <strong id="orderRrPreview" class="tabular">R:R —</strong>
+              <span id="orderRiskPreview" class="tabular bt-meta-hint">—</span>
+            </div>
+
+            <button type="submit" id="tradeSubmit" class="bt-btn bt-btn-primary bt-btn-block">Eksekusi Order</button>
+            <p id="tradeStatus" class="bt-status-line" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Current Session Recent Trades (Collapsible Drawer) -->
+    <details class="bt-card bt-section bt-history-drawer" id="historyDrawer" open>
+      <summary class="bt-card-head bt-drawer-summary">
+        <div class="bt-drawer-title">
+          <h2 class="bt-card-title">Riwayat Sesi</h2>
+          <span class="bt-meta-hint tabular" id="historyDrawerCount">0 trade</span>
+        </div>
+        <div class="bt-drawer-actions">
+          <a href="backtest-history.html" class="bt-btn-sm">Analitik →</a>
+          <span class="bt-drawer-caret" aria-hidden="true">▾</span>
+        </div>
+      </summary>
+      <div class="bt-table-wrap">
+        <table class="bt-table">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Order</th>
+              <th>Harga</th>
+              <th>Setup</th>
+              <th>Status</th>
+              <th class="num">Hasil</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="replayTradesBody">
+            <tr><td colspan="7"><div class="bt-empty-inline">Memuat riwayat…</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <!-- Unified Cloud Library (2019–2026) & Local ZIP/CSV/JSON Data Manager Dialog -->
+  <dialog id="dataManagerDialog" class="bt-dialog" aria-labelledby="dataManagerTitle">
+    <div class="bt-dialog-head">
+      <h2 id="dataManagerTitle">Data Cloud XAU/USD</h2>
+      <button type="button" id="closeDataManager" class="bt-btn-sm">Tutup</button>
+    </div>
+    <div class="bt-dialog-body">
+      <div class="bt-dialog-block">
+        <h3>Unduh Cloud (2019–2026)</h3>
+        <div class="bt-dialog-row">
+          <select id="cloudYearSelect" class="bt-select" aria-label="Tahun Cloud"></select>
+          <select id="cloudMonthSelect" class="bt-select" aria-label="Bulan Cloud"></select>
+          <button type="button" id="cloudInstallBtn" class="bt-btn bt-btn-primary">Pasang</button>
+        </div>
+        <p id="cloudInstallStatus" class="bt-status-line" role="status" aria-live="polite">Memuat katalog…</p>
+      </div>
+
+      <div class="bt-dialog-block">
+        <h3>Impor Lokal (ZIP / CSV / JSON)</h3>
+        <div class="bt-dialog-row">
+          <input type="file" id="datasetFile" class="bt-input bt-file-input" accept=".zip,.csv,.json" multiple>
+          <select id="importTimeframe" class="bt-select bt-tf-import" aria-label="Timeframe Impor">
+            <option value="M1" selected>M1</option>
+            <option value="M5">M5</option>
+            <option value="M15">M15</option>
+            <option value="H1">H1</option>
+          </select>
+          <button type="button" id="importButton" class="bt-btn">Impor</button>
+        </div>
+        <p id="importStatus" class="bt-status-line" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="bt-dialog-block">
+        <div class="bt-card-head bt-card-head-tight">
+          <h3>Pack Terpasang</h3>
+          <span id="packSummary" class="bt-meta-hint">0 pack</span>
+        </div>
+        <div id="packLibrary" class="bt-pack-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Create / Edit Backtest Session Dialog -->
+  <dialog id="sessionDialog" class="bt-dialog bt-dialog-sm" aria-labelledby="sessionDialogTitle">
+    <div class="bt-dialog-head">
+      <h2 id="sessionDialogTitle">Sesi Baru</h2>
+      <button type="button" id="closeSessionDialog" class="bt-btn-sm">Tutup</button>
+    </div>
+    <div class="bt-dialog-body">
+      <form id="newSessionForm">
+        <div class="bt-form-grid">
+          <div class="bt-field is-full" id="sessionNameField">
+            <label for="sessionNameInput">Nama Sesi</label>
+            <input type="text" id="sessionNameInput" name="sessionName" class="bt-input" placeholder="NY Killzone Jan 2025" required>
+          </div>
+          <div class="bt-field">
+            <label for="sessionBalInput" id="sessionBalLabel">Modal ($)</label>
+            <input type="number" id="sessionBalInput" name="sessionBalance" class="bt-input tabular" min="10" step="any" value="5000" required>
+          </div>
+          <div class="bt-field">
+            <label for="sessionRiskInput">Risiko (%)</label>
+            <input type="number" id="sessionRiskInput" name="sessionRisk" class="bt-input tabular" min="0.1" max="25" step="0.1" value="1" required>
+          </div>
+        </div>
+        <button type="submit" id="sessionSubmitBtn" class="bt-btn bt-btn-primary bt-btn-block">Simpan Sesi</button>
+        <p id="sessionDialogStatus" class="bt-status-line" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Keyboard Shortcuts Cheat-Sheet Dialog -->
+  <dialog id="shortcutHelpDialog" class="bt-dialog bt-dialog-sm" aria-labelledby="shortcutHelpTitle">
+    <div class="bt-dialog-head">
+      <h2 id="shortcutHelpTitle">Pintasan Keyboard Replay</h2>
+      <button type="button" id="closeShortcutHelp" class="bt-btn-sm">Tutup</button>
+    </div>
+    <div class="bt-dialog-body">
+      <div class="tv-shortcut-grid">
+        <div><kbd>Spasi</kbd><span>Putar / Jeda Replay</span></div>
+        <div><kbd>Shift + →</kbd><span>Maju +1 Candle</span></div>
+        <div><kbd>Shift + ←</kbd><span>Mundur -1 Candle</span></div>
+        <div><kbd>Alt + H</kbd><span>Garis Horizontal</span></div>
+        <div><kbd>Alt + T</kbd><span>Garis Tren (Trendline)</span></div>
+        <div><kbd>Alt + V</kbd><span>Garis Vertikal</span></div>
+        <div><kbd>Alt + F</kbd><span>Fibonacci Retracement</span></div>
+        <div><kbd>Alt + R</kbd><span>Kotak Zona (FVG / OB)</span></div>
+        <div><kbd>M</kbd><span>Pengukur (Ruler Pips &amp; Bar)</span></div>
+        <div><kbd>Alt + M</kbd><span>Ganti Magnet OHLC</span></div>
+        <div><kbd>Ctrl + Z / Shift+Z</kbd><span>Undo / Redo Gambar</span></div>
+        <div><kbd>Ctrl + D</kbd><span>Duplikat Objek Terpilih</span></div>
+        <div><kbd>Del / Esc</kbd><span>Hapus Objek / Batal Alat</span></div>
+        <div><kbd>P</kbd><span>Tampilkan / Sembunyikan Panel Order</span></div>
+        <div><kbd>Klik Kanan</kbd><span>Menu Order Cepat &amp; Potong Bar di Chart</span></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="vendor/lightweight-charts.standalone.production.js"></script>
+  <script src="../../shared/opencharts-plugins.js"></script>
+  <script src="assets/js/zip-reader.js"></script>
+  <script src="assets/js/practice-core.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/data-provider.js"></script>
+  <script src="assets/js/drawing-core.js"></script>
+  <script src="assets/js/replay-indicators.js"></script>
+  <link rel="stylesheet" href="assets/css/indicator-studio.css">
+<script src="assets/js/indicator-studio.js"></script>
+<script src="assets/js/chart-engine.js?v=498"></script>
+  <script src="assets/js/replay-engine.js"></script>
+  <script src="assets/js/trade-engine.js"></script>
+  <script src="assets/js/practice-analytics.js"></script>
+  <script src="assets/js/practice-ui.js"></script>
+  <script src="assets/js/cloud-library-ui.js"></script>
+  <script src="../../shared/trader-insights-engine.js"></script>
+  <script src="assets/js/replay-metrics.js"></script>
+  <script src="assets/js/replay-map-ui.js"></script>
+  <script src="assets/js/replay-lab.js"></script>
+  <script src="assets/js/replay-views.js"></script>
+  <script src="assets/js/studio-tools.js"></script>
+  <script src="assets/js/studio.js"></script>
+  <script src="assets/js/candle-replay.js?v=498"></script>
+</body>
+</html>

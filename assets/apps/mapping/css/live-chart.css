@@ -1,0 +1,136 @@
+@layer live {
+  body.lv-active > .cockpit-header,.lv-active #app > .ict-dashboard-scroll,
+  .lv-active #amy-local-fab,.lv-active #lm-structure,.lv-active [data-r=transfer],
+  .lv-active #gold-chart-workspace [hidden],.lv-active #chart-layers-label,
+  .lv-active .lv-focus .rs-nav,.lv-active .lv-focus .lv-ribbon {display:none!important}
+  .lv-active #app,.lv-active #gold-chart-workspace {
+    box-sizing:border-box!important;position:fixed!important;inset:0!important;
+    width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;
+    padding:0!important;margin:0!important;overflow:hidden!important;
+    border:none!important;border-radius:0!important;box-shadow:none!important;
+    transform:none!important;backdrop-filter:none!important;background:var(--surface)!important;
+  }
+  .lv-active #app {
+    --surface:#0b111a;--ink:#f3f5fc;--weak:#aab3c4;--edge:#273140;--chip:#ffffff0e;
+    --panel:#171f2c;--accent:#f4d396;--solid:#f6cf87;--up:#32d2b7;--down:#ff7575;
+    display:block!important;z-index:20!important;color-scheme:dark;
+  }
+  html[data-amyfx-theme=light] .lv-active #app {
+    --surface:#fff;--ink:#142134;--weak:#526073;--edge:#dae1eb;--chip:#1d30470b;--panel:#f7f9fc;
+    --accent:#87510c;--up:#067e66;--down:#c1334a;color-scheme:light;
+  }
+  .lv-active #gold-chart-workspace {
+    display:grid!important;grid-template-rows:auto minmax(0,1fr) auto auto!important;
+    grid-template-columns:minmax(0,1fr)!important;gap:0!important;
+    color:var(--ink)!important;font:14px/1.4 Inter,system-ui,sans-serif!important;font-variant-numeric:tabular-nums;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;
+  }
+  .lv-active #gold-chart-workspace * {box-sizing:border-box}
+  .lv-active #gold-chart-workspace button {touch-action:manipulation;cursor:pointer;letter-spacing:0!important;text-transform:none!important}
+  .lv-active #gold-chart-workspace button:disabled {opacity:.35!important}
+  .lv-active #gold-chart-workspace button:active {background-color:var(--chip)!important}
+  .lv-active #gold-chart-workspace [data-move] {touch-action:none}
+  .lv-active .rs-header {padding:3px 5px 3px 1px;border-bottom:1px solid var(--edge);min-height:64px}
+  .lv-active .rs-header button {width:43px!important;height:44px!important;flex:none!important;position:static!important;transform:none!important}
+  .lv-active .rs-header button svg {width:21px!important;height:21px!important}
+  .lv-active .lv-pair {flex:1;min-width:0;line-height:1.5}
+  .lv-pair>div {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .lv-pair>div:first-child {font-weight:700;font-size:clamp(13px,4.25vw,18px);letter-spacing:-.035em}
+  .lv-pair i {vertical-align:-2px;display:inline-block;width:.94em;height:.94em;border-radius:50%;margin-right:6px;
+    background:linear-gradient(130deg,#fee4a9,#b7863e 65%,#7c4d19);box-shadow:inset 0 0 0 1px #ffda8b88}
+  .lv-pair i:before {content:'';display:block;margin:42% 20%;height:15%;background:#ffedbd;border-radius:4px;transform:skewX(-22deg)}
+  .lv-ticker {display:flex;align-items:center;gap:6px;font-size:clamp(10px,3.1vw,14px);letter-spacing:-.025em}
+  .lv-active #chart-price {color:var(--ink)!important;font:600 1.1em/1.5 Inter,system-ui,sans-serif!important;letter-spacing:0!important}
+  .lv-active #app :is([data-dir="1"],[data-tone="BUY"]) {color:var(--up)!important}
+  .lv-active #app :is([data-dir="-1"],[data-tone="SELL"]) {color:var(--down)!important}
+  #lv-feed {border:1px solid currentColor;border-radius:6px;padding:1px 5px;line-height:1.4;color:var(--accent);font-size:10px;font-weight:600}
+  #lv-feed.live {color:var(--up)}
+  #lv-feed.live:before {content:'';display:inline-block;width:5px;height:5px;background:currentColor;border-radius:50%;margin:0 4px 1px 0}
+  .lv-active .gold-chart-stage,.lv-active #chart {
+    position:relative!important;display:block!important;grid-row:2;min-height:0!important;max-height:none!important;
+    height:100%!important;width:100%!important;overflow:hidden!important;border-radius:0!important;
+    border:0!important;margin:0!important;padding:0!important;box-shadow:none!important;background:var(--surface)!important;
+    touch-action:none;isolation:isolate;
+  }
+  .lv-active #chart :is(.practice-chart-canvas,.ict-overlay) {position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+  .lv-active .practice-chart-canvas {z-index:0}
+  .lv-active #chart .ict-overlay {z-index:2!important;pointer-events:none}
+  .lv-active #chart .practice-chart-overlay {position:absolute!important;left:0!important;top:0!important;z-index:3;pointer-events:none;user-select:none}
+  .lv-active .practice-drawing-editor {position:absolute;z-index:20;left:5%!important;top:20%!important;width:90%;padding:12px;background:var(--panel);border:1px solid var(--edge);border-radius:14px}
+  .lv-active .practice-drawing-editor :is(input,textarea,button) {background:var(--chip);color:var(--ink);padding:10px;max-width:100%}
+  .lv-active #chart-ohlc-hud {position:absolute!important;top:6px!important;left:6px!important;right:auto!important;display:flex!important;
+    width:fit-content!important;max-width:calc(100% - 14px)!important;gap:4px!important;flex-wrap:wrap!important;pointer-events:none;
+    background:color-mix(in srgb,var(--surface) 85%,transparent)!important;border:1px solid var(--edge)!important;border-radius:8px!important;
+    z-index:12!important;padding:4px!important;font-size:10px!important;color:var(--ink)!important}
+  .lv-active #chart-ohlc-hud .ohlc-range {display:none!important}
+  #lv-empty,#lv-message {position:absolute;z-index:19;left:50%;transform:translateX(-50%);top:40%;text-align:center;color:var(--weak);pointer-events:none}
+  #lv-message {top:18%;padding:10px;background:var(--panel);border-radius:10px;font-size:13px}
+  .lv-ribbon {display:flex;align-items:center;justify-content:space-between;gap:8px;grid-row:3;padding:0 14px 0 12px;min-height:46px;border-top:1px solid var(--edge)}
+  .lv-ribbon button {display:flex!important;align-items:center;flex:1;gap:7px;padding:0!important;background:none!important;border:none!important;
+    box-shadow:none!important;color:var(--accent)!important;min-width:0!important;min-height:44px!important;font:500 13px Inter,system-ui,sans-serif!important}
+  .lv-ribbon svg {flex:none;width:18px;height:18px}
+  .lv-ribbon svg:last-child {width:15px;color:var(--weak)}
+  #lv-state {font-size:12px;color:var(--ink);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .lv-active #chart-candle-countdown {color:var(--weak)!important;font:500 11px ui-monospace,monospace!important;background:none!important;padding:0!important;white-space:nowrap}
+  .lv-active #chart-candle-countdown.is-urgent {color:var(--down)!important}
+  .lv-active .rs-nav {padding-inline:max(6px,calc(50% - 300px));min-height:54px}
+  .lv-active .rs-nav button {flex:1;max-width:none!important;min-width:0!important}
+  .lv-active .rs-nav [data-r=tf] {border:0!important;gap:2px!important;color:var(--accent)!important}
+  .lv-active .rs-nav [data-r=tf] svg {width:14px!important}
+  .lv-active #btn-chart-draw[aria-pressed=true] {color:var(--accent)!important;background:var(--chip)!important}
+  .lv-active .rs-sheet {background:var(--panel);background:color-mix(in srgb,var(--panel) 96%,transparent);border-color:var(--edge);color:var(--ink);overflow:hidden}
+  .lv-active .rs-title h2 {font:700 21px/1.3 Inter,system-ui,sans-serif!important;margin:0!important}
+  .lv-active .rs-body {overflow-x:hidden!important;touch-action:pan-y}
+  .lv-active .rs-pane p,.lv-active .rs-pane small {color:var(--weak)!important;line-height:1.5!important}
+  .lv-active .rs-pane h3 {color:var(--accent)!important;letter-spacing:.015em;margin:16px 0 4px;font:650 13px/1.5 Inter,system-ui,sans-serif}
+  .lv-active .lv-tabs,.lv-active .gold-tf-seg {display:flex!important;gap:3px!important;width:100%!important;min-width:0!important;
+    padding:3px!important;background:var(--chip)!important;margin:0!important;border-radius:12px!important;border:0!important}
+  .lv-active .gold-tf-seg {background:none!important;padding:0!important}
+  .lv-active .gold-tf-seg select {display:none!important}
+  .lv-active :is(.lv-tabs,.gold-tf-seg) button {flex:1!important;color:var(--weak)!important;min-height:40px!important;
+    background:none!important;box-shadow:none!important;font:600 14px Inter,system-ui,sans-serif!important;
+    border-radius:9px!important;border:none!important;padding:0!important}
+  .lv-active :is(.lv-tabs,.gold-tf-seg) button[aria-pressed=true] {background:var(--edge)!important;color:var(--ink)!important}
+  .lv-active .gold-tf-seg button[aria-pressed=true] {color:var(--accent)!important}
+  .lv-intro {padding:9px 0 12px}
+  .lv-intro>div {display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:700;margin:5px 0}
+  .lv-intro>div>span:last-child {font-size:14px;color:var(--weak)}
+  .lv-active .lv-note {color:var(--weak);font-size:13px;line-height:1.5;padding:8px 0}
+  .lv-active .lv-intro p,.lv-active #lv-read p {font-size:13px!important;margin:4px 0!important}
+  .lv-active .lv-row,.lv-active .lv-zone {display:flex!important;width:100%!important;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 0!important;font:500 13px/1.5 Inter,system-ui,sans-serif!important;color:var(--weak)!important;
+    border:none!important;border-bottom:1px solid var(--edge)!important;border-radius:0!important;box-shadow:none!important;background:none!important;text-align:left}
+  .lv-row strong,.lv-zone strong {color:var(--ink);text-align:right;font-weight:600}
+  .lv-meter {height:5px;border-radius:8px;margin:13px 4px 6px;background:linear-gradient(90deg,#32d2b780 49.7%,var(--weak) 50%,#fc828681 50.3%)}
+  .lv-meter i {display:block;position:relative;top:-4px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:2px solid var(--panel);transform:translateX(-50%)}
+  .lv-zone small,#lv-read>small {display:block;margin-top:5px}
+  .lv-active .lv-zone[aria-pressed=true] {background:var(--chip)!important}
+  .lv-active .lv-more>button {position:static!important;display:flex!important;align-items:center!important;justify-content:start!important;gap:12px!important;width:100%!important;
+    border:0!important;border-bottom:1px solid var(--edge)!important;border-radius:0!important;padding:0 4px!important;min-height:48px!important;
+    background:none!important;color:var(--ink)!important;box-shadow:none!important;font:500 15px Inter,system-ui,sans-serif!important}
+  .lv-active .lv-more>button svg {width:20px!important;height:20px!important}
+  .lv-active .lv-more #chart-auto-price span {display:inline!important}
+  .lv-active #source,.lv-active #chart-error {font-size:12px!important;color:var(--weak)!important}
+  .lv-active #chart-layer-popover {display:block!important;position:static!important;max-height:none!important;overflow:visible!important;
+    margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;width:100%!important;transform:none!important}
+  .lv-active .chart-layer-popover-title {display:none!important}
+  .lv-active .chart-layer-grid {display:block!important}
+  .lv-active .chart-layer-item {display:flex!important;align-items:center!important;justify-content:space-between!important;flex-direction:row-reverse;
+    color:var(--ink)!important;min-height:46px!important;background:none!important;padding:0!important;border:0!important;border-bottom:1px solid var(--edge)!important;font-size:14px!important}
+  .lv-active .nav-decision {padding:8px 0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+  .lv-active .nav-decision #map-story {color:var(--ink)!important;font:600 16px/1.5 Inter,system-ui,sans-serif!important;margin:6px 0!important}
+  @media(max-width:360px){
+    .lv-active .rs-header button {width:38px!important;padding:0 6px!important}
+    .lv-active .lv-ticker {gap:4px;font-size:10px}
+    .lv-active #lv-feed {font-size:9px;padding:1px 3px}
+    .lv-ribbon {padding-inline:8px;gap:4px}
+    .lv-ribbon button {gap:4px;font-size:12px!important}
+  }
+  @media(max-height:500px){
+    .lv-active .rs-header {min-height:43px;padding-block:0}
+    .lv-active .lv-pair {display:flex;gap:14px;align-items:center}
+    .lv-active .lv-pair>div:first-child {font-size:14px}
+    .lv-active .rs-nav,.lv-active .lv-ribbon {min-height:40px}
+    .lv-active .rs-sheet {max-height:96%}
+  }
+}

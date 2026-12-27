@@ -54,16 +54,31 @@
   }
 
   function cleanTitle() {
-    var heading = document.querySelector('.article h1, .article-layout h1, main h1');
+    var heading = document.querySelector('.article h1, .article-layout h1, .hero-card h1, .lesson-content h1, .ml-lesson-title-box h1, main h1, h1');
     var title = heading && heading.textContent ? heading.textContent.trim() : '';
     if (title) return title;
-    return String(document.title || 'Materi Trading').replace(/\s+[—|-]\s+Tutorial Trading.*$/i, '').trim();
+    return String(document.title || 'Materi Trading')
+      .replace(/\s+[—|-]\s+Tutorial Trading.*$/i, '')
+      .replace(/\s+[—|-]\s+Amy FX Academy.*$/i, '')
+      .trim();
   }
 
   function sectionLabel(path) {
     var eyebrow = document.querySelector('.article .eyebrow, .article-layout .eyebrow, .lesson-content .eyebrow');
     if (eyebrow && eyebrow.textContent.trim()) return eyebrow.textContent.trim();
     if (/^backtest-learning\/lesson\.html\?lesson=\d{2}$/i.test(String(path || ''))) return 'ICT Berbasis Backtest';
+    var matchLevel = String(path || '').match(/belajar\/level-(\d+)/i);
+    if (matchLevel) {
+      var backLink = document.querySelector('.ml-back-link');
+      if (backLink && backLink.textContent.trim()) return backLink.textContent.trim().replace(/\s+/g, ' ');
+      return 'Level ' + matchLevel[1] + ' — Fondasi Bertahap';
+    }
+    var matchModul = String(path || '').match(/modul-(\d+)/i);
+    if (matchModul) {
+      var badge = document.querySelector('.badge');
+      if (badge && badge.textContent.trim()) return badge.textContent.trim();
+      return 'Modul ' + matchModul[1] + ' — Tematik Terpadu';
+    }
     var match = String(path || '').match(/bagian-(\d+)-([^/]+)/i);
     if (!match) return 'Amy FX Academy';
     return 'Bagian ' + match[1] + ' — ' + match[2].replace(/-/g, ' ');
@@ -71,8 +86,11 @@
 
   function isLessonPage(path) {
     if (/^backtest-learning\/lesson\.html\?lesson=\d{2}$/i.test(String(path || ''))) return true;
-    if (!/bagian-\d+[^/]+\/.+\.html$/i.test(String(path || ''))) return false;
-    return Boolean(document.querySelector('.article, .article-layout'));
+    if (/(?:belajar\/level-\d+|bagian-\d+[^/]+|modul-\d+[^/]*)\/.+\.html$/i.test(String(path || ''))) {
+      if (/index\.html$/i.test(path) && /^belajar\//i.test(path)) return false;
+      return Boolean(document.querySelector('.article, .article-layout, .hero-card, .course-card, .lesson-content, .ml-container, main'));
+    }
+    return false;
   }
 
   function currentHeading() {
@@ -90,7 +108,7 @@
     return Math.max(0, Math.min(100, Math.round((window.scrollY / height) * 100)));
   }
 
-  function saveLessonPosition() {
+  function saveLessonPosition(force) {
     var path = relativePath(location.href);
     if (!isLessonPage(path)) return;
     var previous = readJson(LAST_KEY, {});
@@ -107,12 +125,12 @@
       progress: progress,
       headingIndex: heading ? heading.index : null,
       headingText: heading ? heading.text : null,
-      namespace: /^backtest-learning\//i.test(path) ? 'ict-backtest' : 'academy-main',
+      namespace: /^backtest-learning\//i.test(path) ? 'ict-backtest' : (/^belajar\//i.test(path) ? 'micro-learning' : (/^modul-/i.test(path) ? 'modul-tematik' : 'academy-main')),
       status: priorPosition.completed || progress >= 95 ? 'completed' : (progress > 0 ? 'reading' : 'unread'),
       completed: Boolean(priorPosition.completed || progress >= 95),
       updatedAt: Date.now()
     };
-    if (previous.path === path && previous.updatedAt && Date.now() - previous.updatedAt < 250 && previous.scrollY === record.scrollY) return;
+    if (!force && previous.path === path && previous.updatedAt && Date.now() - previous.updatedAt < 250 && previous.scrollY === record.scrollY) return;
     writeJson(LAST_KEY, record);
 
     positions[path] = { scrollY: record.scrollY, progress: record.progress, headingIndex: record.headingIndex, completed: record.completed, status: record.status, namespace: record.namespace, updatedAt: record.updatedAt };
@@ -176,19 +194,21 @@
   }
 
   function resumeCardHtml(last, history) {
-    var recent = history.filter(function (item) { return item && item.path !== last.path; }).slice(0, 3);
-    var recentHtml = recent.length
-      ? '<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border)"><strong style="display:block;margin-bottom:8px">Riwayat baca terbaru</strong>' + recent.map(function (item) {
-          return '<a class="chapter-row" style="margin-top:8px" href="' + absolutePath(item.path) + '"><span><strong>' + escapeHtml(item.title) + '</strong><br><small>' + escapeHtml(item.section) + ' · ' + Number(item.progress || 0) + '%</small></span><span>→</span></a>';
-        }).join('') + '</div>'
-      : '';
-    return '<div class="course-card" style="padding:24px;background:var(--accent-soft);border-color:var(--accent)">' +
-      '<div class="num" style="color:var(--accent)">TERAKHIR DIBACA</div>' +
-      '<h3 style="margin:8px 0;font-size:18px">' + escapeHtml(last.title) + '</h3>' +
-      '<p style="margin:0 0 4px">' + escapeHtml(last.section) + '</p>' +
-      '<small style="display:block;color:var(--muted)">Posisi ' + Number(last.progress || 0) + '% · ' + escapeHtml(formatTime(last.updatedAt)) + (last.headingText ? ' · ' + escapeHtml(last.headingText) : '') + '</small>' +
-      '<a class="btn primary" href="' + absolutePath(last.path) + '" style="margin-top:14px;width:fit-content">Lanjutkan dari posisi terakhir →</a>' +
-      recentHtml + '</div>';
+    var progressText = Number(last.progress || 0) > 0 ? ' · ' + Number(last.progress || 0) + '%' : '';
+    return '<div class="course-card" style="padding:10px 14px;background:rgba(212,168,50,0.08);border:1px solid rgba(212,168,50,0.35);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;">' +
+      '<div style="min-width:0;flex:1;">' +
+        '<div class="num" style="color:var(--gold,#d4a832);font-size:9.5px;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:2px;">' +
+          'TERAKHIR DIBACA' + escapeHtml(progressText) +
+        '</div>' +
+        '<h3 style="margin:0;font-size:13.5px;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;">' +
+          escapeHtml(last.title) +
+        '</h3>' +
+        (last.section ? '<div style="font-size:11px;color:var(--muted,#94a3b8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;">' + escapeHtml(last.section) + '</div>' : '') +
+      '</div>' +
+      '<a class="btn primary sm" href="' + absolutePath(last.path) + '" aria-label="Lanjutkan dari posisi terakhir" title="Lanjutkan dari posisi terakhir" style="font-weight:700;font-size:11.5px;padding:6px 14px;border-radius:8px;white-space:nowrap;flex-shrink:0;">' +
+        'Lanjut →' +
+      '</a>' +
+    '</div>';
   }
 
   function escapeHtml(value) {
@@ -215,7 +235,7 @@
     if (!host) return;
     container = document.createElement('div');
     container.id = 'lanjutBelajarContainer';
-    container.style.margin = '0 0 32px';
+    container.style.margin = '0 0 16px';
     container.innerHTML = resumeCardHtml(last, history);
     if (hero) hero.insertAdjacentElement('afterend', container);
     else host.insertAdjacentElement('afterbegin', container);
@@ -230,7 +250,7 @@
   }
 
   function markCompleted(path) {
-    saveLessonPosition();
+    saveLessonPosition(true);
     var resolved = path || relativePath(location.href);
     var positions = readJson(POSITION_KEY, {});
     var current = Object.assign({}, positions[resolved] || {}, {
@@ -247,6 +267,15 @@
     writeJson(HISTORY_KEY, history);
     var last = readJson(LAST_KEY, null);
     if (last && last.path === resolved) writeJson(LAST_KEY, Object.assign({}, last, current));
+    try {
+      var title = (last && last.title) || cleanTitle();
+      var sec = (last && last.section) || sectionLabel(resolved);
+      if (window.AmyLearningReminder && typeof window.AmyLearningReminder.recordLesson === 'function') {
+        window.AmyLearningReminder.recordLesson(title, absolutePath(resolved), sec);
+      } else if (window.Android && typeof window.Android.recordLastStudiedLesson === 'function') {
+        window.Android.recordLastStudiedLesson(title, absolutePath(resolved), sec);
+      }
+    } catch (_) {}
     document.dispatchEvent(new CustomEvent('amy:reading-progress-changed', { detail: { path: resolved, record: current } }));
     return current;
   }

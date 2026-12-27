@@ -235,7 +235,7 @@
     Array.from(document.querySelectorAll('.muted,small,span,div')).forEach(el=>{
       if(!leaf(el))return;
       const tx=el.textContent.trim();
-      if(/^(WITA|WITA) \d{2}:\d{2}(:\d{2})?$/.test(tx)){
+      if(/^(WITA|WIB) \d{2}:\d{2}(:\d{2})?$/.test(tx)){
         el.textContent='WITA '+witaTime();
         el.setAttribute('data-amyfx-wita-clock','1');
       }

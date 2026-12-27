@@ -7,7 +7,7 @@
 (function() {
   'use strict';
 
-  let currentBias = 'BUY';
+  let currentBias = 'NEUTRAL';
   let userExplicitBias = false;
   let initialized = false;
 
@@ -63,23 +63,23 @@
 
   // Live price resolver
   function getLivePrice(ctx, candles) {
-    if (ctx?.amy?.assistant?.plan?.entry && Number(ctx.amy.assistant.plan.entry) > 0) {
-      return Number(ctx.amy.assistant.plan.entry);
+    if (typeof window !== 'undefined' && window.amyfxCurrentPrice && Number(window.amyfxCurrentPrice) > 0) {
+      return Number(window.amyfxCurrentPrice);
     }
-    if (ctx?.primary?.entry && Number(ctx.primary.entry) > 0) {
-      return Number(ctx.primary.entry);
+    const chartPriceEl = typeof document !== 'undefined' ? document.getElementById('chart-price') : null;
+    if (chartPriceEl) {
+      const p = parseFloat(chartPriceEl.textContent.replace(/[^0-9.]/g, ''));
+      if (Number.isFinite(p) && p > 0) return p;
     }
     if (candles?.length) {
       const last = candles.at(-1);
       if (last?.close && Number(last.close) > 0) return Number(last.close);
     }
-    if (typeof window !== 'undefined' && window.amyfxCurrentPrice && Number(window.amyfxCurrentPrice) > 0) {
-      return Number(window.amyfxCurrentPrice);
+    if (ctx?.amy?.assistant?.plan?.entry && Number(ctx.amy.assistant.plan.entry) > 0) {
+      return Number(ctx.amy.assistant.plan.entry);
     }
-    const chartPriceEl = document.getElementById('chart-price');
-    if (chartPriceEl) {
-      const p = parseFloat(chartPriceEl.textContent.replace(/[^0-9.]/g, ''));
-      if (Number.isFinite(p) && p > 0) return p;
+    if (ctx?.primary?.entry && Number(ctx.primary.entry) > 0) {
+      return Number(ctx.primary.entry);
     }
     return 2650.0;
   }
@@ -149,12 +149,15 @@
   function resolveExecutionLevels(ctx, bias, livePrice, atr) {
     const ast = ctx?.amy?.assistant || null;
     const plan = ast?.plan || ctx?.amy?.plan || null;
+    const planSide = String(plan?.side || plan?.direction || (plan?.signalType > 0 ? 'BUY' : (plan?.signalType < 0 ? 'SELL' : ''))).toUpperCase();
+    const matchesBias = bias === 'NEUTRAL' || !planSide || planSide === bias;
 
-    if (plan && plan.entry && plan.sl) {
+    if (plan && plan.entry && plan.sl && matchesBias) {
       const entry = Number(plan.entry);
       const sl = Number(plan.sl);
-      const tp1 = Number(plan.tp1 || (bias === 'BUY' ? entry + 7.0 : entry - 7.0));
-      const tp2 = Number(plan.tp2 || (bias === 'BUY' ? entry + 12.0 : entry - 12.0));
+      const effSide = planSide || (sl > entry ? 'SELL' : 'BUY');
+      const tp1 = Number(plan.tp1 || (effSide === 'BUY' ? entry + 7.0 : entry - 7.0));
+      const tp2 = Number(plan.tp2 || (effSide === 'BUY' ? entry + 12.0 : entry - 12.0));
       const slBuf = Math.max(0.5, Math.abs(entry - sl));
       const tpTarget = Math.max(0.5, Math.abs(tp1 - entry));
       const beLock = plan.rr1 ? `+${Number(plan.rr1).toFixed(1)} R Lock` : '+1.0 R Lock';
@@ -172,18 +175,21 @@
       };
     }
 
-    // Fallback to Primary scenario if available
-    if (ctx?.primary?.entry && ctx?.primary?.stopLoss) {
+    // Fallback to Primary scenario if available and matches bias
+    const primSide = String(ctx?.primary?.side || ctx?.primary?.direction || (ctx?.primary?.stopLoss && ctx?.primary?.entry ? (Number(ctx.primary.stopLoss) > Number(ctx.primary.entry) ? 'SELL' : 'BUY') : '')).toUpperCase();
+    const primMatches = bias === 'NEUTRAL' || !primSide || primSide === bias;
+    if (ctx?.primary?.entry && ctx?.primary?.stopLoss && primMatches) {
       const entry = Number(ctx.primary.entry);
       const sl = Number(ctx.primary.stopLoss);
-      const tp1 = Number(ctx.primary.target || (bias === 'BUY' ? entry + 7.15 : entry - 7.15));
+      const effSide = primSide || (sl > entry ? 'SELL' : 'BUY');
+      const tp1 = Number(ctx.primary.target || (effSide === 'BUY' ? entry + 7.15 : entry - 7.15));
       const slBuf = Math.max(0.5, Math.abs(entry - sl));
       const tpTarget = Math.max(0.5, Math.abs(tp1 - entry));
       return {
         entry,
         sl,
         tp1,
-        tp2: bias === 'BUY' ? entry + (tpTarget * 1.6) : entry - (tpTarget * 1.6),
+        tp2: effSide === 'BUY' ? entry + (tpTarget * 1.6) : entry - (tpTarget * 1.6),
         slBuf,
         tpTarget,
         beLock: '+1.0 R Lock',
@@ -196,6 +202,19 @@
     const entry = livePrice;
     const slBuf = Number(Math.max(3.5, atr * 1.2).toFixed(2));
     const tpTarget = Number(Math.max(5.5, slBuf * 1.6).toFixed(2));
+    if (bias === 'NEUTRAL') {
+      return {
+        entry,
+        sl: null,
+        tp1: null,
+        tp2: null,
+        slBuf,
+        tpTarget,
+        beLock: '—',
+        isSyncedWithAssistant: false,
+        signalName: null
+      };
+    }
     const sl = bias === 'BUY' ? (entry - slBuf) : (entry + slBuf);
     const tp1 = bias === 'BUY' ? (entry + tpTarget) : (entry - tpTarget);
     const tp2 = bias === 'BUY' ? (entry + tpTarget * 1.6) : (entry - tpTarget * 1.6);
@@ -223,6 +242,7 @@
     const newsStatus = String(news?.status || 'SAFE').toUpperCase();
     const newsNote = news?.note || news?.title || '';
     const isPullback = Boolean(ctx?.amy?.assistant?.isPullback || ctx?.amy?.assistant?.plan?.isPullback);
+    const isNeutralBias = bias !== 'BUY' && bias !== 'SELL';
 
     // Base Confluence Score (0 - 100)
     let confScore = 50;
@@ -232,23 +252,32 @@
       confScore = ctx.amy.entry.score;
     }
 
-    // Apply toggles: Sweep & Deep OTE
+    // Apply toggles: Sweep & Deep OTE (21%–38% BUY, 62%–79% SELL)
     if (options.sweepChecked) {
       const hasSweep = Boolean(ctx?.m5?.sweep || ctx?.amy?.entry?.sweep || ctx?.m1?.sweep);
       if (hasSweep) confScore = Math.min(100, confScore + 5);
     }
-    if (options.oteChecked) {
-      const inOte = (bias === 'BUY' && drLoc === 'DISCOUNT') || (bias === 'SELL' && drLoc === 'PREMIUM');
+    if (options.oteChecked && !isNeutralBias) {
+      const rHi = Number(dr?.rangeHigh ?? dr?.high);
+      const rLo = Number(dr?.rangeLow ?? dr?.low);
+      const refPrice = Number(levels?.entry);
+      const drPct = (Number.isFinite(rHi) && Number.isFinite(rLo) && rHi > rLo && Number.isFinite(refPrice))
+        ? (refPrice - rLo) / (rHi - rLo)
+        : (Number.isFinite(Number(dr?.pct)) ? Number(dr.pct) / 100 : NaN);
+      const pctInOte = Number.isFinite(drPct)
+        ? ((bias === 'BUY' && drPct >= 0.21 && drPct <= 0.38) || (bias === 'SELL' && drPct >= 0.62 && drPct <= 0.79))
+        : false;
+      const inOte = Boolean(ctx?.m15?.poi?.inOte || dr?.inOte || pctInOte);
       if (inOte) confScore = Math.min(100, confScore + 5);
     }
 
     // Location Quality
-    const isHealthyLocation = (bias === 'BUY' && drLoc === 'DISCOUNT') || (bias === 'SELL' && drLoc === 'PREMIUM');
-    const isBadLocation = (bias === 'BUY' && drLoc === 'PREMIUM') || (bias === 'SELL' && drLoc === 'DISCOUNT');
+    const isHealthyLocation = !isNeutralBias && ((bias === 'BUY' && drLoc === 'DISCOUNT') || (bias === 'SELL' && drLoc === 'PREMIUM'));
+    const isBadLocation = !isNeutralBias && ((bias === 'BUY' && drLoc === 'PREMIUM') || (bias === 'SELL' && drLoc === 'DISCOUNT'));
     const isEquilibrium = drLoc === 'EQUILIBRIUM';
 
     // Structure Validity
-    const isOpposingStructure = !isPullback && (
+    const isOpposingStructure = !isNeutralBias && !isPullback && (
       (bias === 'BUY' && m15Structure === 'BEARISH') ||
       (bias === 'SELL' && m15Structure === 'BULLISH')
     );
@@ -266,6 +295,14 @@
       risk = 'HIGH';
       guidance = `🛡️ NEWS LOCK AKTIF: Rilis berita high-impact (${newsNote || 'Jadwal Kalender'}). Eksekusi dilarang untuk menghindari slippage dan pelebaran spread!`;
       confScore = Math.min(confScore, 35);
+    }
+    // Gate 1b: Neutral bias waits for directional structure or manual bias selection
+    else if (isNeutralBias) {
+      verdict = 'CONDITIONAL';
+      action = 'WAIT AND SEE (BIAS NETRAL)';
+      risk = 'MEDIUM';
+      guidance = '🟡 BIAS NETRAL: Struktur M15 belum menentukan arah BUY/SELL yang jelas. Tunggu break/MSS terkonfirmasi atau pilih bias manual.';
+      confScore = Math.min(confScore, 55);
     }
     // Gate 2: Check REJECTED (Bad location or invalid structure)
     else if (isBadLocation || isInvalidStructure) {
@@ -337,6 +374,30 @@
   function computeFractalTwinMatches(candles, bias, levels, atr) {
     const W = 16; // Window size for pattern correlation
     const matches = [];
+    const scalpTP = Number(Math.max(2.2, (atr * 0.75)).toFixed(1));
+    const scalpSL = Number(Math.max(1.8, (atr * 0.55)).toFixed(1));
+
+    if (bias !== 'BUY' && bias !== 'SELL') {
+      return {
+        total_matches_found: 0,
+        average_similarity: 0,
+        bullish_stats: {
+          winrate_pct: 0,
+          wins: 0,
+          total: 0,
+          avg_expansion_pts: 0,
+          avg_drawdown_pts: 0
+        },
+        scalper_stats: {
+          target_tp_pts: scalpTP,
+          target_sl_pts: scalpSL,
+          target_tp_pips: Math.round(scalpTP * 10),
+          target_sl_pips: Math.round(scalpSL * 10),
+          scalp_winrate_pct: 0
+        },
+        matches_sample: []
+      };
+    }
 
     // Fallback historical anchor cases (genuine XAU/USD market inflection points 2024-2026)
     const historicalAnchors = [
@@ -378,12 +439,17 @@
             mae = Math.max(0.2, Number(mae.toFixed(2)));
 
             let result = 'BE';
-            if (mfe >= levels.tpTarget && mae < levels.slBuf) {
-              result = 'WIN';
-            } else if (mae >= levels.slBuf && mfe < levels.tpTarget) {
-              result = 'LOSS';
-            } else if (mfe >= levels.tpTarget * 0.7) {
-              result = 'WIN';
+            for (const bar of forwardBars) {
+              const barMae = bias === 'BUY' ? entryP - bar.low : bar.high - entryP;
+              const barMfe = bias === 'BUY' ? bar.high - entryP : entryP - bar.low;
+              if (barMae >= levels.slBuf) {
+                result = 'LOSS';
+                break; // SL penetrated first chronologically
+              }
+              if (barMfe >= levels.tpTarget) {
+                result = 'WIN';
+                break; // TP reached before SL
+              }
             }
 
             const cTime = windowCandles[windowCandles.length - 1].time;
@@ -410,13 +476,15 @@
 
       for (const a of historicalAnchors) {
         if (matches.length >= 6) break;
-        const normAnchor = zNormalize(bias === 'BUY' ? a.baseWave : a.baseWave.map(x => -x));
+        const anchorDir = a.baseWave[a.baseWave.length - 1] >= a.baseWave[0] ? 'BUY' : 'SELL';
+        const orientedWave = anchorDir === bias ? a.baseWave : a.baseWave.map(x => -x);
+        const normAnchor = zNormalize(orientedWave);
         const dot = dotProduct(normTarget, normAnchor);
         const sim = Math.max(81.0, Math.min(94.5, Math.round(((1 + dot) / 2) * 1000) / 10));
 
         let res = 'WIN';
-        if (a.mae > levels.slBuf) res = 'LOSS';
-        else if (a.mfe < levels.tpTarget * 0.6) res = 'BE';
+        if (a.mae >= levels.slBuf) res = 'LOSS';
+        else if (a.mfe < levels.tpTarget) res = 'BE';
 
         matches.push({
           timestamp: a.timestamp,
@@ -432,15 +500,13 @@
     const total = matches.length || 1;
     const avgSim = matches.reduce((s, m) => s + m.similarity, 0) / total;
     const wins = matches.filter(m => m.result === 'WIN').length;
-    const winRate = (wins / total) * 100;
+    const winRate = matches.length > 0 ? (wins / matches.length) * 100 : 0;
     const avgExp = matches.reduce((s, m) => s + m.mfe_pts, 0) / total;
     const avgDD = matches.reduce((s, m) => s + m.mae_pts, 0) / total;
 
     // Fast Scalper statistics for Ranging / Whipsaw mode
-    const scalpTP = Number(Math.max(2.2, (atr * 0.75)).toFixed(1));
-    const scalpSL = Number(Math.max(1.8, (atr * 0.55)).toFixed(1));
     const scalpWins = matches.filter(m => m.mfe_pts >= scalpTP && m.mae_pts < scalpSL).length;
-    const scalpWR = Math.max(58.0, Math.min(75.0, Math.round((scalpWins / total) * 100) || 62.5));
+    const scalpWR = matches.length > 0 ? Math.round((scalpWins / matches.length) * 1000) / 10 : 0;
 
     return {
       total_matches_found: matches.length,
@@ -530,7 +596,7 @@
         scalperCard.style.display = 'block';
       }
       const sp = fractalData.scalper_stats;
-      if (scalpWR) scalpWR.textContent = (sp.scalp_winrate_pct || 62.5).toFixed(1) + '%';
+      if (scalpWR) scalpWR.textContent = (sp.scalp_winrate_pct ?? 0).toFixed(1) + '%';
       if (scalpTP) scalpTP.textContent = `+${sp.target_tp_pts} pts (+${sp.target_tp_pips} pips)`;
       if (scalpSL) scalpSL.textContent = `-${sp.target_sl_pts} pts (-${sp.target_sl_pips} pips)`;
       if (scalpRule) scalpRule.textContent = 'Market sedang konsolidasi dua arah tanpa BOS searah. Dilarang hold swing! Curi lonjakan awal 25-30 pips lalu langsung cabut.';
@@ -549,12 +615,20 @@
 
     if (elEntry) elEntry.textContent = '$' + levels.entry.toFixed(2);
     if (elSL) {
-      const sign = levels.entry >= levels.sl ? '-' : '+';
-      elSL.textContent = `$${levels.sl.toFixed(2)} (${sign}${levels.slBuf.toFixed(2)} pts)`;
+      if (levels.sl == null) {
+        elSL.textContent = '—';
+      } else {
+        const sign = levels.entry >= levels.sl ? '-' : '+';
+        elSL.textContent = `$${levels.sl.toFixed(2)} (${sign}${levels.slBuf.toFixed(2)} pts)`;
+      }
     }
     if (elTP) {
-      const sign = levels.tp1 >= levels.entry ? '+' : '-';
-      elTP.textContent = `$${levels.tp1.toFixed(2)} (${sign}${levels.tpTarget.toFixed(2)} pts)`;
+      if (levels.tp1 == null) {
+        elTP.textContent = '—';
+      } else {
+        const sign = levels.tp1 >= levels.entry ? '+' : '-';
+        elTP.textContent = `$${levels.tp1.toFixed(2)} (${sign}${levels.tpTarget.toFixed(2)} pts)`;
+      }
     }
     if (elBE) elBE.textContent = levels.beLock;
 
@@ -583,10 +657,10 @@
     const tbody = document.getElementById('advMatchesTableBody');
 
     const fStats = fractalData.bullish_stats || {};
-    if (statAvgSim) statAvgSim.textContent = (fractalData.average_similarity || 84.7).toFixed(1) + '%';
-    if (statWinRate) statWinRate.textContent = (fStats.winrate_pct || 62.5).toFixed(1) + '%';
-    if (statExp) statExp.textContent = '+' + (fStats.avg_expansion_pts || 4.87).toFixed(2) + ' pts';
-    if (statDD) statDD.textContent = '-' + (fStats.avg_drawdown_pts || 2.48).toFixed(2) + ' pts';
+    if (statAvgSim) statAvgSim.textContent = (fractalData.average_similarity ?? 0).toFixed(1) + '%';
+    if (statWinRate) statWinRate.textContent = (fStats.winrate_pct ?? 0).toFixed(1) + '%';
+    if (statExp) statExp.textContent = '+' + (fStats.avg_expansion_pts ?? 0).toFixed(2) + ' pts';
+    if (statDD) statDD.textContent = '-' + (fStats.avg_drawdown_pts ?? 0).toFixed(2) + ' pts';
 
     if (tbody && fractalData.matches_sample) {
       tbody.innerHTML = fractalData.matches_sample.map(m => {
@@ -620,6 +694,8 @@
           currentBias = 'SELL';
         } else if (ctx.confluence?.winDir === 1 || ctx.amy?.dashboard?.current?.biasDir === 1 || ctx.m15?.structure === 'BULLISH') {
           currentBias = 'BUY';
+        } else {
+          currentBias = 'NEUTRAL';
         }
         const btnBuy = document.getElementById('advBiasBuy');
         const btnSell = document.getElementById('advBiasSell');
@@ -713,10 +789,19 @@
 
   // Auto-bind context listeners early if DOM ready
   if (typeof window !== 'undefined') {
-    window.addEventListener('amyfx:market-context', () => {
-      const advPanel = document.getElementById('Advisor');
-      if (advPanel && !advPanel.hidden) runAudit();
-    });
+    if (typeof window.addEventListener === 'function') {
+      window.addEventListener('amyfx:market-context', () => {
+        const advPanel = document.getElementById('Advisor');
+        if (advPanel && !advPanel.hidden) runAudit();
+      });
+    }
+
+    window.AmyAdvisorPanel = {
+      getLivePrice,
+      calculateATR,
+      computeFractalTwinMatches,
+      runAudit: () => runAudit()
+    };
   }
 
 })();

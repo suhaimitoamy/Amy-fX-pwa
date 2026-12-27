@@ -1,15 +1,27 @@
 <!doctype html>
 <html lang="id">
   <head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../icons/amy-fx-180.png">
+<script src="../../../platform-adapter.js"></script>
+<script src="../../../member-auth.js"></script>
+<script src="../../../pwa-live-price-bridge.js"></script>
+<script src="../../../pwa-update-bridge.js"></script>
+<script src="../../../pwa-bootstrap.js"></script>
+<script src="../../../pwa-market-reminders.js"></script>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#070B12">
-    <meta name="description" content="Trading Library Manager untuk mengelola materi, indikator, gambar chart, video pembelajaran, dan dokumen trading.">
-    <title>Jurnal Trading — Amy FX</title>
+    <meta name="description" content="Jurnal Trading XAU/USD, Analitik Equity Curve, Kalender P/L, dan Disiplin Habits — Amy FX Pro.">
+    <title>Jurnal Trading — Amy FX Pro</title>
     <script src="../shared/amyfx-theme-controller.js" data-amyfx-theme-controller="v1"></script>
+    <link rel="stylesheet" href="./journal-ui.css">
     <link rel="stylesheet" href="./style.css?v=20261001-media3">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='24' fill='%23050806'/%3E%3Cpath d='M20 62h12V36H20v26Zm22 0h12V24H42v38Zm22 0h12V44H64v18Z' fill='%2339ff88'/%3E%3Cpath d='M18 72h60' stroke='%23f4fff7' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="amy-journal-final-fix.css">
   <link rel="stylesheet" href="../shared/amyfx-blueprint-v1.css" data-amyfx-blueprint-css="v1">
   <link rel="stylesheet" href="../shared/amyfx-ui-tokens.css" data-amyfx-ui-tokens="v1">
   <link rel="stylesheet" href="../shared/amyfx-theme.css" data-amyfx-theme="v1">
@@ -17,110 +29,25 @@
   <link rel="stylesheet" href="../shared/amyfx-ui-polish-pro348.css" data-amyfx-ui-polish="pro348">
   <link rel="stylesheet" href="../shared/amyfx-natural-ui-pro355.css" data-amyfx-natural-ui="pro355">
   <link rel="stylesheet" href="../shared/amyfx-obsidian-glass.css" data-amyfx-obsidian-glass="v1">
+  <link rel="stylesheet" href="../shared/journal-analytics-pro.css?v=20261120-pro2" data-amyfx-journal-pro-css="v1">
+  <link rel="stylesheet" href="./journal-pro-ledger.css?v=20261123-v3" data-amyfx-journal-ledger-css="v1">
+  <link rel="stylesheet" href="../shared/luxury-glass.css">
+  <link rel="stylesheet" href="../shared/luxury-market.css">
 </head>
   <body class="amyfx-module amyfx-module--journal">
     <div class="app-shell">
-      <header class="app-header">
-        <button type="button" class="nav-arrow-btn nav-arrow-left" id="amyfxNavBack" data-amyfx-nav="back" aria-label="Kembali ke Menu Utama">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-        </button>
-        <button class="icon-button menu-button" id="openSidebarBtn" type="button" aria-label="Buka navigasi">
-          <span class="menu-icon" aria-hidden="true"></span>
-        </button>
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">AMY</div>
-          <div class="brand-copy">
-            <h1 style="margin:0; font-size:1.05rem; font-weight:800; color:var(--text);">Amy FX Pro</h1>
-          </div>
-        </div>
-        <div class="header-actions">
-          <button class="icon-button" id="focusSearchBtn" type="button" aria-label="Fokus pencarian">
-            <span class="search-icon" aria-hidden="true"></span>
-          </button>
-          <button class="add-button" id="openFormBtn" type="button" aria-label="Tambah data">+</button>
-          <button type="button" class="nav-arrow-btn nav-arrow-right" id="amyfxNavForward" data-amyfx-nav="forward" aria-label="Maju">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-        </div>
+      <header class="jd-header">
+        <button type="button" id="amyfxNavBack" data-amyfx-nav="back" aria-label="Kembali" data-glyph="back"></button>
+        <div class="jd-brand"><span>AMY FX PRO</span><h1 id="jdTitle">Jurnal</h1></div>
+        <button type="button" id="jdAccount" data-panel="account" aria-haspopup="dialog"><span>Real</span><i data-glyph="down"></i></button>
+        <button type="button" id="jdMore" aria-label="Menu lainnya" data-panel="more" aria-haspopup="dialog" data-glyph="more"></button>
       </header>
 
-      <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
-      <aside class="side-drawer" id="sideDrawer" aria-hidden="true" aria-label="Navigasi samping">
-        <div class="side-drawer-head">
-          <div class="side-drawer-brand">
-            <div class="brand-mark" aria-hidden="true">AMY</div>
-            <div>
-              <span>Quick Menu</span>
-              <h2>Jurnal &amp; Library</h2>
-            </div>
-          </div>
-          <button class="icon-button side-close-button" id="closeSidebarBtn" type="button" aria-label="Tutup navigasi">×</button>
-        </div>
-        <nav class="side-drawer-menu" aria-label="Menu cepat">
-          <button class="side-nav-button is-active" type="button" data-view="library">
-            <span class="nav-icon library-icon" aria-hidden="true"></span>
-            <span>Library</span>
-          </button>
-          <button class="side-nav-button" type="button" data-view="journal">
-            <span class="nav-icon journal-icon" aria-hidden="true"></span>
-            <span>Jurnal Trading</span>
-          </button>
-          <button class="side-nav-button" type="button" data-view="habits">
-            <span class="nav-icon habits-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path><polyline points="7 7 12 2 17 7"></polyline></svg>
-            </span>
-            <span>Performa &amp; Habits</span>
-          </button>
-          <button class="side-nav-button" type="button" data-view="media">
-            <span class="nav-icon media-icon" aria-hidden="true"></span>
-            <span>Media</span>
-          </button>
-          <button class="side-nav-button" type="button" data-view="notes">
-            <span class="nav-icon journal-icon" aria-hidden="true"></span>
-            <span>Catatan Pribadi</span>
-          </button>
-          <button class="side-nav-button" type="button" data-view="statistics">
-            <span class="nav-icon statistics-icon" aria-hidden="true"></span>
-            <span>Statistik</span>
-          </button>
-          <button class="side-nav-button" type="button" data-view="assistant">
-            <span class="nav-icon assistant-icon" aria-hidden="true"></span>
-            <span>Asisten</span>
-          </button>
-        </nav>
-        <div class="side-drawer-footer">
-          <strong>Pencadangan Data &amp; Privasi</strong>
-          <div class="drawer-actions-row" style="display: flex; gap: 8px; margin-top: 8px;">
-            <button class="ghost-button compact" id="drawerBackupBtn" type="button" style="flex: 1; font-size: 11px; padding: 6px 10px; font-weight: 750;">
-              📥 Backup ZIP
-            </button>
-            <label class="ghost-button compact import-button" for="drawerRestoreInput" style="flex: 1; font-size: 11px; padding: 6px 10px; font-weight: 750; text-align: center; cursor: pointer;">
-              📤 Restore
-            </label>
-            <input id="drawerRestoreInput" type="file" accept=".zip,application/zip" hidden>
-          </div>
-          <div class="drawer-actions-row" style="display: flex; gap: 8px; margin-top: 6px;">
-            <button class="ghost-button compact" id="drawerPinBtn" type="button" style="flex: 1; font-size: 11px; padding: 6px 8px; font-weight: 700;">
-              🔒 Atur PIN
-            </button>
-            <button class="ghost-button compact danger" id="drawerClearPinBtn" type="button" style="flex: 1; font-size: 11px; padding: 6px 8px; font-weight: 700;">
-              🔓 Hapus PIN
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      <section class="control-panel" aria-label="Filter dan pencarian">
+      <section class="control-panel" aria-label="Filter dan pencarian" hidden>
         <div class="search-row" style="display: flex; gap: 8px; width: 100%;">
           <label class="search-box" for="searchInput" style="flex: 1;">
             <span class="search-icon" aria-hidden="true"></span>
-            <input id="searchInput" type="search" autocomplete="off" placeholder="Cari materi, file, kategori, status...">
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Cari trade...">
           </label>
           <button class="icon-button filter-toggle-btn" id="filterToggleBtn" type="button" aria-label="Toggle Filter" style="flex: 0 0 auto; width: 46px; height: 46px;">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
@@ -168,13 +95,14 @@
       </section>
 
       <main class="main-content">
-        <section class="view is-active" id="libraryView" aria-labelledby="libraryHeading">
+        <section class="view" id="libraryView" aria-labelledby="libraryHeading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="libraryHeading">Library</h2>
+              <h2 id="libraryHeading" class="jd-sr">Library</h2>
               <p id="libraryCount">0 item</p>
             </div>
             <div class="section-actions">
+              <button type="button" class="jl-primary-btn" id="jdAddItem">+ Data</button>
               <button class="ghost-button" id="selectModeBtn" type="button">Pilih</button>
               <button class="ghost-button danger" id="bulkDeleteBtn" type="button" hidden>Hapus Terpilih</button>
               <button class="ghost-button" id="cancelSelectBtn" type="button" hidden>Batal</button>
@@ -208,7 +136,7 @@
         <section class="view" id="mediaView" aria-labelledby="mediaHeading" hidden>
           <div class="section-head">
             <div>
-              <h2 id="mediaHeading">Media</h2>
+              <h2 id="mediaHeading" class="jd-sr">Media</h2>
               <p id="mediaCount">0 item</p>
             </div>
             <div class="section-actions">
@@ -230,102 +158,35 @@
         </section>
 
 
-        <section class="view" id="journalView" aria-labelledby="journalHeading" hidden>
-          <div class="section-head">
-            <div>
-              <h2 id="journalHeading">Jurnal</h2>
-              <p id="journalCount">0 jurnal</p>
+        <section class="view is-active jl-view" id="journalView" aria-labelledby="journalHeading">
+          <div class="jd-hero">
+            <div class="jd-daily">
+              <span>Net P/L hari ini</span>
+              <strong id="jdNet">—</strong>
+              <span id="jdClosed"></span>
             </div>
-            <div class="section-actions">
-              <button class="primary-button" id="newJournalBtn" type="button">+ Jurnal Baru</button>
-            </div>
+            <div id="journalDailyGuardSlot" class="jl-guard-slot" aria-live="polite"></div>
           </div>
-
-          <form class="journal-form journal-editor" id="journalForm" hidden>
-            <input id="journalId" type="hidden">
-            <div class="form-grid">
-              <label class="field">
-                <span>Tanggal</span>
-                <input id="journalDateInput" type="date" required>
-              </label>
-              <label class="field">
-                <span>Pair / Market</span>
-                <input id="journalMarketInput" type="text" maxlength="40" placeholder="XAUUSD, BTCUSD, EURUSD">
-              </label>
-            </div>
-            <label class="field">
-              <span>Judul jurnal</span>
-              <input id="journalTitleInput" type="text" maxlength="100" required placeholder="Contoh: Evaluasi entry London session">
-            </label>
-            <div class="form-grid">
-              <label class="field">
-                <span>Setup</span>
-                <input id="journalSetupInput" type="text" maxlength="80" placeholder="OB, FVG, liquidity sweep">
-              </label>
-              <label class="field">
-                <span>Hasil</span>
-                <select id="journalResultInput">
-                  <option value="Belum selesai">Belum selesai</option>
-                  <option value="Win">Win</option>
-                  <option value="Loss">Loss</option>
-                  <option value="BE">BE</option>
-                  <option value="Tidak entry">Tidak entry</option>
-                </select>
-              </label>
-            </div>
-            <div class="form-grid">
-              <label class="field">
-                <span>Profit</span>
-                <input id="journalProfitInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Untung trade">
-              </label>
-              <label class="field">
-                <span>Loss</span>
-                <input id="journalLossInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Rugi trade">
-              </label>
-            </div>
-            <label class="field">
-              <span>Catatan, Rencana &amp; Evaluasi (Plan → Eksekusi → Outcome)</span>
-              <textarea id="journalEvaluationInput" rows="6" maxlength="4800" placeholder="1. Rencana Entry (Plan &amp; POI)&#10;2. Eksekusi Aktual (Alasan masuk, disiplin waktu)&#10;3. Hasil &amp; Evaluasi (Outcome, deviasi, kondisi market)&#10;4. Satu Tindakan Perbaikan Berikutnya"></textarea>
-            </label>
-            <div class="form-grid">
-              <label class="field">
-                <span>Kesalahan</span>
-                <textarea id="journalMistakesInput" rows="3" maxlength="1600" placeholder="FOMO, entry cepat, revenge trade..."></textarea>
-              </label>
-              <label class="field">
-                <span>Pelajaran</span>
-                <textarea id="journalLessonsInput" rows="3" maxlength="1600" placeholder="Apa yang perlu diperbaiki."></textarea>
-              </label>
-            </div>
-            <label class="field">
-              <span>Emosi</span>
-              <input id="journalEmotionInput" type="text" maxlength="120" placeholder="Tenang, takut, serakah, ragu, percaya diri">
-            </label>
-            <label class="file-drop" for="journalFileInput" id="journalFileDropLabel">
-              <span class="file-drop-title">Tambah lampiran jurnal</span>
-              <span class="file-drop-meta" id="journalFileMeta">Gambar chart, video, PDF, Markdown, TXT, Word, Excel, PowerPoint</span>
-            </label>
-            <input id="journalFileInput" type="file" multiple accept="image/*,video/*,.mp4,.mkv,.webm,.ogg,.mov,.m4v,.3gp,.avi,.md,.txt,.doc,.docx,.pdf,.xls,.xlsx,.csv,.ppt,.pptx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/markdown,text/plain" hidden>
-            <p class="form-message" id="journalMessage" role="status"></p>
-            <div class="form-actions">
-              <button class="ghost-button" id="resetJournalBtn" type="button">Tutup Editor</button>
-              <button class="primary-button" type="submit">Simpan Jurnal</button>
-            </div>
-          </form>
-
-          <div class="journal-list" id="journalList"></div>
-          <div class="empty-state" id="journalEmpty" hidden>
-            <div class="empty-mark" aria-hidden="true">J</div>
-            <h3>Jurnal kosong</h3>
-            <p>Tulis jurnal teks dulu, lalu tambahkan gambar chart kapan saja.</p>
+          <button type="button" id="jdPlan" class="jd-plan"><i data-glyph="plan"></i><span>Rencana sesi</span><i data-glyph="next"></i></button>
+          <div class="jd-section">
+            <h2 id="journalHeading">Riwayat trade</h2>
+            <button type="button" id="jdSearchBtn" data-glyph="search" aria-label="Cari trade" aria-expanded="false" aria-controls="jdSearch"></button>
+            <button type="button" id="jdFilter" data-panel="filter" aria-label="Filter trade" data-glyph="filter"></button>
+          </div>
+          <div id="jdSearch" hidden><input id="journalSearchInput" type="search" aria-label="Cari trade" placeholder="Cari pair, setup, sesi, catatan…" autocomplete="off"></div>
+          <div class="jd-filter-info" hidden><span id="journalCount"></span><button type="button" id="jdReset">Reset</button></div>
+          <div class="journal-list jl-ledger-list" id="journalList"></div>
+          <div class="empty-state jl-empty-state" id="journalEmpty" hidden>
+            <h3>Belum ada trade tercatat</h3>
+            <p class="jl-empty-sub">Ketuk + untuk mencatat trade atau scan screenshot MT5.</p>
           </div>
         </section>
 
         <section class="view" id="assistantView" aria-labelledby="assistantHeading" hidden>
-          
+
 
           <div class="assistant-workspace">
-            
+
 
             <section class="assistant-card assistant-chat-card assistant-room-card">
               <div class="assistant-chat-headline">
@@ -343,7 +204,7 @@
                 <div class="assistant-chat-bar">
                   <div class="mode-dropdown-container">
                     <button id="modeToggleBtn" class="assistant-mode-toggle" type="button">🧠</button>
-                    <div id="modeDropdownMenu" class="mode-dropdown-menu hidden" id="assistantModeTabs">
+                    <div id="modeDropdownMenu" class="mode-dropdown-menu hidden" data-assistant-mode-tabs="1">
                       <button class="assistant-mode-tab is-active" type="button" data-assistant-mode="coach">Coach Trading</button>
                       <button class="assistant-mode-tab" type="button" data-assistant-mode="material">Cari Materi</button>
                       <button class="assistant-mode-tab" type="button" data-assistant-mode="action">Aksi Aplikasi</button>
@@ -416,239 +277,540 @@
         </section>
 
 
-        <section class="view" id="statisticsView" aria-labelledby="statisticsHeading" hidden>
-          <div class="section-head">
-            <div>
-              <h2 id="statisticsHeading">Dasbor & Statistik</h2>
-              <p id="statisticsCount">Performa trading</p>
-            </div>
-            <div class="section-actions">
-              <button class="ghost-button" id="exportAllBtn" type="button">Backup</button>
-              <label class="ghost-button import-button" for="importBackupInput">Restore</label>
-              <input id="importBackupInput" type="file" accept=".zip,application/zip" hidden>
-              <button class="ghost-button" id="scanStorageBtn" type="button">Scan HP</button>
-              <input id="storageScanInput" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.md,.txt,.xls,.xlsx,.csv,.ppt,.pptx" hidden>
-              <button class="ghost-button" id="setPinBtn" type="button">PIN</button>
-              <button class="ghost-button danger" id="clearPinBtn" type="button">Hapus PIN</button>
-            </div>
-          </div>
-          <p class="form-message" id="scanStorageMessage" role="status"></p>
-          <div class="dashboard-grid" id="dashboardGrid"></div>
-          <div class="statistics-page" id="statisticsViewContent"></div>
+        <section class="view jl-view" id="statisticsView" aria-labelledby="statisticsHeading" hidden>
+          <h2 id="statisticsHeading" class="jd-sr">Performa</h2>
+          <div class="statistics-page jl-stats-host" id="statisticsViewContent"></div>
         </section>
 
-        <section class="view" id="notesView" aria-labelledby="notesHeading" hidden>
-          <div class="section-head">
-            <div>
-              <h2 id="notesHeading">Catatan Pribadi</h2>
-              <p id="notesCount">0 catatan</p>
-            </div>
-            <div class="section-actions">
-              <button class="primary-button" id="newNoteBtn" type="button">+ Catat Baru</button>
-            </div>
+        <section class="view jl-view" id="notesView" aria-labelledby="notesHeading" hidden>
+          <div class="jd-section">
+            <h2 id="notesHeading">Koleksi</h2>
+            <small id="notesCount"></small>
+            <button type="button" id="syncNotesObsidianBtn" title="Sinkron ke Obsidian" aria-label="Sinkron ke Obsidian" data-glyph="sync"></button>
           </div>
+          <div class="jd-tabs" aria-label="Kategori catatan" role="group">
+            <button type="button" data-category="all" aria-pressed="true">Semua</button>
+            <button type="button" data-category="plan">Rencana sesi</button>
+            <button type="button" data-category="review">Refleksi</button>
+            <button type="button" data-category="free">Bebas</button>
+          </div>
+          <input id="notesSearchInput" type="search" aria-label="Cari catatan" autocomplete="off" placeholder="Cari catatan…">
 
-          <form class="journal-form journal-editor" id="noteForm" hidden>
+          <form class="jl-note-editor jl-session-plan-form" id="sessionPlanForm" hidden>
+            <div class="jl-note-editor-head">
+              <strong>Rencana Sesi Harian</strong>
+              <button class="jl-sheet-close jl-note-close" id="closeSessionPlanBtn" type="button" aria-label="Tutup rencana sesi">×</button>
+            </div>
+            <div class="jl-form-grid">
+              <label class="jl-field">
+                <span>Sesi Fokus</span>
+                <select id="planSessionInput">
+                  <option value="Asia">Asia</option>
+                  <option value="London">London</option>
+                  <option value="NY AM" selected>NY AM</option>
+                  <option value="NY PM">NY PM</option>
+                </select>
+              </label>
+              <label class="jl-field">
+                <span>Bias HTF</span>
+                <select id="planBiasInput">
+                  <option value="Bullish">Bullish</option>
+                  <option value="Bearish">Bearish</option>
+                  <option value="Netral" selected>Netral</option>
+                </select>
+              </label>
+            </div>
+            <div class="jl-form-grid">
+              <label class="jl-field">
+                <span>Level Kunci (PDH / PDL / Asia)</span>
+                <input id="planLevelsInput" type="text" maxlength="160" placeholder="PDH 2658 · PDL 2628 · Asia Low 2636">
+              </label>
+              <label class="jl-field">
+                <span>Batas Risiko Hari Ini</span>
+                <input id="planMaxLossInput" type="text" maxlength="80" value="Maks 2 SL / -3% modal">
+              </label>
+            </div>
+            <label class="jl-field">
+              <span>Area POI &amp; Skenario Entry</span>
+              <input id="planPoiInput" type="text" maxlength="240" placeholder="Tunggu sweep Asia Low lalu MSS M5 di FVG">
+            </label>
+            <label class="jl-field">
+              <span>Catatan Berita USD</span>
+              <input id="planNewsInput" type="text" maxlength="180" placeholder="CPI 20:30 WITA — hindari entry 15 mnt sebelum rilis">
+            </label>
+            <div class="jl-note-editor-foot">
+              <button class="jl-ghost-btn jl-btn-compact" id="cancelSessionPlanBtn" type="button">Batal</button>
+              <button class="jl-primary-btn jl-btn-compact" type="submit">Simpan ke Catatan</button>
+            </div>
+          </form>
+
+          <form class="jl-note-editor" id="noteForm" hidden>
             <input id="noteId" type="hidden">
-            <div class="form-grid">
-              <label class="field">
+            <div class="jl-note-editor-head">
+              <strong id="noteFormTitle">Catatan Baru</strong>
+              <button class="jl-sheet-close jl-note-close" id="closeNoteFormBtn" type="button" aria-label="Tutup editor">×</button>
+            </div>
+            <label class="jl-field"><span>Kategori</span>
+              <select id="jdNoteKind"><option value="free">Catatan bebas</option><option value="review">Refleksi</option><option value="plan">Rencana sesi</option></select>
+            </label>
+            <div class="jl-form-grid jl-note-meta-grid">
+              <label class="jl-field">
+                <span>Judul</span>
+                <input id="noteTitleInput" type="text" maxlength="100" required placeholder="Judul catatan...">
+              </label>
+              <label class="jl-field">
                 <span>Tanggal</span>
                 <input id="noteDateInput" type="date" required>
               </label>
             </div>
-            <label class="field">
-              <span>Judul Catatan</span>
-              <input id="noteTitleInput" type="text" maxlength="100" required placeholder="Apa yang Anda pikirkan/rasakan?">
+            <label class="jl-field">
+              <span>Isi Catatan</span>
+              <textarea id="noteContentInput" rows="7" maxlength="8000" placeholder="Tulis catatan harian, refleksi, atau rencana..." required></textarea>
             </label>
-            <label class="field">
-              <span>Isi Curhat / Pengalaman / Target</span>
-              <textarea id="noteContentInput" rows="10" maxlength="8000" placeholder="Tulis keluh kesah, pengalaman trading hari ini, atau bebas apapun di sini..." required></textarea>
-            </label>
-            <div class="form-actions">
-              <button class="secondary-button" id="cancelNoteBtn" type="button">Batal</button>
-              <button class="primary-button" type="submit">Simpan Catatan</button>
+            <div class="jl-note-editor-foot">
+              <button class="jl-ghost-btn jl-btn-compact" id="cancelNoteBtn" type="button">Batal</button>
+              <button class="jl-primary-btn jl-btn-compact" type="submit">Simpan</button>
             </div>
           </form>
 
-          <div class="journal-list" id="notesList" aria-live="polite"></div>
+          <div class="jl-notes-list" id="notesList" aria-live="polite"></div>
         </section>
 
-        <!-- Performa & Habits Unified Section -->
-        <section class="view" id="habitsView" aria-labelledby="habitsHeading" hidden>
-          <div class="section-head">
-            <div>
-              <h2 id="habitsHeading">Performa &amp; Habits</h2>
-              <p id="habitsCount">Evaluasi Disiplin, Win Rate &amp; Rutinitas Trading Emas</p>
-            </div>
-            <div class="section-actions">
-              <button class="primary-button" id="journalNewHabitBtn" type="button">+ Kebiasaan</button>
-              <button class="ghost-button" id="headBackupBtn" type="button">Backup ZIP</button>
-              <label class="ghost-button import-button" for="headRestoreInput">Restore</label>
-              <input id="headRestoreInput" type="file" accept=".zip,application/zip" hidden>
-            </div>
-          </div>
-
-          <!-- Sub-Tab Switcher: Habits vs Statistik -->
-          <div class="performa-subnav" id="performaSubNav" role="tablist">
-            <button type="button" class="performa-subtab is-active" id="subtabHabitsBtn" data-performa-subtab="habits" role="tab" aria-selected="true">
-              <span class="subtab-icon">🎯</span>
-              <span>Rutinitas &amp; Habits</span>
-            </button>
-            <button type="button" class="performa-subtab" id="subtabStatsBtn" data-performa-subtab="stats" role="tab" aria-selected="false">
-              <span class="subtab-icon">📊</span>
-              <span>Statistik &amp; Win Rate</span>
-            </button>
-          </div>
-
-          <!-- Subpane 1: Rutinitas & Habits -->
-          <div id="subpaneHabits">
-            <!-- Executive KPI Strip (Gaya UI Dasbor & Statistik) -->
-            <div class="stats-summary-grid habit-executive-kpi-grid">
-              <article class="stats-card">
-                <span class="stats-icon stats-icon-streak">🔥</span>
-                <p>Streak Disiplin</p>
-                <strong id="kpiHabitStreak" class="animate-count-up" data-target="0">0 Hari</strong>
-              </article>
-              <article class="stats-card">
-                <span class="stats-icon stats-icon-checklist">🎯</span>
-                <p>Checklist Hari Ini</p>
-                <strong id="kpiHabitDone">0 / 7 Selesai</strong>
-              </article>
-              <article class="stats-card">
-                <span class="stats-icon stats-icon-consistency">📈</span>
-                <p>Konsistensi 35D</p>
-                <strong id="kpiHabitConsistency">0%</strong>
-              </article>
-              <article class="stats-card">
-                <span class="stats-icon stats-icon-risk">⚖️</span>
-                <p>Batas Risiko SL</p>
-                <strong id="kpiHabitRisk">1.5%</strong>
-              </article>
-            </div>
-
-            <!-- Date Navigation Panel -->
-            <div class="habit-date-bar">
-              <div class="habit-date-info">
-                <span id="jHabitMonthLabel">SEPTEMBER 2026</span>
-                <h3 id="jHabitDayLabel">Senin, 16 September</h3>
-              </div>
-              <div class="habit-date-nav">
-                <button type="button" class="icon-button" id="jHabitPrevDay" aria-label="Hari Sebelumnya">‹</button>
-                <button type="button" class="ghost-button compact" id="jHabitTodayBtn">Hari Ini</button>
-                <button type="button" class="icon-button" id="jHabitNextDay" aria-label="Hari Berikutnya">›</button>
-              </div>
-            </div>
-
-            <!-- 35-Day Consistency Heatmap Grid -->
-            <div class="habit-heatmap-card">
-              <div class="habit-heatmap-head">
-                <div class="heatmap-title-group">
-                  <strong>Matriks Disiplin 35 Hari</strong>
-                  <small id="jHabitMatrixSubtitle">Tingkat kepatuhan checklist harian (Senin–Jumat)</small>
+        <!-- Disiplin & Habits Section (Pro Ledger: Progress Ring + 7-Day Strip + Hairline Checklist) -->
+        <section class="view jl-view" id="habitsView" aria-labelledby="habitsHeading" hidden>
+          <h2 id="habitsHeading" class="jd-sr">Disiplin</h2>
+          <div id="subpaneHabits" class="jl-discipline-root">
+            <!-- Hero: Daily Progress Ring + Date Stepper + Inline Metrics -->
+            <section class="jl-disc-hero" aria-label="Ringkasan disiplin harian">
+              <div class="jl-ring-wrap" aria-hidden="true">
+                <svg class="jl-ring-svg" viewBox="0 0 88 88">
+                  <circle class="jl-ring-track" cx="44" cy="44" r="36"></circle>
+                  <circle class="jl-ring-fill" id="jHabitProgressRing" cx="44" cy="44" r="36" stroke-dasharray="226.19" stroke-dashoffset="226.19"></circle>
+                </svg>
+                <div class="jl-ring-center">
+                  <strong id="jHabitProgressPct" class="jp-tabular">0%</strong>
+                  <span id="jHabitProgressFraction" class="jp-tabular">0/0</span>
                 </div>
-                <div class="heatmap-pills-group">
-                  <div class="streak-pill" id="jHabitStreak">
-                    <span class="flame-icon">🔥</span>
-                    <span id="jHabitStreakText">Streak: 0 Hari</span>
+              </div>
+
+              <div class="jl-disc-hero-body">
+                <div class="jl-disc-date-row">
+                  <div class="jl-disc-date-copy">
+                    <span id="jHabitMonthLabel" class="jl-eyebrow">BULAN</span>
+                    <h3 id="jHabitDayLabel">Hari Ini</h3>
                   </div>
-                  <div class="penalty-pill" id="jHabitPenalty">
-                    <span class="penalty-icon">⚠️</span>
-                    <span id="jHabitPenaltyText">0 Penalti</span>
+                  <div class="jl-date-stepper">
+                    <button type="button" class="jl-step-btn" id="jHabitPrevDay" aria-label="Hari Sebelumnya">‹</button>
+                    <button type="button" class="jl-today-btn" id="jHabitTodayBtn">Hari Ini</button>
+                    <button type="button" class="jl-step-btn" id="jHabitNextDay" aria-label="Hari Berikutnya">›</button>
                   </div>
                 </div>
-              </div>
-              <div class="heatmap-days-legend">
-                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-              </div>
-              <div class="heatmap-tiles-grid" id="jHabitHeatmapGrid"></div>
-              <div class="heatmap-bottom-legend">
-                <span class="legend-text">Semakin hijau = Patuh | Merah = Penalti terlewat</span>
-                <div class="legend-scale">
-                  <span class="scale-box lvl-penalty" title="Penalti (Hari trading terlewat)"></span>
-                  <span class="scale-box lvl-0" title="Hari Ini / Netral"></span>
-                  <span class="scale-box lvl-1" title="25%"></span>
-                  <span class="scale-box lvl-2" title="50%"></span>
-                  <span class="scale-box lvl-3" title="75%"></span>
-                  <span class="scale-box lvl-4" title="100%"></span>
+
+                <div class="jl-disc-metrics jp-tabular" aria-label="Statistik disiplin">
+                  <span class="jl-disc-metric">Streak <strong id="kpiHabitStreak">0 Hari</strong></span>
+                  <span class="jl-sep" aria-hidden="true">·</span>
+                  <span class="jl-disc-metric">35H <strong id="kpiHabitConsistency">0%</strong></span>
+                  <span class="jl-sep" aria-hidden="true">·</span>
+                  <span class="jl-disc-metric" id="jHabitPenalty"><strong id="jHabitPenaltyText">0 Penalti</strong></span>
+                  <span id="kpiHabitDone" hidden>0 / 0</span>
+                  <span id="kpiHabitRisk" hidden>1.5%</span>
+                  <span id="jHabitStreakText" hidden>Streak: 0 Hari</span>
                 </div>
               </div>
-            </div>
+            </section>
 
-            <!-- Dynamic Penalty Alert Banner -->
-            <div id="jHabitPenaltyBanner" class="habit-penalty-alert" style="display: none;"></div>
+            <!-- 7-Day Compliance Strip -->
+            <section class="jl-week-section" aria-label="Kepatuhan 7 hari terakhir">
+              <div class="jl-week-strip" id="jHabitWeekStrip" role="list"></div>
+              <details class="jl-disclosure jl-matrix-disclosure" id="jHabitMatrixDisclosure">
+                <summary class="jl-disclosure-summary">
+                  <span>Riwayat 35 Hari</span>
+                  <span class="jl-disclosure-meta" id="jHabitMatrixSummaryMeta">Sen–Jum</span>
+                </summary>
+                <div class="jl-disclosure-body">
+                  <div class="heatmap-days-legend">
+                    <span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span><span>M</span>
+                  </div>
+                  <div class="heatmap-tiles-grid" id="jHabitHeatmapGrid"></div>
+                  <div class="heatmap-bottom-legend">
+                    <span class="legend-text">Patuh · Terlewat</span>
+                    <div class="legend-scale">
+                      <span class="scale-box lvl-penalty" title="Penalti"></span>
+                      <span class="scale-box lvl-0" title="Netral"></span>
+                      <span class="scale-box lvl-1" title="25%"></span>
+                      <span class="scale-box lvl-2" title="50%"></span>
+                      <span class="scale-box lvl-3" title="75%"></span>
+                      <span class="scale-box lvl-4" title="100%"></span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </section>
 
-            <!-- Quick Gold (XAU/USD) Lot Calculator integrated -->
-            <div class="habit-calc-card">
-              <div class="calc-head">
-                <strong>Kalkulator Lot Cepat XAU/USD (Disiplin Max 1-2%)</strong>
+            <!-- Penalty Warning Line (only shown for missed past trading day) -->
+            <div id="jHabitPenaltyBanner" class="jl-penalty-line" style="display: none;"></div>
+
+            <!-- Hairline Checklist Rows -->
+            <section class="jd-review" aria-label="Kepatuhan trading">
+              <h3>Evaluasi trade</h3>
+              <div id="jdCompliance"></div>
+              <button type="button" class="jd-link" data-panel="violations">Riwayat pelanggaran <i data-glyph="next"></i></button>
+            </section>
+            <section class="jl-checklist-section" aria-label="Checklist rutinitas harian">
+              <div class="jl-section-bar">
+                <h3>Checklist</h3><button type="button" id="journalNewHabitBtn" class="jd-link">+ Rutinitas</button>
+                <span id="jHabitProgressText" class="jl-section-meta jp-tabular">0 / 0 Selesai</span>
               </div>
-              <div class="calc-grid">
-                <label class="mini-field">
-                  <span>Modal ($)</span>
-                  <input id="jCalcBal" type="number" value="5000" step="500">
-                </label>
-                <label class="mini-field">
-                  <span>Risiko (%)</span>
-                  <input id="jCalcRisk" type="number" value="1.5" step="0.5">
-                </label>
-                <label class="mini-field">
-                  <span>Jarak SL ($)</span>
-                  <input id="jCalcSL" type="number" value="8" step="1">
-                </label>
-                <div class="calc-output">
-                  <span>Rekomendasi Lot</span>
-                  <strong id="jCalcLotResult">0.09 Lot</strong>
+              <div class="jl-checklist-rows" id="jHabitsCardsList"></div>
+            </section>
+
+            <!-- Collapsible Quick Lot Calculator -->
+            <details class="jl-disclosure jl-calc-disclosure" id="jHabitCalcDisclosure">
+              <summary class="jl-disclosure-summary">
+                <span>Kalkulator Lot XAU/USD</span>
+                <span class="jl-disclosure-meta jp-tabular" id="jCalcSummaryMeta">Risiko 1.5% · 0.09 Lot</span>
+              </summary>
+              <div class="jl-disclosure-body">
+                <div class="jl-calc-grid">
+                  <label class="jl-calc-field">
+                    <span>Modal ($)</span>
+                    <input id="jCalcBal" type="number" inputmode="decimal" value="5000" step="100">
+                  </label>
+                  <label class="jl-calc-field">
+                    <span>Risiko (%)</span>
+                    <input id="jCalcRisk" type="number" inputmode="decimal" value="1.5" step="0.25">
+                  </label>
+                  <label class="jl-calc-field">
+                    <span>Jarak SL ($)</span>
+                    <input id="jCalcSL" type="number" inputmode="decimal" value="8" step="0.5">
+                  </label>
+                  <div class="jl-calc-result">
+                    <span>Ukuran Lot</span>
+                    <strong id="jCalcLotResult" class="jp-tabular">0.09 Lot</strong>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            <!-- Habit Checklist Header -->
-            <div class="habits-list-head">
-              <h3>Checklist Rutinitas Hari Ini</h3>
-              <span id="jHabitProgressText" class="badge">0 / 7 Selesai</span>
-            </div>
-
-            <!-- Habit Checklist Cards -->
-            <div class="habits-cards-list" id="jHabitsCardsList"></div>
-          </div>
-
-          <!-- Subpane 2: Statistik & Win Rate -->
-          <div id="subpaneStats" hidden>
-            <div class="section-actions" style="margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
-              <button class="ghost-button" id="exportAllBtnHabits" type="button">Backup ZIP</button>
-              <label class="ghost-button import-button" for="importBackupInputHabits">Restore</label>
-              <input id="importBackupInputHabits" type="file" accept=".zip,application/zip" hidden>
-              <button class="ghost-button" id="setPinBtnHabits" type="button">PIN</button>
-              <button class="ghost-button danger" id="clearPinBtnHabits" type="button">Hapus PIN</button>
-            </div>
-            <div class="dashboard-grid" id="dashboardGridHabits"></div>
-            <div class="statistics-page" id="statisticsViewContentHabits"></div>
+            </details>
           </div>
         </section>
       </main>
 
-      <!-- Bottom Nav with Performa Tab -->
-      <nav class="bottom-nav" aria-label="Navigasi utama">
-        <button class="nav-button is-active" type="button" data-view="library">
-          <span class="nav-icon library-icon" aria-hidden="true"></span>
-          <span>Library</span>
-        </button>
-        <button class="nav-button" type="button" data-view="journal">
-          <span class="nav-icon journal-icon" aria-hidden="true"></span>
-          <span>Jurnal</span>
-        </button>
-        <button class="nav-button" type="button" data-view="habits">
-          <span class="nav-icon habits-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path><polyline points="7 7 12 2 17 7"></polyline></svg>
-          </span>
-          <span>Performa</span>
-        </button>
-        <button class="nav-button" type="button" data-view="notes">
-          <span class="nav-icon journal-icon" aria-hidden="true"></span>
-          <span>Catatan</span>
-        </button>
+      <nav class="bottom-nav bottom-nav--focused" aria-label="Navigasi Jurnal">
+        <button class="nav-button is-active" type="button" data-view="journal"><i data-glyph="book"></i>Trade</button>
+        <button class="nav-button" type="button" data-view="statistics"><i data-glyph="bars"></i>Performa</button>
+        <button type="button" id="jdAdd" aria-label="Tambah ke Jurnal" data-panel="add" aria-haspopup="dialog" data-glyph="plus"></button>
+        <button class="nav-button" type="button" data-view="habits"><i data-glyph="shield"></i>Disiplin</button>
+        <button class="nav-button" type="button" data-view="notes"><i data-glyph="write"></i>Catatan</button>
       </nav>
+
+      <dialog class="jd-sheet" id="jdSheet" aria-labelledby="jdHeading">
+        <div class="jd-handle"></div>
+        <div class="jd-section">
+          <button type="button" id="jdPrevious" aria-label="Kembali" data-glyph="back" hidden></button>
+          <h2 id="jdHeading">Tambah ke Jurnal</h2>
+          <button type="button" id="jdClose" aria-label="Tutup" data-glyph="close"></button>
+        </div>
+        <div id="jdScroll">
+          <section data-page="add" hidden>
+            <h3>Trade</h3>
+            <button type="button" id="newJournalBtn" class="jd-item"><i data-glyph="paper"></i><span>Catat trade<small>Isi manual</small></span></button>
+            <button type="button" id="scanMt5Btn" class="jd-item"><i data-glyph="scan"></i><span>Scan MT5<small>Impor dari screenshot</small></span></button>
+            <h3>Catatan</h3>
+            <button type="button" id="newSessionPlanBtn" class="jd-item"><i data-glyph="plan"></i><span>Rencana sesi<small>Bias, POI, dan batas risiko</small></span></button>
+            <button type="button" id="newNoteBtn" class="jd-item"><i data-glyph="pen"></i><span>Tulis catatan<small>Refleksi dan evaluasi</small></span></button>
+          </section>
+          <section data-page="more" hidden>
+            <h3>Koleksi</h3>
+            <button type="button" class="jd-item side-nav-button" data-view="library"><i data-glyph="book"></i>Library</button>
+            <button type="button" class="jd-item side-nav-button" data-view="media"><i data-glyph="image"></i>Media</button>
+            <button type="button" id="jdAmy" data-view="assistant" class="jd-item side-nav-button"><i data-glyph="spark"></i>Asisten Amy</button>
+            <h3>Data dan keamanan</h3>
+            <button type="button" class="jd-item" data-panel="backup"><i data-glyph="box"></i>Backup dan Restore</button>
+            <button type="button" id="syncObsidianBtn" class="jd-item"><i data-glyph="sync"></i>Sinkron Obsidian</button>
+            <button type="button" class="jd-item" data-panel="pin"><i data-glyph="lock"></i>Keamanan PIN</button>
+            <button type="button" class="jd-item" data-panel="settings"><i data-glyph="filter"></i>Pengaturan Jurnal</button>
+          </section>
+          <section data-page="backup" hidden>
+            <button type="button" id="drawerBackupBtn" class="jd-item"><i data-glyph="download"></i>Backup ZIP</button>
+            <label for="drawerRestoreInput" class="jd-item" role="button" tabindex="0"><i data-glyph="upload"></i><span>Restore<small>ZIP, CSV, atau JSON</small></span></label>
+            <input id="drawerRestoreInput" type="file" accept=".zip,.csv,.json,application/zip,text/csv,application/json" hidden>
+          </section>
+          <section data-page="pin" hidden>
+            <button type="button" id="drawerPinBtn" class="jd-item"><i data-glyph="lock"></i>Atur PIN</button>
+            <button type="button" id="drawerClearPinBtn" class="jd-item"><i data-glyph="close"></i>Hapus PIN</button>
+          </section>
+          <section data-page="settings" hidden>
+            <button type="button" class="jd-item" data-panel="account"><i data-glyph="book"></i>Pilih akun</button>
+            <button type="button" class="jd-item" id="jdLimits"><i data-glyph="shield"></i>Atur Daily Loss Guard</button>
+          </section>
+          <section data-page="account" hidden>
+            <button type="button" class="jd-item" data-journal-account-filter="REAL">Real</button>
+            <button type="button" class="jd-item" data-journal-account-filter="SIM">Simulasi</button>
+            <button type="button" class="jd-item" data-journal-account-filter="all">Semua akun</button>
+          </section>
+          <section data-page="filter" hidden>
+            <button type="button" class="jd-item is-active" data-journal-result-filter="all">Semua hasil</button>
+            <button type="button" class="jd-item" data-journal-result-filter="Win">Win</button>
+            <button type="button" class="jd-item" data-journal-result-filter="Loss">Loss</button>
+            <button type="button" class="jd-item" data-journal-result-filter="BE">BE</button>
+            <button type="button" class="jd-item" data-journal-result-filter="Belum selesai">Open</button>
+            <button type="button" class="jd-item" data-journal-result-filter="Tidak entry">Skip</button>
+          </section>
+          <section data-page="list" hidden></section>
+          <section data-page="detail" hidden></section>
+        </div>
+      </dialog>
     </div>
+
+    <!-- Bottom-Sheet Modal Input & Edit Trade -->
+    <dialog class="sheet-dialog jl-trade-sheet" id="journalSheetDialog" aria-labelledby="journalSheetTitle">
+      <form class="jl-sheet-form" id="journalForm">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="jl-sheet-head">
+          <div>
+            <span class="jl-eyebrow" id="journalSheetEyebrow">Catat Eksekusi</span>
+            <h2 id="journalSheetTitle">Trade Baru</h2>
+          </div>
+          <div class="jl-sheet-head-actions">
+            <button class="jl-ghost-btn jl-btn-xs" id="journalFormScanMt5Btn" type="button" title="Isi otomatis dari screenshot MT5">Scan SS MT5</button>
+            <button class="jl-sheet-close" id="closeJournalSheetBtn" type="button" aria-label="Tutup form trade">×</button>
+          </div>
+        </div>
+
+        <div class="jl-sheet-body">
+          <input id="journalId" type="hidden">
+          <input id="journalProfitInput" type="hidden">
+          <input id="journalLossInput" type="hidden">
+          <input id="journalAccountModeInput" type="hidden" value="REAL">
+
+          <!-- Quick Segmented Pickers synced to selects -->
+          <div class="jl-sheet-quick-group">
+            <div class="jl-quick-row-split">
+              <div class="jl-quick-block">
+                <span class="jl-field-label">Akun</span>
+                <div class="jl-quick-seg" role="group" aria-label="Pilih sekat akun">
+                  <button type="button" class="jl-quick-btn is-active" data-quick-account-mode="REAL">Real</button>
+                  <button type="button" class="jl-quick-btn" data-quick-account-mode="SIM">Simulasi</button>
+                </div>
+              </div>
+              <div class="jl-quick-block">
+                <span class="jl-field-label">Arah</span>
+                <div class="jl-quick-seg" role="group" aria-label="Pilih arah trade">
+                  <button type="button" class="jl-quick-btn" data-quick-direction="Buy">BUY</button>
+                  <button type="button" class="jl-quick-btn" data-quick-direction="Sell">SELL</button>
+                </div>
+              </div>
+            </div>
+            <div class="jl-quick-block">
+              <span class="jl-field-label">Hasil</span>
+              <div class="jl-quick-seg jl-quick-seg--result" role="group" aria-label="Pilih hasil trade">
+                <button type="button" class="jl-quick-btn" data-quick-result="Win">Win</button>
+                <button type="button" class="jl-quick-btn" data-quick-result="Loss">Loss</button>
+                <button type="button" class="jl-quick-btn" data-quick-result="BE">BE</button>
+                <button type="button" class="jl-quick-btn" data-quick-result="Belum selesai">Open</button>
+                <button type="button" class="jl-quick-btn" data-quick-result="Tidak entry">Skip</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="jl-form-grid">
+            <label class="jl-field">
+              <span>Tanggal</span>
+              <input id="journalDateInput" type="date" required>
+            </label>
+            <label class="jl-field">
+              <span>Pair</span>
+              <input id="journalMarketInput" type="text" maxlength="24" value="XAU/USD" placeholder="XAU/USD">
+            </label>
+          </div>
+
+          <div class="jl-form-grid">
+            <label class="jl-field">
+              <span>P/L ($)</span>
+              <input id="journalPnlInput" type="number" inputmode="decimal" step="0.01" placeholder="120 / -45">
+            </label>
+            <label class="jl-field">
+              <span>R:R</span>
+              <input id="journalRrInput" type="number" inputmode="decimal" min="0" step="0.1" placeholder="2.5">
+            </label>
+          </div>
+
+          <div class="jl-form-grid">
+            <label class="jl-field">
+              <span>Setup</span>
+              <input id="journalSetupInput" type="text" maxlength="80" placeholder="OB + FVG, Sweep">
+            </label>
+            <label class="jl-field">
+              <span>Sesi</span>
+              <select id="journalSessionInput">
+                <option value="">Otomatis</option>
+                <option value="Asia">Asia</option>
+                <option value="London">London</option>
+                <option value="NY AM">NY AM</option>
+                <option value="NY PM">NY PM</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Hidden native selects kept 100% synced for backward compatibility -->
+          <select id="journalDirectionInput" hidden aria-hidden="true">
+            <option value="">Pilih arah</option>
+            <option value="Buy">Buy (Long)</option>
+            <option value="Sell">Sell (Short)</option>
+          </select>
+          <select id="journalResultInput" hidden aria-hidden="true">
+            <option value="Belum selesai">Belum selesai</option>
+            <option value="Win">Win</option>
+            <option value="Loss">Loss</option>
+            <option value="BE">BE</option>
+            <option value="Tidak entry">Tidak entry</option>
+          </select>
+
+          <div class="jl-form-divider"><span>Catatan</span></div>
+
+          <label class="jl-field">
+            <span>Evaluasi</span>
+            <textarea id="journalEvaluationInput" rows="2" maxlength="4800" placeholder="Alasan entry atau catatan..."></textarea>
+          </label>
+
+          <div class="jl-quick-block">
+            <span class="jl-field-label">Tag Disiplin (1-Tap)</span>
+            <div class="jl-mistake-chips" id="journalMistakeChips" role="group" aria-label="Pilih tag disiplin cepat">
+              <button type="button" class="jl-mistake-chip is-good" data-mistake-chip="Sesuai Plan">Sesuai Plan</button>
+              <button type="button" class="jl-mistake-chip" data-mistake-chip="FOMO">FOMO</button>
+              <button type="button" class="jl-mistake-chip" data-mistake-chip="Entry Kepagian">Entry Kepagian</button>
+              <button type="button" class="jl-mistake-chip" data-mistake-chip="Geser SL">Geser SL</button>
+              <button type="button" class="jl-mistake-chip" data-mistake-chip="Overtrade">Overtrade</button>
+              <button type="button" class="jl-mistake-chip" data-mistake-chip="Revenge Trade">Revenge</button>
+            </div>
+          </div>
+
+          <div class="jl-form-grid">
+            <label class="jl-field">
+              <span>Kesalahan</span>
+              <input id="journalMistakesInput" type="text" maxlength="200" placeholder="FOMO, geser SL">
+            </label>
+            <label class="jl-field">
+              <span>Emosi</span>
+              <input id="journalEmotionInput" type="text" maxlength="120" placeholder="Tenang, ragu">
+            </label>
+          </div>
+
+          <div class="jl-form-grid">
+            <label class="jl-field">
+              <span>Pelajaran</span>
+              <input id="journalLessonsInput" type="text" maxlength="240" placeholder="Perbaikan berikutnya">
+            </label>
+            <label class="jl-field">
+              <span>Judul</span>
+              <input id="journalTitleInput" type="text" maxlength="100" placeholder="Otomatis">
+            </label>
+          </div>
+
+          <label class="jl-file-drop" for="journalFileInput" id="journalFileDropLabel">
+            <span class="file-drop-title">Lampiran chart</span>
+            <span class="file-drop-meta" id="journalFileMeta">PNG, JPG, WEBP, PDF</span>
+          </label>
+          <input id="journalFileInput" type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp,.pdf" hidden>
+          <p class="form-message" id="journalMessage" role="status"></p>
+        </div>
+
+        <div class="jl-sheet-foot">
+          <button class="jl-ghost-btn" id="resetJournalBtn" type="button">Batal</button>
+          <button class="jl-primary-btn" type="submit">Simpan Trade</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Bottom-Sheet Modal Scan Screenshot MT5 (Single & Multi-Trade Batch) -->
+    <dialog class="sheet-dialog jl-mt5-sheet" id="mt5ScanDialog" aria-labelledby="mt5ScanTitle">
+      <div class="jl-sheet-form jl-mt5-form">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="jl-sheet-head">
+          <div>
+            <span class="jl-eyebrow">AI Vision OCR · Multi-Trade</span>
+            <h2 id="mt5ScanTitle">Scan Screenshot MT5</h2>
+          </div>
+          <button class="jl-sheet-close" id="closeMt5ScanBtn" type="button" aria-label="Tutup scan MT5">×</button>
+        </div>
+
+        <div class="jl-sheet-body jl-mt5-body">
+          <div class="jl-mt5-controls">
+            <div class="jl-mt5-control-row">
+              <div class="jl-quick-block">
+                <span class="jl-field-label">Sekat Akun</span>
+                <div class="jl-quick-seg" role="group" aria-label="Pilih sekat akun hasil scan">
+                  <button type="button" class="jl-quick-btn is-active" data-mt5-account-mode="REAL">Real</button>
+                  <button type="button" class="jl-quick-btn" data-mt5-account-mode="SIM">Simulasi</button>
+                </div>
+              </div>
+              <label class="jl-field jl-mt5-offset-field">
+                <span>Jam Broker → WITA</span>
+                <select id="mt5OffsetSelect">
+                  <option value="5">+5 jam (GMT+3 · Umum)</option>
+                  <option value="6">+6 jam (GMT+2 · Winter)</option>
+                  <option value="8">+8 jam (UTC / GMT+0)</option>
+                  <option value="1">+1 jam (WIB)</option>
+                  <option value="0">0 jam (Sudah WITA)</option>
+                </select>
+              </label>
+            </div>
+            <div class="jl-mt5-toggles">
+              <label class="jl-mt5-checkline">
+                <input id="mt5CentToggle" type="checkbox">
+                <span>Akun Cent (USC ÷ 100)</span>
+              </label>
+              <label class="jl-mt5-checkline">
+                <input id="mt5AttachToggle" type="checkbox">
+                <span>Lampirkan SS ke trade</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="jl-file-drop jl-mt5-drop" id="mt5DropLabel" role="button" tabindex="0" aria-label="Pilih Screenshot History MT5">
+            <span class="file-drop-title">Pilih Screenshot History MT5</span>
+            <span class="file-drop-meta" id="mt5DropMeta">Pilih 1 atau banyak SS History MT5 sekaligus (PNG, JPG, WEBP)</span>
+            <input id="mt5FileInput" class="jl-mt5-file-overlay" type="file" multiple accept="image/*">
+          </div>
+
+          <div class="jl-mt5-thumbs" id="mt5ThumbStrip" hidden></div>
+
+          <button class="jl-primary-btn jl-mt5-scan-cta" id="mt5StartScanBtn" type="button" disabled>Scan Semua Trade (AI)</button>
+
+          <p class="jl-mt5-status" id="mt5ScanStatus" role="status" aria-live="polite" hidden></p>
+
+          <section class="jl-mt5-review" id="mt5ReviewSection" hidden>
+            <div class="jl-mt5-review-head">
+              <div class="jl-mt5-review-summary" id="mt5ReviewSummary"></div>
+              <button class="jl-ghost-btn jl-btn-xs" id="mt5ToggleAllBtn" type="button">Batal Semua</button>
+            </div>
+
+            <div class="jl-mt5-global-bar">
+              <div class="jl-mt5-global-setup">
+                <input id="mt5GlobalSetupInput" type="text" maxlength="80" placeholder="Terapkan Setup ke semua terpilih (opsional)">
+                <button class="jl-ghost-btn jl-btn-xs" id="mt5ApplyGlobalBtn" type="button">Terapkan</button>
+              </div>
+              <div class="jl-mistake-chips" id="mt5GlobalChips" role="group" aria-label="Tag disiplin massal">
+                <button type="button" class="jl-mistake-chip is-good" data-global-chip="Sesuai Plan">Sesuai Plan</button>
+                <button type="button" class="jl-mistake-chip" data-global-chip="FOMO">FOMO</button>
+                <button type="button" class="jl-mistake-chip" data-global-chip="Entry Kepagian">Entry Kepagian</button>
+                <button type="button" class="jl-mistake-chip" data-global-chip="Geser SL">Geser SL</button>
+                <button type="button" class="jl-mistake-chip" data-global-chip="Overtrade">Overtrade</button>
+                <button type="button" class="jl-mistake-chip" data-global-chip="Revenge Trade">Revenge</button>
+              </div>
+            </div>
+
+            <div class="jl-mt5-list" id="mt5ReviewList"></div>
+          </section>
+        </div>
+
+        <div class="jl-sheet-foot jl-mt5-foot">
+          <button class="jl-ghost-btn" id="mt5CancelBtn" type="button">Tutup</button>
+          <button class="jl-ghost-btn" id="mt5OpenSingleFormBtn" type="button" hidden>Isi Form</button>
+          <button class="jl-primary-btn" id="mt5SaveBatchBtn" type="button" hidden disabled>Simpan Terpilih (0)</button>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Dialog Modal Tambah Kebiasaan -->
     <dialog class="sheet-dialog" id="jHabitDialog">
@@ -847,11 +1009,19 @@
     </dialog>
 
     <script src="./jszip.min.js?v=20260623" defer></script>
-    <script src="./journal-analytics.js?v=20260925-1" defer></script>
-    <script src="./app.js?v=20261001-media3" defer></script>
+    <script src="../shared/account-sim-engine.js?v=20261121-sim1" defer></script>
+    <script src="../shared/trader-insights-engine.js?v=20261121-v1" defer></script>
+    <script src="../shared/github-cloud-sync.js?v=20261122-v1" defer></script>
+    <script src="../shared/mt5-ocr-parser.js?v=20261123-v3" defer></script>
+    <script src="../shared/discipline-leak-audit.js?v=20261129-v1" defer></script>
+    <script src="../shared/journal-analytics-pro.js?v=20261129-v1" defer></script>
+    <script src="./journal-analytics.js?v=20261120-1" defer></script>
+    <script src="./journal-export.js?v=20261125-1" defer></script>
+    <script src="./journal-ui.js" defer></script>
+    <script src="./app.js?v=20261121-sim1" defer></script>
+    <script src="./mt5-scan-ui.js?v=20261123-v3" defer></script>
     <script src="./background-video.js?v=20260725-bg1" defer></script>
-  <script src="amy-journal-final-fix.js"></script>
-  <script src="../shared/amyfx-loading.js" data-amyfx-loading="v1"></script>
+    <script src="../shared/amyfx-loading.js" data-amyfx-loading="v1"></script>
 <script>
 /* AMYFX_NOTIFY_GUARD_START */
 (function(){
@@ -972,7 +1142,9 @@
   }
 
   wrapAll();
-  setInterval(wrapAll,1500);
+  setTimeout(wrapAll,1500);
+  setTimeout(wrapAll,4000);
+  setTimeout(wrapAll,8000);
 
   window.__amyfxNotifyAllow=allow;
   window.__amyfxNotifyOpenRoute=openRoute;

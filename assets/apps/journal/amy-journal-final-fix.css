@@ -37,12 +37,12 @@ body.has-active-filter #clearFiltersBtn{display:inline-flex!important}
 .amy-journal-filter-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .amy-journal-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
 .amy-journal-tools>span{font-size:11px;opacity:.72;margin-right:auto}
-.amy-journal-tools button{border:1px solid rgba(212,175,55,.22);border-radius:999px;padding:8px 10px;background:rgba(212,175,55,.08);color:inherit;font-size:11px;font-weight:800}
+.amy-journal-tools button{min-height:42px;border:1px solid rgba(212,175,55,.22);border-radius:999px;padding:8px 12px;background:rgba(212,175,55,.08);color:inherit;font-size:11px;font-weight:800}
 .amy-journal-tools button:active{transform:scale(.97)}
 .amy-journal-draft-status.has-draft{color:var(--amy-journal-gold);opacity:1!important}
 .amy-journal-quick-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:14px;padding:10px;border:1px solid rgba(255,255,255,.07);border-radius:15px;background:rgba(255,255,255,.025)}
 .amy-journal-quick-actions>span{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-right:auto}
-.amy-journal-quick-actions button{border:1px solid rgba(212,175,55,.20);border-radius:999px;padding:7px 11px;background:rgba(212,175,55,.07);color:inherit;font-size:11px;font-weight:850}
+.amy-journal-quick-actions button{min-height:42px;border:1px solid rgba(212,175,55,.20);border-radius:999px;padding:7px 12px;background:rgba(212,175,55,.07);color:inherit;font-size:11px;font-weight:850}
 .amy-journal-extended{margin:14px 0;padding:13px;border:1px solid rgba(212,175,55,.18);border-radius:18px;background:rgba(212,175,55,.035)}
 .amy-journal-extended-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
 .amy-journal-extended-head div{display:grid;gap:2px}
@@ -52,9 +52,9 @@ body.has-active-filter #clearFiltersBtn{display:inline-flex!important}
 .amy-journal-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .amy-journal-extra-grid label{display:grid;gap:5px}
 .amy-journal-extra-grid label>span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.62}
-.amy-journal-extra-grid input,.amy-journal-extra-grid select{width:100%;min-width:0;box-sizing:border-box;border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px;background:rgba(0,0,0,.25);color:inherit}
+.amy-journal-extra-grid input,.amy-journal-extra-grid select{width:100%;min-width:0;min-height:42px;box-sizing:border-box;border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px;background:rgba(0,0,0,.25);color:inherit}
 .amy-journal-checklist{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
-.amy-journal-checklist label{display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 10px;border-radius:11px;background:rgba(0,0,0,.18)}
+.amy-journal-checklist label{display:flex;align-items:center;gap:8px;min-height:42px;font-size:12px;padding:8px 10px;border-radius:11px;background:rgba(0,0,0,.18)}
 .amy-journal-checklist input{accent-color:var(--amy-journal-gold)}
 .amy-journal-validation{min-height:0;margin:9px 0 0;font-size:11px;line-height:1.45}
 .amy-journal-validation.has-warning{color:#ffbd66}
@@ -76,7 +76,7 @@ body.has-active-filter #clearFiltersBtn{display:inline-flex!important}
 .journal-card-head h3{font-size:15px;margin:0 0 5px}
 .journal-card-head p{margin:0;line-height:1.45;word-break:break-word}
 .journal-actions{display:flex!important;gap:6px!important;flex-wrap:wrap!important}
-.journal-actions .small-button{min-height:34px;padding:7px 11px!important}
+.journal-actions .small-button{min-height:42px;padding:7px 12px!important}
 .journal-actions .danger{margin-left:auto}
 .journal-body{padding:0 13px 13px!important}
 .journal-text-block{border-radius:12px!important;background:rgba(255,255,255,.035)!important;padding:11px!important}
@@ -88,7 +88,7 @@ body.has-active-filter #clearFiltersBtn{display:inline-flex!important}
 .amy-journal-extra-strip span{padding:5px 8px;border-radius:999px;border:1px solid rgba(212,175,55,.18);background:rgba(212,175,55,.07);color:#ead58e;font-size:10px;font-weight:850}
 .amy-journal-plan-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
 .amy-journal-plan-detail div{display:grid;gap:3px;padding:9px;border-radius:11px;background:rgba(212,175,55,.045);border:1px solid rgba(212,175,55,.10)}
-.amy-journal-plan-detail span{font-size:9px;text-transform:uppercase;letter-spacing:.07em;opacity:.58}
+.amy-journal-plan-detail span{font-size:10px;text-transform:uppercase;letter-spacing:.07em;opacity:.58}
 .amy-journal-plan-detail strong{font-size:12px;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:720px){.amy-journal-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.amy-journal-toolbar{grid-template-columns:minmax(220px,1.5fr) minmax(360px,2fr)}.amy-journal-filter-slots{grid-template-columns:repeat(4,minmax(0,1fr))}.amy-journal-extra-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.amy-journal-checklist{grid-template-columns:repeat(2,minmax(0,1fr))}.journal-card-head{grid-template-columns:minmax(0,1fr) auto!important}.amy-journal-plan-detail{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){#journalView>.section-head{align-items:flex-start}#journalView #newJournalBtn{padding:10px 12px;font-size:12px}.amy-journal-dashboard{padding:11px;border-radius:18px}.amy-journal-stat{padding:10px}.amy-journal-stat strong{font-size:15px}.amy-journal-filter-slots{grid-template-columns:1fr 1fr}.amy-journal-tools button{flex:1 1 auto}.amy-journal-extra-grid{grid-template-columns:1fr 1fr}.journal-actions .small-button{flex:1}.journal-actions .danger{margin-left:0}}

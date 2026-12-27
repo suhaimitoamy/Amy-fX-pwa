@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="id">
+<head>
+<!-- PWA platform overlay -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="../../../../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../../../../icons/amy-fx-180.png">
+<script src="../../../../../platform-adapter.js"></script>
+<script src="../../../../../member-auth.js"></script>
+<script src="../../../../../pwa-live-price-bridge.js"></script>
+<script src="../../../../../pwa-update-bridge.js"></script>
+<script src="../../../../../pwa-bootstrap.js"></script>
+<script src="../../../../../pwa-market-reminders.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#07090e">
+  <title>05. Setup Inversion FVG + Breaker Block — Level 4 Amy FX Academy</title>
+  <link rel="stylesheet" href="../assets/micro-learning.css">
+  <style>
+    .ml-step-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 168, 50, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .ml-step-num {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      text-align: center;
+      background: var(--ml-gold);
+      color: #000;
+      font-weight: 800;
+      border-radius: 50%;
+      font-size: 12px;
+      margin-right: 8px;
+    }
+    .ml-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 12px;
+      border: 1px solid var(--ml-border);
+    }
+    .ml-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .ml-table th {
+      background: rgba(212, 168, 50, 0.12);
+      color: var(--ml-gold);
+      padding: 12px 14px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--ml-border);
+    }
+    .ml-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+    }
+    .ml-table tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body class="micro-learning-body">
+
+<div class="ml-container">
+  <!-- Top Navigation Header -->
+  <header class="ml-header">
+    <a href="index.html" class="ml-back-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Level 4: Playbook Setup A+
+    </a>
+    <span class="ml-pill-tag">Pelajaran 5 dari 6</span>
+  </header>
+
+  <!-- Title Section -->
+  <div class="ml-lesson-title-box">
+    <h1>05. Setup Inversion FVG + Breaker Block</h1>
+    <div class="ml-lesson-meta">
+      <span>⏱️ 4 Menit Baca</span>
+      <span>•</span>
+      <span>🔄 Pertukaran Fungsi Level</span>
+      <span>•</span>
+      <span>🛡️ Senjata Pembalik Arah</span>
+    </div>
+  </div>
+
+  <!-- Kotak 1: Inti Konsep & Analogi -->
+  <div class="ml-card">
+    <h2>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ml-gold)" stroke-width="2.2">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <polyline points="1 20 1 14 7 14"></polyline>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+      </svg>
+      Saat Analisis Awal Jebol: Menunggangi Pertukaran Fungsi Level
+    </h2>
+    <p>
+      Pernahkah kamu menunggu harga masuk ke area Fair Value Gap (FVG) untuk pasang posisi Buy, tapi candle merah panjang justru menerobosnya tanpa rem sama sekali? Trader pemula biasanya kesal, panik, atau mencoba melawan pasar. Padahal bagi trader berpengalaman, FVG yang ditembus agresif bukanlah sebuah bencana, melainkan kelahiran setup baru yang sangat gurih: <strong>Inversion FVG (IFVG)</strong>.
+    </p>
+
+    <div class="ml-analogi">
+      <div class="ml-analogi-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+        Analogi Palang Pintu Tol yang Jebol Ditabrak Truk
+      </div>
+      Bayangkan ada gerbang tol atau pintu putar stasiun satu arah yang palangnya patah ditabrak truk melaju kencang. Karena palang penghalangnya sudah patah lebur diterobos, jalur kosong itu sekarang langsung dipakai orang-orang dari arah sebaliknya dengan sangat lancar tanpa ada hambatan lagi!<br><br>
+      Sama persis seperti di chart: area FVG yang tadinya berfungsi sebagai lantai penahan Buy, begitu diterobos keras oleh dorongan candle besar, fungsinya langsung bertukar 180 derajat. Mantan lantai penahan itu kini berubah menjadi atap beton (Resistance) yang akan memantulkan harga ke bawah saat dikunjungi kembali dari arah sebaliknya.
+    </div>
+
+    <p>
+      Prinsip yang sama juga berlaku pada <strong>Breaker Block</strong> (Order Block yang gagal mempertahankan struktur). Ketika harga menembus level penting tersebut secara agresif, institusi yang sempat memiliki posisi berlawanan akan memanfaatkan kunjungan harga berikutnya untuk menutup posisi mereka (*mitigasi*), memberi kita jalan mulus untuk ikut menumpang tren baru.
+    </p>
+  </div>
+
+  <!-- Kotak 2: Syarat Baku / Checklist Memilih -->
+  <div class="ml-card">
+    <h2>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ml-gold)" stroke-width="2.2">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+      </svg>
+      Checklist Baku Validitas IFVG & Breaker Block
+    </h2>
+
+    <div class="ml-step-card">
+      <span class="ml-step-num">1</span>
+      <strong>Wajib Ditembus oleh Badan Candle (Body Close):</strong>
+      <p style="margin:6px 0 0; font-size:13.5px; color:#cbd5e1;">
+        Area FVG atau OB lama harus ditembus bersih oleh badan candle tebal, bukan cuma dijilat ekor jarum. Penutupan badan candle di luar zona ini membuktikan bahwa tenaga pembeli sudah habis dan kendali penuh sudah direbut oleh penjual (atau sebaliknya).
+      </p>
+    </div>
+
+    <div class="ml-step-card">
+      <span class="ml-step-num">2</span>
+      <strong>Sekuens Sapuan Breaker (Sweep Sebelum Patah Struktur):</strong>
+      <p style="margin:6px 0 0; font-size:13.5px; color:#cbd5e1;">
+        Untuk Breaker Block yang sah: harga sempat membuat puncak baru (Higher High) untuk memancing dan menyapu likuiditas, tapi langsung anjlok menembus dasar ayunan (MSS). Candle hijau terakhir sebelum dorongan puncak tersebut kini resmi menjadi benteng Breaker Block.
+      </p>
+    </div>
+
+    <div class="ml-step-card">
+      <span class="ml-step-num">3</span>
+      <strong>Sentuhan Pertama Selalu Paling Kuat (First Retest):</strong>
+      <p style="margin:6px 0 0; font-size:13.5px; color:#cbd5e1;">
+        Peluang emas dengan akurasi tertinggi selalu berada di pantulan pertama saat harga retrace kembali menguji area IFVG atau Breaker. Kalau area itu sudah disentuh dan diuji berkali-kali, kekuatannya sudah melemah dan lebih baik diabaikan.
+      </p>
+    </div>
+  </div>
+
+  <!-- Kotak 3: Contoh Visual / Tabel Komparasi -->
+  <div class="ml-card">
+    <h2>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ml-gold)" stroke-width="2.2">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        <polyline points="2 17 12 22 22 17"></polyline>
+        <polyline points="2 12 12 17 22 12"></polyline>
+      </svg>
+      Diagram & Komparasi: FVG Normal vs Inversion FVG (IFVG)
+    </h2>
+    <p style="font-size:14px; color:var(--ml-muted);">
+      Perhatikan bagaimana mantan zona Bullish FVG ditembus lalu berubah fungsi menjadi bantalan pantul posisi Sell:
+    </p>
+
+    <!-- Visual SVG Diagram -->
+    <div class="ml-diagram" style="padding: 12px 8px; overflow-x: auto;">
+      <div class="ml-diagram-title">Mekanisme Inversi FVG + Bearish Breaker Retest</div>
+      <svg viewBox="0 0 540 270" width="100%" height="250" style="max-width:520px; font-family:inherit;">
+        <!-- Original Bullish FVG Zone -->
+        <rect x="180" y="110" width="220" height="40" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-dasharray="3" rx="4"/>
+        <text x="190" y="130" fill="#38bdf8" font-size="11" font-weight="bold">MANTAN BULLISH FVG (Dulu Target Buy)</text>
+
+        <!-- Price Path 1: Higher High Raid -->
+        <polyline points="50,180 110,120 150,140 210,50" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="210" cy="50" r="5" fill="#f59e0b"/>
+        <text x="180" y="38" fill="#f59e0b" font-size="10" font-weight="bold">HIGHER HIGH (SWEEP BSL)</text>
+
+        <!-- Sharp Displacement Downward cutting clean through the FVG -->
+        <polyline points="210,50 250,110 270,165 290,220" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="295" y="215" fill="#ef4444" font-size="11" font-weight="bold">MSS + TEMBUS BODY!</text>
+
+        <!-- Inversion Zone Tag -->
+        <rect x="290" y="118" width="130" height="24" rx="4" fill="rgba(239,68,68,0.2)" stroke="#ef4444"/>
+        <text x="298" y="134" fill="#f87171" font-size="10" font-weight="bold">SEKARANG BEARISH IFVG ⭐</text>
+
+        <!-- Retest Pullback into IFVG / Breaker -->
+        <polyline points="290,220 330,170 360,135" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Entry Circle at Inversion level -->
+        <circle cx="360" cy="135" r="6" fill="#d4a832" stroke="#fff" stroke-width="2"/>
+        <rect x="375" y="125" width="120" height="22" rx="4" fill="#d4a832"/>
+        <text x="382" y="140" fill="#000" font-size="10.5" font-weight="800">ENTRY SELL PADA RETEST</text>
+
+        <!-- Downward Continuation to Take Profit -->
+        <polyline points="360,135 410,195 440,180 490,245" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="490" cy="245" r="6" fill="#10b981"/>
+        <text x="400" y="260" fill="#10b981" font-size="11" font-weight="bold">TARGET TP: LIQUIDITY LOW ✓</text>
+
+        <!-- Stop Loss Level -->
+        <line x1="330" y1="100" x2="420" y2="100" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3"/>
+        <text x="330" y="93" fill="#ef4444" font-size="10" font-weight="bold">SL: Di Balik Atas IFVG (+3 Pips)</text>
+      </svg>
+    </div>
+
+    <!-- Tabel Komparasi -->
+    <div class="ml-table-wrap">
+      <table class="ml-table">
+        <thead>
+          <tr>
+            <th>Karakteristik</th>
+            <th>FVG Reguler</th>
+            <th>Inversion FVG (IFVG)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kondisi Area</strong></td>
+            <td>Celah harga segar yang belum tersentuh (*fresh*)</td>
+            <td>Celah harga yang sudah ditembus agresif (*violated*)</td>
+          </tr>
+          <tr>
+            <td><strong>Arah Posisi Kita</strong></td>
+            <td>Mengikuti arah dorongan awal pembentuk FVG</td>
+            <td>Mengikuti arah penembusan baru (Pembalikan Arah)</td>
+          </tr>
+          <tr>
+            <td><strong>Fungsi Level</strong></td>
+            <td>Support (pada Bullish) / Resistance (pada Bearish)</td>
+            <td>Berbalik 180°: Mantan Lantai Support kini menjadi Atap Resistance</td>
+          </tr>
+          <tr>
+            <td><strong>Mentalitas Eksekusi</strong></td>
+            <td>Menunggu skenario utama</td>
+            <td>Fleksibel dan langsung memanfaatkan kegagalan struktur awal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Kotak 4: Aturan Main Eksekusi (Rule of Thumb) -->
+  <div class="ml-card">
+    <h2>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ml-gold)" stroke-width="2.2">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+      Aturan Main Eksekusi (Rule of Thumb)
+    </h2>
+
+    <div class="ml-aturan">
+      <div class="ml-aturan-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+        </svg>
+        SOP Entry, Stop Loss, dan Target TP
+      </div>
+      <ul style="margin:6px 0 0; padding-left:18px; font-size:13.5px; color:#cbd5e1; line-height:1.6;">
+        <li><strong>Entry:</strong> Pasang Limit Order di batas terdekat mantan FVG (misalnya batas bawah yang kini menjadi atap baru) atau di garis tengah 50% Consequent Encroachment (CE) zona IFVG.</li>
+        <li><strong>Stop Loss (SL):</strong> Letakkan terukur 3–5 pips di luar batas seberang zona IFVG atau Breaker Block. Kalau harga kembali menembus dan ditutup di dalam zona itu, skenario pertukaran fungsi resmi gugur.</li>
+        <li><strong>Take Profit (TP):</strong> Incar kolam likuiditas berikutnya searah penembusan (misalnya dasar lembah / SSL terdekat) dengan Risk to Reward minimal <strong>1:2 sampai 1:2.5+</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="ml-warning">
+      <div class="ml-warning-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+        </svg>
+        Aturan Emas: "Don't Marry Your Bias"
+      </div>
+      Trader pemula sering merasa frustrasi ketika level FVG yang mereka tunggu tertembus. Trader cerdas justru tersenyum lebar: mereka tahu penembusan bertenaga besar tersebut sedang melahirkan Inversion FVG yang siap menjadi jalan tol untuk panen profit dari arah sebaliknya!
+    </div>
+  </div>
+
+  <!-- Interactive Quiz Card -->
+  <div class="ml-quiz-card" data-lesson-id="level4-05">
+    <span class="ml-quiz-badge">Kuis Pemahaman Kilat</span>
+    <div class="ml-quiz-question">
+      Kondisi apa yang secara sah mengubah sebuah Bullish Fair Value Gap (FVG) menjadi Bearish Inversion FVG (IFVG)?
+    </div>
+
+    <div class="ml-quiz-options">
+      <button type="button" class="ml-quiz-btn" data-correct="true" data-explanation="Tepat sekali! Inversion FVG terjadi ketika zona FVG lama ditembus agresif oleh penutupan body candle tebal ke arah berlawanan, mengubah fungsi zona tersebut menjadi resistance dinamis saat diuji kembali.">
+        A. Harga menembus ke bawah zona FVG dengan penutupan body candle tebal (displacement), sehingga fungsinya berbalik menjadi resistance saat di-retest dari bawah.
+      </button>
+
+      <button type="button" class="ml-quiz-btn" data-correct="false" data-explanation="Jika harga menyentuh batas atas lalu memantul naik, itu adalah fungsi reguler FVG sebagai support, bukan Inversion FVG.">
+        B. Harga hanya menyentuh batas atas FVG lalu langsung memantul naik mencetak rekor harga baru.
+      </button>
+
+      <button type="button" class="ml-quiz-btn" data-correct="false" data-explanation="Inversion FVG berlaku di semua time frame (HTF maupun LTF) dan sangat umum ditemukan dalam scalping intraday M5/M15.">
+        C. Setup Inversion FVG hanya boleh digunakan pada grafik bulanan (Monthly) dan haram dipakai pada grafik intraday.
+      </button>
+    </div>
+
+    <div class="ml-quiz-feedback"></div>
+  </div>
+
+  <!-- Navigation Footer -->
+  <div class="ml-nav-footer">
+    <a href="04-setup-turtle-soup.html" class="ml-btn-nav ml-btn-prev">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Pelajaran 04: Setup Turtle Soup
+    </a>
+    <a href="06-sop-partial-tp-dan-bep.html" class="ml-btn-nav ml-btn-next">
+      Lanjut ke Pelajaran 6
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+  </div>
+</div>
+
+<script src="../assets/micro-learning.js"></script>
+</body>
+</html>

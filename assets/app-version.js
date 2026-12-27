@@ -1,14 +1,14 @@
 // Amy FX Pro — Gold market context; manual execution only.
 (function () {
-  const VERSION = Object.freeze({ name: '2.0.0-pro.408', code: 950408 });
+  const VERSION = Object.freeze({ name: '2.0.0-pro.520', code: 950520 });
   window.AmyFXAppVersion = VERSION;
-  window.AmyFXUpdateManifestUrl = 'https://raw.githubusercontent.com/suhaimitoamy/Amy-fx-pro/main/update.json';
+  window.AmyFXUpdateManifestUrl = null;
   function displayVersionName(name) {
-    return String(name || '').replace(/-pro(?:\.|-)?/i, ' · build ');
+    return String(name || '').replace(/-(?:preview|pro|amyfx)(?:\.|-)?/i, ' · build ');
   }
 
   function versionText() {
-    return `Amy FX Pro · v${displayVersionName(VERSION.name)}`;
+    return `Amy FX Pro PWA · v${displayVersionName(VERSION.name)}`;
   }
 
   function injectVersionRow() {

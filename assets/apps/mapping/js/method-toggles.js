@@ -15,12 +15,22 @@ export function deviceHeaders(){
   return {'x-amy-device-token':token};
 }
 function emit(){window.dispatchEvent(new Event('amy-method-toggles'));document.querySelectorAll('[data-method-sync]').forEach(node=>{node.textContent=message;});}
+function shouldSyncRemotePreferences(){
+  // Kebijakan Zero-Touch Supabase: preferensi driver disimpan 100% lokal di perangkat
+  return false;
+}
 async function request(method,settings){
   const response=await fetch(ENDPOINT,{method,headers:{...deviceHeaders(),'Content-Type':'application/json'},...(settings?{body:JSON.stringify({enabledDrivers:settings})}:{}),cache:'no-store'});
   const data=await response.json();if(!response.ok||!data.ok)throw new Error('server belum tersinkron');return data;
 }
 export function initializeMethods(){
   if(ready)return ready;
+  if(!shouldSyncRemotePreferences()){
+    ready=Promise.resolve();
+    message='';
+    emit();
+    return ready;
+  }
   ready=(async()=>{
     try{
       const remote=await request('GET');
@@ -36,6 +46,7 @@ export function toggleMethod(id){
   const settings=read();settings[id]=!methodEnabled(id);
   try{localStorage.setItem(KEY,JSON.stringify(settings));localStorage.setItem(DIRTY,'1');}
   catch(_){message='Gagal menyimpan pengaturan perangkat.';emit();return;}
+  if(!shouldSyncRemotePreferences()){message='';emit();return;}
   message='Menyinkronkan…';emit();
   queue=queue.catch(()=>{}).then(async()=>{
     const snapshot=JSON.stringify(read());
@@ -49,6 +60,8 @@ export function toggleMarkup(id){
   return `<button type="button" role="switch" aria-checked="${on}" aria-label="Aktifkan metode ${id}" data-method-toggle="${id}" style="border:0;border-radius:18px;padding:7px 14px;background:${on?'#15803d':'#64748b'};color:white">${on?'ON':'OFF'}</button><small style="display:block">${on?'ON':'OFF · DISABLED'}</small>`;
 }
 export function methodControls(){return `<section class="card"><h2>Metode perangkat ini</h2><p data-method-sync role="status">${message}</p>${METHODS.map(d=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:10px"><span>${d.name.replaceAll('&','&amp;')}</span><span>${toggleMarkup(d.id)}</span></div>`).join('')}</section>`;}
-document.addEventListener('click',event=>{const button=event.target.closest('[data-method-toggle]');if(!button)return;event.stopPropagation();toggleMethod(button.dataset.methodToggle);},true);
-window.addEventListener('online',()=>{ready=null;void initializeMethods();});
-window.addEventListener('storage',event=>{if(event.key===KEY)emit();});
+if(typeof document!=='undefined')document.addEventListener('click',event=>{const button=event.target.closest('[data-method-toggle]');if(!button)return;event.stopPropagation();toggleMethod(button.dataset.methodToggle);},true);
+if(typeof window!=='undefined'){
+  window.addEventListener('online',()=>{ready=null;void initializeMethods();});
+  window.addEventListener('storage',event=>{if(event.key===KEY)emit();});
+}
