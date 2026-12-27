@@ -1,91 +1,24 @@
-const CACHE_NAME = 'xauusd-ict-v3';
-const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest'
-];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(
-      keys.map((key) => key !== CACHE_NAME ? caches.delete(key) : null)
-    ))
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  const url = e.request.url;
-  if (
-    url.includes('/api/') ||
-    url.includes('twelvedata.com') ||
-    url.includes('supabase.co') ||
-    url.includes('timestamp=') ||
-    url.includes('_t=') ||
-    url.includes('?t=') ||
-    url.includes('&t=') ||
-    url.includes('?_=') ||
-    url.includes('&_=')
-  ) {
+'use strict';
+// Retirement worker: only this legacy registration; never touches shared app data or new PWA caches.
+const OLD_BASE = new URL('/Amy-fX-pwa/', self.location.origin);
+const NEW_APP = new URL('/Amy-fx-pro/', self.location.origin).href;
+const LEGACY_PAGE = `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amy FX Pro telah pindah</title><h1>Versi lama tidak aktif</h1><p><a href="${NEW_APP}">Buka Amy FX Pro terbaru</a></p><p>Jangan hapus data lokal lama sebelum memastikan jurnal dan progres yang dibutuhkan tersedia.</p></html>`;
+const isLegacy = url => url.origin === OLD_BASE.origin && url.pathname.startsWith(OLD_BASE.pathname);
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  // Old and new apps can share an origin; only remove the old registration's push subscription.
+  if (!isLegacy(new URL(self.registration.scope))) return;
+  await self.clients.claim();
+  try { const subscription = await self.registration.pushManager?.getSubscription(); if (subscription) await subscription.unsubscribe(); } catch (_) {}
+})()));
+self.addEventListener('fetch', event => {
+  // Controlled legacy clients may no longer call APIs, including cross-origin APIs.
+  if (!isLegacy(new URL(self.registration.scope))) return;
+  if (event.request.mode === 'navigate') {
+    const url = new URL(event.request.url);
+    if (isLegacy(url)) event.respondWith(new Response(LEGACY_PAGE, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
     return;
   }
-
-  e.respondWith(
-    caches.match(e.request).then((response) => {
-      return response || fetch(e.request).then((fetchRes) => {
-        return caches.open(CACHE_NAME).then((cache) => {
-          cache.put(e.request, fetchRes.clone());
-          return fetchRes;
-        });
-      });
-    }).catch(() => caches.match('/index.html'))
-  );
+  event.respondWith(new Response('Legacy Amy FX PWA retired', {status:410,headers:{'Content-Type':'text/plain','Cache-Control':'no-store'}}));
 });
-
-self.addEventListener('push', (event) => {
-  let data = {};
-  try {
-    data = event.data ? event.data.json() : {};
-  } catch (_) {
-    data = { body: event.data ? event.data.text() : '' };
-  }
-
-  const title = data.title || 'Amy FX Alert';
-  const options = {
-    body: data.body || data.message || 'Event market terdeteksi.',
-    icon: data.icon || '/icon-192x192.png',
-    badge: data.badge || '/icon-192x192.png',
-    tag: data.tag || 'amy-fx-alert',
-    renotify: true,
-    data: {
-      url: data.url || '/'
-    }
-  };
-
-  event.waitUntil(self.registration.showNotification(title, options));
-});
-
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  const targetUrl = event.notification?.data?.url || '/';
-
-  event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-      for (const client of clientList) {
-        if ('focus' in client) {
-          client.navigate(targetUrl);
-          return client.focus();
-        }
-      }
-      if (clients.openWindow) return clients.openWindow(targetUrl);
-    })
-  );
-});
+self.addEventListener('push', () => {});
