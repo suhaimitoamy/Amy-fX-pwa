@@ -4,7 +4,11 @@
 
   if (window.AmyLivePrice) return;
 
-  const FALLBACK_ENDPOINT = 'https://amy-fx.vercel.app/api/pwa-live-price';
+  const FALLBACK_ENDPOINT = 'https://amy-fx.vercel.app/api/live-price';
+  const scriptUrl=new URL(document.currentScript?.src||'pwa-live-price-bridge.js',location.href);
+  let marketClock;
+  const readyClock=import(new URL('assets/apps/shared/market-time.js',scriptUrl)).then(m=>{marketClock=m});
+  function marketOpen(t=Date.now()/1000){return marketClock&&!marketClock.closedHour(t);}
   const MAX_RECONNECT_MS = 15_000;
   let requestController = null;
   let reconnectTimer = 0;
@@ -19,7 +23,7 @@
       detail: {
         status,
         message: String(message || ''),
-        source: 'TWELVE_DATA_WEBSOCKET_EDGE',
+        source: 'TWELVE_DATA_WEBSOCKET',
         ...(extra || {})
       }
     }));
@@ -33,7 +37,7 @@
 
   function normalizedTimestamp(value) {
     const numeric = Number(value);
-    if (!Number.isFinite(numeric) || numeric <= 0) return Date.now();
+    if (!Number.isFinite(numeric) || numeric <= 0) return NaN;
     return numeric > 100_000_000_000 ? Math.floor(numeric) : Math.floor(numeric * 1000);
   }
 
@@ -42,11 +46,12 @@
     if (!Number.isFinite(price) || price <= 0) return false;
 
     const capturedAt = normalizedTimestamp(payload?.capturedAt ?? payload?.timestamp);
-    const marketOpen = payload?.marketOpen !== false;
-    if (payload?.stale === true && marketOpen) {
+    const isOpen = payload?.marketOpen !== false && marketOpen() && marketOpen(capturedAt/1000);
+    if(!Number.isFinite(capturedAt)||capturedAt>Date.now()+5000||Date.now()-capturedAt>60000||!isOpen||capturedAt<lastTickAt)return false;
+    if (payload?.stale === true && isOpen) {
       dispatchStatus('STALE', 'Snapshot harga WebSocket sudah usang; menunggu tick live terbaru.', {
         capturedAt,
-        marketOpen
+        marketOpen:isOpen
       });
       return false;
     }
@@ -62,13 +67,15 @@
         symbol: 'XAU/USD',
         source: String(payload?.source || 'TWELVE_DATA_WEBSOCKET_EDGE'),
         snapshot: payload?.snapshot === true,
-        marketOpen
+        marketOpen:isOpen
       }
     }));
+    window.dispatchEvent(new CustomEvent('amyfx:price-tick',{detail:{event:'price',price,timestamp:capturedAt,source:payload?.source||'TWELVE_DATA_WEBSOCKET'}}));
     return true;
   }
 
   function handleEvent(eventName, payload) {
+    eventName=payload?.event||eventName;
     if (eventName === 'price') {
       publishPrice(payload);
       return;
@@ -108,7 +115,7 @@
   function scheduleReconnect() {
     if (intentionalClose || reconnectTimer || document.hidden || !navigator.onLine) return;
     reconnectAttempt += 1;
-    const delay = Math.min(MAX_RECONNECT_MS, 1000 * (2 ** Math.min(reconnectAttempt - 1, 4)));
+    const delay = marketClock&&!marketOpen()?300000:Math.min(MAX_RECONNECT_MS, 1000 * (2 ** Math.min(reconnectAttempt - 1, 4)));
     dispatchStatus('RECONNECTING', `Menyambungkan ulang harga live dalam ${Math.ceil(delay / 1000)} detik.`);
     reconnectTimer = window.setTimeout(function () {
       reconnectTimer = 0;
@@ -131,6 +138,8 @@
     connecting = true;
 
     try {
+      await readyClock;
+      if(!marketOpen()){dispatchStatus('MARKET_CLOSED','Market tutup');return false;}
       const session = await authenticatedSession();
       if (!session?.access_token) {
         dispatchStatus('AUTH_REQUIRED', 'Masuk ke akun Amy FX untuk mengaktifkan harga live.');
@@ -146,8 +155,7 @@
         cache: 'no-store',
         signal: controller.signal,
         headers: {
-          Accept: 'text/event-stream',
-          Authorization: `Bearer ${session.access_token}`
+          Accept: 'text/event-stream'
         }
       });
 
@@ -236,7 +244,7 @@
   });
 
   window.AmyLivePrice = Object.freeze({
-    version: 'pwa-websocket-backend-relay-4.0.0',
+    version: 'pwa-pro-live-price-5.0.0',
     connect,
     disconnect,
     hasApiKey: function () { return true; },

@@ -22,7 +22,7 @@
 
   function rewriteApiUrl(value) {
     try {
-      const target = new URL(String(value), location.href);
+      const target = new URL(String(value), document.baseURI);
       if (target.origin !== location.origin) return target.href;
       const marker = '/api/';
       const markerIndex = target.pathname.indexOf(marker);
@@ -179,7 +179,13 @@
     if (permission === 'default' && opts.requestPermission === true) permission = await requestNotificationPermission();
     if (permission !== 'granted') return false;
     const icon = new URL('icons/amy-fx-192.png', appRootUrl).href;
-    const targetUrl = new URL(opts.url || './', appRootUrl).href;
+    const rawTarget=String(opts.url||'./');
+    let targetUrl;
+    try {
+      const clean=rawTarget.replace(/^https:\/\/appassets\.androidplatform\.net\/(?:assets\/)?|^file:\/\/\/android_asset\//,'').replace(/^\/?assets\//,'');
+      const target=clean.startsWith('apps/')?new URL('assets/'+clean,appRootUrl):new URL(clean,appRootUrl);
+      targetUrl=target.origin===appRootUrl.origin&&target.pathname.startsWith(appRootPath)?target.href:appRootUrl.href;
+    }catch(_){targetUrl=appRootUrl.href;}
     const notificationOptions = {
       body: String(body || ''),
       icon,
@@ -297,7 +303,9 @@
           enabled: localStorage.getItem('amy_learning_reminder_enabled') !== 'false',
           time: localStorage.getItem('amy_learning_reminder_time') || '20:00',
           lastTitle: localStorage.getItem('amy_last_opened_title') || '',
-          lastUrl: localStorage.getItem('amy_last_opened_url') || ''
+          lastUrl: localStorage.getItem('amy_last_opened_url') || '',
+          lastSection: localStorage.getItem('amy_last_opened_section') || '',
+          lastTime: Number(localStorage.getItem('amy_last_opened_time')) || 0
         });
       } catch (_) { return '{}'; }
     },
@@ -310,18 +318,14 @@
     },
     notify: (title, body) => notify(title, body, { requestPermission: false }),
     clearCache: clearRuntimeCache,
-    getAppVersion: () => '2.0.0-pro.390',
+    getAppVersion: () => window.AmyFXAppVersion?.name || 'PWA',
     getPlatform: () => 'pwa',
     isPwa: () => true
   };
 
   if (!window.Android) {
-    window.Android = new Proxy(androidCompat, {
-      get(target, property) {
-        if (property in target) return target[property];
-        return function () { return null; };
-      }
-    });
+    // Missing native Android functions must remain absent so web fallbacks run.
+    window.Android = androidCompat;
   }
 
   window.AmyPlatform = Object.freeze(platform);

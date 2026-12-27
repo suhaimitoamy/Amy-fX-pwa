@@ -1,192 +1,104 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
-const sourceAssetsRoot = path.resolve(process.argv[2] || '../amyfx-source/app/src/main/assets');
-const targetRoot = path.resolve(process.argv[3] || process.cwd());
-const targetAssetsRoot = path.join(targetRoot, 'assets');
-const sourceAppsRoot = path.join(sourceAssetsRoot, 'apps');
-const targetAppsRoot = path.join(targetAssetsRoot, 'apps');
-const sourceBranch = String(process.env.AMYFX_SOURCE_BRANCH || 'personal/amyfx-private');
-
-function fail(message) {
-  throw new Error(`[sync-from-amyfx-preview] ${message}`);
+const src = path.resolve(process.argv[2] || '../amyfx-source/app/src/main/assets');
+const root = path.resolve(process.argv[3] || process.cwd());
+const repo = path.resolve(src, '../../../..');
+const sha = process.env.AMYFX_SOURCE_SHA || execFileSync('git',['-C',repo,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const branch = process.env.AMYFX_SOURCE_BRANCH || 'main';
+if (branch !== 'main' || !/^[a-f0-9]{40}$/.test(sha)) throw Error('Expected Amy FX Pro main SHA');
+if (!fs.existsSync(path.join(src,'apps/mapping/js/ict-workspace/dashboard-v2.js'))) throw Error('Expected current Pro assets, not Preview');
+const read = p=>fs.readFileSync(p,'utf8');
+const write = (p,t)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,t)};
+const version = read(path.join(src,'app-version.js')).match(/name:\s*'([^']+)',\s*code:\s*(\d+)/);
+if (!version) throw Error('Source version missing');
+const [ , name, code ] = version;
+const staging = fs.mkdtempSync(path.join(root,'.pwa-sync-'));
+const overlayFiles = ['platform-adapter.js','member-auth.js','pwa-live-price-bridge.js','pwa-update-bridge.js','pwa-bootstrap.js','pwa-market-reminders.js'];
+const changes = {};
+const patch = (rel,fn)=>{
+  const f=path.join(staging,rel), before=read(f), after=fn(before);
+  if(before===after)throw Error('Platform overlay anchor missing: '+rel);
+  write(f,after);
+  changes[rel]=createHash('sha256').update(after).digest('hex');
+};
+function overlayHtml(text,prefix,{home=false,base=false}={}){
+  const actual = text.replace(/<script\b[^>]*\bsrc=["'][^"']*update-checker\.js[^"']*["'][^>]*>\s*<\/script>/gi,'');
+  const head = [
+    base?'<base href="./assets/">':'',
+    '<meta name="apple-mobile-web-app-capable" content="yes">',
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
+    `<link rel="manifest" href="${prefix}manifest.webmanifest">`,
+    `<link rel="apple-touch-icon" href="${prefix}icons/amy-fx-180.png">`,
+    ...overlayFiles.map(x=>`<script src="${prefix}${x}"></script>`),
+  ].filter(Boolean).join('\n');
+  let html=actual.replace(/<head(?:\s[^>]*?)?>/i,m=>m+'\n<!-- PWA platform overlay -->\n'+head+'\n');
+  if(html===actual)throw Error('Missing HTML head');
+  if(home)html=html.replace(/<title>[^<]*<\/title>/i,'<title>Amy FX Pro · PWA</title>');
+  return html.split(/\r?\n/).map(line=>line.replace(/[ \t]+$/,'')).join('\n');
 }
-
-function exists(file) {
-  return fs.existsSync(file);
+function walk(dir){
+  return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
 }
-
-function read(file) {
-  if (!exists(file)) fail(`missing required file: ${path.relative(targetRoot, file)}`);
-  return fs.readFileSync(file, 'utf8');
-}
-
-function write(file, content) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, content);
-}
-
-function copyEntry(source, target) {
-  const stat = fs.statSync(source);
-  if (stat.isDirectory()) {
-    fs.cpSync(source, target, { recursive: true, force: true });
-  } else {
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.copyFileSync(source, target);
+try{
+  // Only copy the tracked, public asset tree from the pinned Pro checkout.
+  const tracked=execFileSync('git',['-C',repo,'ls-files','-z','app/src/main/assets'],{encoding:'utf8',maxBuffer:10*1024*1024}).split('\0').filter(Boolean);
+  for(const file of tracked){
+    const rel=file.slice('app/src/main/assets/'.length);
+    if(rel==='update-checker.js') continue;
+    const target=path.join(staging,rel);
+    fs.mkdirSync(path.dirname(target),{recursive:true});
+    fs.copyFileSync(path.join(src,rel),target);
   }
-}
-
-function walk(directory, output = []) {
-  if (!exists(directory)) return output;
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    const fullPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) walk(fullPath, output);
-    else output.push(fullPath);
+  // Keep the original Academy text exactly as packaged in the Android build.
+  const book=path.join(repo,'docs/academy/bab');
+  const chapters=Array.from({length:78},(_,i)=>{
+    const prefix=String(i+1).padStart(2,'0');
+    const names=fs.readdirSync(book).filter(x=>x.startsWith(prefix+'-')&&x.endsWith('.md'));
+    if(names.length!==1)throw Error('Academy chapter '+prefix+' missing/duplicate');
+    const body=read(path.join(book,names[0])).replace(/\r\n/g,'\n');
+    if(!body.startsWith('# Bab '+prefix)||!body.includes('## Uji paham'))throw Error('Invalid Academy chapter '+prefix);
+    const end=body.lastIndexOf('<details>\n<summary>Catatan untuk');
+    if(end<0)throw Error('Chapter lesson marker missing');
+    return "'"+Buffer.from(body.slice(0,end),'utf8').toString('base64')+"'";
+  });
+  write(path.join(staging,'apps/academy/belajar/chapters.js'),'window.academyChapters = ['+chapters.join(',\n')+'];\n');
+  // Pro implementations remain identical, with narrow web-only adapters.
+  patch('app-version.js',t=>t.replace(/window\.AmyFXUpdateManifestUrl = [^;]+;/,'window.AmyFXUpdateManifestUrl = null;').replaceAll('Amy FX Pro · v','Amy FX Pro PWA · v'));
+  patch('apps/shared/market-preferences.js',t=>t.replace('function mount(host){','function mount(host){\n    if(window.AmyPlatform?.isPWA && window.AmyPwaMarketHours)return window.AmyPwaMarketHours.mount(host);'));
+  patch('app.js',t=>t.replace('location.assign(project.target)','location.assign(new URL(project.target,document.baseURI).href)'));
+  patch('apps/academy/trading-practice/assets/js/indicator-studio.js',t=>t.replace("job.id==='custom'&&root.Android&&!root.Android.hasSandboxedIndicators?.()","job.id==='custom'&&root.Android&&!root.AmyPlatform?.isPWA&&!root.Android.hasSandboxedIndicators?.()"));
+  // Journal's native-web cleanup must never unregister the PWA root service worker.
+  patch('apps/journal/app.js',t=>t.replace('function disableServiceWorkerForWebPage() {','function disableServiceWorkerForWebPage() {\n  if(window.AmyPlatform?.isPWA)return;'));
+  fs.renameSync(path.join(staging,'apps/journal/app.js'),path.join(staging,'apps/journal/app-core.js'));
+  fs.copyFileSync(path.join(root,'pwa-overlays/journal-loader.js'),path.join(staging,'apps/journal/app.js'));
+  if(fs.existsSync(path.join(staging,'apps/journal/amy-journal-final-fix.js'))){
+    fs.renameSync(path.join(staging,'apps/journal/amy-journal-final-fix.js'),path.join(staging,'apps/journal/amy-journal-core.js'));
+    fs.copyFileSync(path.join(root,'pwa-overlays/journal-enhancement-loader.js'),path.join(staging,'apps/journal/amy-journal-final-fix.js'));
   }
-  return output;
-}
-
-function posixRelative(from, to) {
-  const value = path.relative(from, to).split(path.sep).join('/');
-  return value || '.';
-}
-
-function injectPwaRuntime(html, file) {
-  const directory = path.dirname(file);
-  const rootPath = posixRelative(directory, targetRoot);
-  const prefix = rootPath === '.' ? './' : `${rootPath}/`;
-  const scripts = [
-    'platform-adapter.js',
-    'pwa-live-price-bridge.js',
-    'member-auth.js',
-    'pwa-bootstrap.js',
-    'pwa-update-bridge.js'
-  ];
-
-  const missing = scripts.filter(name => !html.includes(name));
-  if (!missing.length) return html;
-
-  const block = [
-    '<!-- Amy FX PWA runtime overlay -->',
-    ...missing.map(name => `<script src="${prefix}${name}"></script>`),
-    '<!-- /Amy FX PWA runtime overlay -->'
-  ].join('\n');
-
-  if (html.includes('</head>')) return html.replace('</head>', `${block}\n</head>`);
-  return `${block}\n${html}`;
-}
-
-function normalizeWebText(content) {
-  return content
-    .replaceAll('Asia/Jakarta', 'Asia/Makassar')
-    .replace(/\bWIB\b/g, 'WITA');
-}
-
-if (!exists(sourceAppsRoot)) fail(`Amy FX Preview source apps not found: ${sourceAppsRoot}`);
-if (!exists(targetAssetsRoot)) fail(`PWA assets root not found: ${targetAssetsRoot}`);
-
-const pwaJournalLoader = read(path.join(targetAppsRoot, 'journal/app.js'));
-const pwaJournalEnhancementLoader = read(path.join(targetAppsRoot, 'journal/amy-journal-final-fix.js'));
-const pwaAcademyAuth = read(path.join(targetAppsRoot, 'academy/assets/js/auth.js'));
-
-const sourceJournalApp = read(path.join(sourceAppsRoot, 'journal/app.js'));
-const sourceJournalEnhancementPath = path.join(sourceAppsRoot, 'journal/amy-journal-final-fix.js');
-const sourceJournalEnhancement = exists(sourceJournalEnhancementPath)
-  ? read(sourceJournalEnhancementPath)
-  : '';
-
-fs.rmSync(targetAppsRoot, { recursive: true, force: true });
-copyEntry(sourceAppsRoot, targetAppsRoot);
-
-const protectedTargetAssetEntries = new Set([
-  'app.js',
-  'app-version.js',
-  'styles.css',
-  'apps'
-]);
-const skippedNativeEntries = new Set([
-  'index.html',
-  'update-checker.js'
-]);
-
-for (const entry of fs.readdirSync(sourceAssetsRoot, { withFileTypes: true })) {
-  if (protectedTargetAssetEntries.has(entry.name) || skippedNativeEntries.has(entry.name)) continue;
-  copyEntry(path.join(sourceAssetsRoot, entry.name), path.join(targetAssetsRoot, entry.name));
-}
-
-write(path.join(targetAppsRoot, 'journal/app-core.js'), normalizeWebText(sourceJournalApp));
-write(path.join(targetAppsRoot, 'journal/app.js'), pwaJournalLoader);
-if (sourceJournalEnhancement) {
-  write(path.join(targetAppsRoot, 'journal/amy-journal-core.js'), normalizeWebText(sourceJournalEnhancement));
-}
-write(path.join(targetAppsRoot, 'journal/amy-journal-final-fix.js'), pwaJournalEnhancementLoader);
-write(path.join(targetAppsRoot, 'academy/assets/js/auth.js'), pwaAcademyAuth);
-
-const textExtensions = new Set(['.html', '.js', '.mjs', '.css', '.json', '.md']);
-for (const file of walk(targetAppsRoot)) {
-  if (!textExtensions.has(path.extname(file).toLowerCase())) continue;
-  let content = normalizeWebText(fs.readFileSync(file, 'utf8'));
-  if (path.extname(file).toLowerCase() === '.html') {
-    content = content.replace(/<script[^>]+update-checker\.js[^>]*><\/script>/gi, '');
-    content = injectPwaRuntime(content, file);
+  fs.copyFileSync(path.join(root,'pwa-overlays/academy-auth.js'),path.join(staging,'apps/academy/assets/js/auth.js'));
+  // Use the base-bearing root and a working assets/index.html for return routes.
+  const home=read(path.join(src,'index.html'));
+  for(const file of walk(staging).filter(x=>x.endsWith('.html'))){
+    const finalPath=path.join(root,'assets',path.relative(staging,file));
+    const prefix=path.relative(path.dirname(finalPath),root).split(path.sep).join('/')+'/';
+    const html=read(file);
+    if(!/<head(?:\s[^>]*?)?>/i.test(html))continue; // HTML snippets, not navigation pages
+    write(file,overlayHtml(html,prefix,{home:path.relative(staging,file)==='index.html'}));
   }
-  fs.writeFileSync(file, content);
-}
-
-const sourceSha = String(process.env.AMYFX_SOURCE_SHA || 'unknown');
-const serviceWorkerPath = path.join(targetRoot, 'service-worker.js');
-if (exists(serviceWorkerPath)) {
-  const version = `amyfx-${sourceSha.slice(0, 12) || 'manual'}-preview-parity-v1-market-cache-v7`;
-  let worker = read(serviceWorkerPath).replace(
-    /const VERSION = ['"][^'"]+['"];?/,
-    `const VERSION = '${version}';`
-  );
-  const shellAnchor = "  appUrl('pwa-bootstrap.js'),";
-  const missingShellAssets = [
-    'pwa-live-price-bridge.js',
-    'pwa-update-bridge.js'
-  ].filter(asset => !worker.includes(`appUrl('${asset}')`));
-  if (missingShellAssets.length) {
-    if (!worker.includes(shellAnchor)) fail('service worker shell anchor is missing');
-    worker = worker.replace(
-      shellAnchor,
-      [shellAnchor, ...missingShellAssets.map(asset => `  appUrl('${asset}'),`)].join('\n')
-    );
-  }
-  write(serviceWorkerPath, worker);
-}
-
-write(path.join(targetAssetsRoot, 'amyfx-source.json'), `${JSON.stringify({
-  repository: 'suhaimitoamy/Amy-fx',
-  branch: sourceBranch,
-  commit: sourceSha,
-  strategy: 'preview-parity-with-pwa-runtime-overlay'
-}, null, 2)}\n`);
-
-const requiredParityFiles = [
-  'apps/mapping/js/execution-plan-core.js',
-  'apps/mapping/js/execution-plan-ui.js',
-  'apps/mapping/js/live-price-display-only-v1.js',
-  'apps/mapping/js/scalper-entry-watch-v1.js',
-  'apps/mapping/js/scalper-execution-authority.js',
-  'apps/mapping/js/scalper-execution-decision-bridge.js',
-  'apps/mapping/js/scalper-shadow-state.js',
-  'apps/mapping/js/engine/bt71-market-state-reconciliation.js',
-  'apps/mapping/js/mapping-v2.js',
-  'apps/mapping/css/execution-plan.css',
-  'apps/mapping/css/scalper-entry-watch.css'
-];
-for (const relative of requiredParityFiles) {
-  if (!exists(path.join(targetAssetsRoot, relative))) fail(`Preview parity module was not copied: ${relative}`);
-}
-
-for (const file of walk(targetAppsRoot)) {
-  if (!textExtensions.has(path.extname(file).toLowerCase())) continue;
-  const content = fs.readFileSync(file, 'utf8');
-  if (content.includes('Asia/Jakarta')) fail(`WIB timezone remains in ${path.relative(targetRoot, file)}`);
-  if (/update-checker\.js/i.test(content)) fail(`Android updater remains in ${path.relative(targetRoot, file)}`);
-  if (!path.extname(file).toLowerCase().includes('html')) continue;
-  if (!content.includes('pwa-update-bridge.js')) fail(`PWA update bridge missing in ${path.relative(targetRoot, file)}`);
-}
-
-console.log(`Amy FX Preview assets synchronized from ${sourceBranch}@${sourceSha.slice(0, 12) || 'unknown'} with PWA overlays preserved.`);
+  const rootHtml=overlayHtml(home,'../',{home:true,base:true});
+  write(path.join(staging,'amyfx-source.json'),JSON.stringify({repository:'suhaimitoamy/Amy-fx-pro',branch,commit:sha,version:name,versionCode:Number(code),strategy:'pro-parity-with-pwa-runtime-overlay'},null,2)+'\n');
+  const dest=path.join(root,'assets');
+  fs.rmSync(dest,{recursive:true,force:true});
+  fs.renameSync(staging,dest);
+  write(path.join(root,'index.html'),rootHtml);
+  const pkg=JSON.parse(read(path.join(root,'package.json')));pkg.version=name;
+  write(path.join(root,'package.json'),JSON.stringify(pkg,null,2)+'\n');
+  const worker=path.join(root,'service-worker.js');
+  write(worker,read(worker).replace(/const VERSION = ['"][^'"]+['"];/,`const VERSION = 'amyfx-${sha.slice(0,12)}-pro-pwa-v2';`));
+  const manifest={version:name,versionCode:Number(code),platform:'pwa',sourceCommit:sha,updateChannel:'service-worker'};
+  write(path.join(root,'update.json'),JSON.stringify(manifest,null,2)+'\n');
+  console.log(`Pro ${name} ${sha} synchronized: ${tracked.length-1} tracked assets, 78 Academy chapters; PWA overlays retained.`);
+}catch(error){fs.rmSync(staging,{recursive:true,force:true});throw error}

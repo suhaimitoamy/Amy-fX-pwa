@@ -1,7 +1,7 @@
 /* Amy FX PWA service worker */
 'use strict';
 
-const VERSION = 'amyfx-pro390-parity-v1-pwa-ws-price-v4-market-cache-v8';
+const VERSION = 'amyfx-3b1922c647e7-pro-pwa-v2';
 const SHELL_CACHE = `amyfx-pwa-shell-${VERSION}`;
 const STATIC_CACHE = `amyfx-pwa-static-${VERSION}`;
 const DATA_CACHE = `amyfx-pwa-data-${VERSION}`;
@@ -22,6 +22,7 @@ const SHELL = [
   appUrl('pwa-live-price-bridge.js'),
   appUrl('pwa-update-bridge.js'),
   appUrl('pwa-navigation.js'),
+  appUrl('pwa-market-reminders.js'),
   appUrl('pwa-push-test.js'),
   appUrl('icons/amy-fx.svg'),
   appUrl('icons/amy-fx-maskable.svg'),
@@ -30,6 +31,10 @@ const SHELL = [
   appUrl('icons/amy-fx-512.png'),
   appUrl('assets/styles.css'),
   appUrl('assets/app.js'),
+  appUrl('assets/app-version.js'),
+  appUrl('assets/index.html'),
+  appUrl('assets/apps/academy/belajar/index.html'),
+  appUrl('assets/apps/academy/belajar/chapters.js'),
   appUrl('assets/apps/mapping/index.html'),
   appUrl('assets/apps/market-intel/index.html'),
   appUrl('assets/apps/journal/index.html'),
@@ -82,7 +87,7 @@ function isDataRequest(url) {
 
 function isLivePriceStream(url) {
   return url.pathname.endsWith('/functions/v1/pwa-live-price') ||
-    url.pathname.endsWith('/api/pwa-live-price');
+    url.pathname.endsWith('/api/pwa-live-price') || url.pathname.endsWith('/api/live-price');
 }
 
 async function networkFirst(request, cacheName, timeoutMs) {
@@ -165,7 +170,6 @@ async function handleNavigation(request) {
   } catch (_) {
     const cache = await caches.open(SHELL_CACHE);
     response = (await cache.match(request)) ||
-      (await cache.match(appUrl('index.html'))) ||
       (await cache.match(appUrl('offline.html')));
   }
   return withPwaScripts(response, request);
@@ -188,13 +192,17 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Authenticated data and provider responses must not be saved in a shared cache.
+  if (request.headers.has('Authorization') || url.hostname.endsWith('.supabase.co')) {
+    event.respondWith(fetch(request));return;
+  }
   if (isDataRequest(url)) {
     event.respondWith(networkFirst(request, DATA_CACHE, 10000).catch(() => fetch(request)));
     return;
   }
 
   if (url.origin === self.location.origin && url.pathname.startsWith(BASE_PATH) && isStaticAsset(request, url)) {
-    event.respondWith(staleWhileRevalidate(request, STATIC_CACHE));
+    event.respondWith(networkFirst(request, STATIC_CACHE, 10000).catch(()=>fetch(request)));
   }
 });
 

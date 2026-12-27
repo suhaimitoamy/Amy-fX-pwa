@@ -1,13 +1,14 @@
 {
   "name": "amy-fx-pwa",
-  "version": "2.0.0-pro.390",
+  "version": "2.0.0-pro.520",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/validate-pwa.mjs",
+    "test": "node scripts/validate-pwa.mjs && node --test tests/pwa-platform-520.test.mjs tests/pro-520-pine-native.test.mjs",
     "test:sync": "node scripts/validate-amyfx-sync.mjs",
     "test:engine-parity": "node scripts/validate-preview-engine-zero-drift.mjs",
-    "test:live-price": "node scripts/validate-pwa.mjs && node scripts/validate-amyfx-sync.mjs && node scripts/validate-preview-engine-zero-drift.mjs",
-    "sync:amyfx-main": "node scripts/sync-from-amyfx-main.mjs ../amyfx-source/app/src/main/assets . && node scripts/apply-live-price-stream-guard.mjs"
+    "test:live-price": "node --test tests/pwa-platform-520.test.mjs",
+    "sync:amyfx-main": "node scripts/sync-from-amyfx-main.mjs ../amyfx-source/app/src/main/assets .",
+    "test:http": "python3 scripts/validate-http.py"
   }
 }

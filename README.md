@@ -1,114 +1,30 @@
-# Amy FX PWA
+# Amy FX Pro PWA
 
-Amy FX PWA adalah versi web Amy FX yang dapat dipasang pada iPhone, iPad, Android, serta browser desktop. Repo ini tetap terpisah dari aplikasi Android `suhaimitoamy/Amy-fx`, sedangkan engine dan modul webnya diselaraskan secara terkontrol dari branch `personal/amyfx-private` agar setara dengan Amy FX Preview.
+PWA instalabel untuk Safari/iPhone/iPad, Android dan browser desktop. Web assets bersumber dari `suhaimitoamy/Amy-fx-pro` branch `main`, dengan overlay PWA terpisah; repository Android tidak diubah.
 
-## Situs
+## Instalasi
 
-GitHub Pages:
+Buka https://suhaimitoamy.github.io/Amy-fX-pwa/ dari Safari, tekan Bagikan → Tambahkan ke Layar Utama. Akses member tetap menggunakan login PWA yang sudah ada. Versi web diperbarui melalui service worker, bukan download APK.
 
-```text
-https://suhaimitoamy.github.io/Amy-fX-pwa/
-```
+## Sumber dan sinkronisasi
 
-Pada iPhone atau iPad, buka situs melalui Safari, tekan **Bagikan**, lalu pilih **Tambahkan ke Layar Utama**.
+`assets/amyfx-source.json` mencatat commit, versi dan version code Android yang diselaraskan. Baseline sinkronisasi ini adalah Pro 520: market context dan Pine Script di Mapping/Replay, Chart, 78 bab Academy, Market Intel, Jurnal dan indikator.
 
-## Sumber aplikasi
-
-```text
-suhaimitoamy/Amy-fx · branch personal/amyfx-private
-        ↓ sinkronisasi engine dan aset Preview
-suhaimitoamy/Amy-fX-pwa · branch main
-        ↓ overlay web/iOS
-GitHub Pages PWA
-```
-
-Aset yang diselaraskan mencakup Mapping, Rencana Eksekusi, Entry Watch, Amy FX Scalper Engine, Scalper Entry Watch, Scalper Execution Authority, Market Intelligence, Journal, Academy, dan modul bersama Amy FX.
-
-Komponen berikut tetap khusus PWA dan tidak ditimpa oleh Android:
-
-- identitas dan versi PWA;
-- member authentication;
-- service worker, cache, dan pembaruan web;
-- Web Push;
-- manifest dan ikon instalasi;
-- platform adapter untuk browser dan iOS;
-- bridge harga server-side tanpa API key provider di browser;
-- wrapper autentikasi Journal dan Academy.
-
-Metadata commit Amy FX Preview yang sedang dipakai tersimpan pada:
-
-```text
-assets/amyfx-source.json
-```
-
-Sinkronisasi bersifat deterministik: bila commit sumber tidak berubah, pipeline tidak membuat commit baru hanya karena waktu pemeriksaan berbeda.
-
-## Modul
-
-- Mapping XAU/USD dan Mapping V2
-- Rencana Eksekusi
-- Entry Watch
-- Amy FX Scalper Engine dan Scalper Entry Watch
-- Scalper Execution Authority dan decision bridge
-- Market Intel, News, Liquidity, dan Dynamic Heatmap
-- Journal Trading dan Trading Library
-- Amy FX Academy
-- Library indikator TradingView
-
-Seluruh tampilan waktu aplikasi menggunakan `Asia/Makassar` atau WITA.
-
-## Akses member
-
-Akses produksi memakai login member bersama melalui Supabase Edge Function. Pendaftaran umum tidak dibuka; akun dibuat oleh pengelola Amy FX.
-
-## Backend market
-
-GitHub Pages hanya melayani file PWA statis. Request `/api/*` diteruskan oleh platform adapter ke backend Amy FX di Vercel.
-
-Harga pada browser menggunakan `pwa-live-price-bridge.js`. Bridge membaca endpoint server Amy FX dan mengirim event yang sama dengan bridge native Android, tanpa menaruh kredensial Twelve Data pada JavaScript publik.
-
-Candle analisis, data Mapping, dan snapshot Scalper tetap melalui gateway serta penyimpanan market terpusat Amy FX.
-
-## Struktur repo
-
-```text
-index.html                              Entry point PWA
-manifest.webmanifest                    Metadata instalasi
-service-worker.js                       Cache, offline, update, dan Web Push
-platform-adapter.js                     Kompatibilitas web/iOS dan routing API
-pwa-live-price-bridge.js                Bridge harga aman untuk browser
-member-auth.js                          Login member
-pwa-bootstrap.js                        Instalasi dan pembaruan PWA
-pwa-config.json                         Konfigurasi produksi
-assets/                                 UI dan modul hasil sinkronisasi
-scripts/sync-from-amyfx-main.mjs        Mesin sinkronisasi Amy FX Preview
-scripts/normalize-amyfx-export.mjs      Normalisasi hasil ekspor
-scripts/validate-pwa.mjs                Validator platform PWA
-scripts/validate-amyfx-sync.mjs         Validator kesetaraan engine Preview
-.github/workflows/pwa-check.yml         Pemeriksaan PWA
-.github/workflows/sync-amyfx-main.yml   Pipeline sinkronisasi Preview
-```
-
-## Pengujian
-
-```bash
+```sh
+git clone --depth 1 --branch main https://github.com/suhaimitoamy/Amy-fx-pro.git ../amyfx-source
+npm run sync:amyfx-main
 npm test
 npm run test:sync
+npm run test:engine-parity
+npm run test:http
 ```
 
-Pipeline memeriksa:
+Workflow sinkronisasi mengambil Pro `main` (bukan lagi Preview/personal branch). Pemeriksaan PR tidak melakukan push; workflow dispatch manual yang berhasil dapat memublikasikan hasil ke branch target. Semua modul Android disalin persis kecuali overlay HTML dan adapter platform yang terdokumentasi. Paket Academy dibuat dari naskah 01–78 dengan pemisahan catatan editorial yang sama seperti Gradle Pro.
 
-- file PWA wajib, manifest, ikon, dan GitHub Pages project path;
-- login member, service worker, dan Web Push;
-- Rencana Eksekusi, Entry Watch, Mapping V2, serta Amy FX Scalper Engine;
-- kesetaraan Scalper Execution Authority dan decision bridge dengan Preview;
-- overlay browser pada halaman hasil sinkronisasi;
-- tidak adanya Android updater, Gradle, APK, signing, identitas Preview, atau kredensial provider;
-- tidak adanya sisa zona waktu WIB pada modul PWA.
+Overlay mempertahankan member auth, storage per origin, manifest, instalasi Safari, service worker, Web Push dan update web. Journal tidak menghapus service worker PWA; editor Pine memakai sandbox iframe/Worker, bukan Android bridge. Stream harga menggunakan endpoint Pro `/api/live-price` dan data SSE standar; kredensial provider tetap di server. Versi PWA tidak memiliki APK updater.
 
-## Pemisahan platform
-
-- `suhaimitoamy/Amy-fx` branch `personal/amyfx-private` adalah sumber engine dan modul web yang setara dengan Amy FX Preview.
-- `suhaimitoamy/Amy-fX-pwa` adalah adaptasi untuk iOS dan browser dengan autentikasi, Web Push, cache, dan update channel PWA sendiri.
-
-Repo PWA tidak menjalankan Gradle, Android SDK, build APK, signing APK, atau updater APK.
+### Batas platform
+- Live market dan data histori tetap berasal dari server Amy FX, sehingga backend perlu berada pada revisi yang kompatibel. Tidak ada perubahan server Android pada sinkronisasi ini.
+- PWA dapat menampilkan alarm harga dan pengingat saat aktif. Pengiriman ketika aplikasi ditutup memerlukan backend Web Push yang terkonfigurasi dan diuji di iPhone; pengingat lokal bukan padanan Android AlarmManager.
+- Data lokal iOS/browser tetap berada pada origin PWA; sinkronisasi source tidak memindahkan data pribadi antarperangkat.
+- Dukungan Pine mengikuti Pro 520 yang bersifat parsial, bukan jaminan kompatibilitas seluruh Pine Script TradingView.

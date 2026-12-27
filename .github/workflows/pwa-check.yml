@@ -31,7 +31,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          npm test 2>&1 | tee pwa-validation.log
+          { npm test && npm run test:sync && npm run test:http; } 2>&1 | tee pwa-validation.log
 
       - name: Upload validation diagnostics
         if: always()
